@@ -117,5 +117,24 @@
     "listCat": "Short Film Festival",
     "format": "html",
     "date": "2026-11-23T07:31:38.704Z"
+  },
+  {
+    "id": "beauty",
+    "slug": "",
+    "type": "page",
+    "status": "published",
+    "section": "",
+    "category": "",
+    "title": "Beauty",
+    "excerpt": "",
+    "readTime": "",
+    "image": "",
+    "body": "",
+    "showOn": [],
+    "menu": false,
+    "footer": true,
+    "listCat": "",
+    "format": "html",
+    "date": "2026-11-28T19:08:52.839Z"
   }
 ]
