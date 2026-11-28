@@ -18,7 +18,12 @@
     "footer": true,
     "listCat": "",
     "format": "html",
-    "date": "2026-11-28T19:40:13.691Z"
+    "date": "2026-11-28T19:40:13.691Z",
+    "socialCovers": {
+      "portrait": "uploads/social-the-freedom-of-going-bare-portrait-1795901869207.jpg",
+      "square": "uploads/social-the-freedom-of-going-bare-square-1795901871724.jpg",
+      "story": "uploads/social-the-freedom-of-going-bare-story-1795901874169.jpg"
+    }
   },
   {
     "id": "kp3ywnm7gz6",
