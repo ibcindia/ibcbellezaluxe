@@ -132,8 +132,8 @@
     "image": "",
     "body": "",
     "showOn": [],
-    "menu": false,
-    "footer": true,
+    "menu": true,
+    "footer": false,
     "listCat": "",
     "format": "html",
     "date": "2026-11-28T19:08:52.839Z"
