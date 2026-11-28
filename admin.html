@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>IBC Belleza Luxé – Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f2f6;--ink:#1a1820;--mute:#6b6874;--line:#e4e0e9;--acc:#5b2a4e;--tint:#f0e8ef;--bad:#b3261e;--serif:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}
@@ -56,26 +56,12 @@ aside a{display:block;padding:9px 12px;color:var(--acc);font-size:14px}
 .grid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
 .grid div{display:flex;gap:6px;padding:6px;justify-content:center}
+.social-cover-preview{width:100%;border-radius:6px;display:block;margin:10px 0;background:#eee}.cover-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cover-note{font-size:12px;color:var(--mute);line-height:1.45}
 dialog{width:min(820px,94vw);border:0;border-radius:12px;padding:20px;max-height:86vh}
 dialog::backdrop{background:rgba(20,10,20,.5)}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:50}
 #toast.on{opacity:1}#toast.err{background:var(--bad)}
 input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px 0}
-/* IBC Belleza Luxé unified visual identity */
-
-:root{--bg:#f5f3ed;--ink:#17221e;--mute:#72766f;--line:#e2ded4;--acc:#173b32;--tint:#e8eee8;--bad:#a3332b;--serif:"Playfair Display","Cormorant Garamond",Georgia,serif}
-body{background:var(--bg);color:var(--ink);font-family:"DM Sans","Instrument Sans",Arial,sans-serif}
-.gate,.bar,dialog{border-color:var(--line)}
-.gate{box-shadow:0 18px 55px rgba(16,44,39,.08)}
-h1,.brand{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif}
-.btn{background:var(--acc);border-color:var(--acc);border-radius:3px}
-.btn.g{background:#fff;color:var(--acc)}
-input,select,textarea{border-color:var(--line);border-radius:3px}
-.bar{background:#102c27;color:#f5ecdc}
-.bar small{color:#d7c7a7}
-.bar .btn.g{background:transparent;color:#f5ecdc;border-color:#c6a56a}
-#nav{background:#173b32}
-#nav button,#nav a{border-radius:3px}
 </style>
 </head>
 <body>
@@ -147,7 +133,24 @@ const staticArticle = a => {
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">' +
     '<meta name="twitter:description" content="' + desc + '">' + (image ? '<meta name="twitter:image" content="' + esc(image) + '">' : '') +
     '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
-    '<style>*{box-sizing:border-box}body{margin:0;color:#1a1820;background:#fff;font:16px/1.6 Instrument Sans,Arial,sans-serif}.site-header{border-bottom:1px solid #e9e3e8;text-align:center;padding:22px 18px 14px}.brand{display:inline-block;color:#1a1820;text-decoration:none;font:600 30px/1.1 Cormorant Garamond,Georgia,serif;letter-spacing:.02em}.tag{margin:5px 0 0;color:#786b76;font-size:12px;letter-spacing:.12em}.site-nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #eee8ed}.site-nav a{color:#5b2a4e;text-decoration:none;font-size:14px}.site-nav a:hover{text-decoration:underline}.art{max-width:760px;margin:32px auto;padding:0 20px}.art h1{font:600 clamp(32px,5vw,50px)/1.1 Cormorant Garamond,Georgia,serif}.hero{width:100%;height:auto;margin:12px 0 20px}.prose{font-size:18px;line-height:1.8}.prose img{max-width:100%;height:auto}.prose h2{font:600 28px Cormorant Garamond,Georgia,serif}.site-footer{margin-top:55px;padding:28px 18px;text-align:center;border-top:1px solid #e9e3e8;color:#786b76;font-size:13px}.site-footer a{color:#5b2a4e}a{color:#5b2a4e}@media(max-width:600px){.brand{font-size:25px}.site-nav{gap:16px}}</style></head><body>' +
+    `<style>*{box-sizing:border-box}body{margin:0;color:#1a1820;background:#fff;font:16px/1.6 Instrument Sans,Arial,sans-serif}.site-header{border-bottom:1px solid #e9e3e8;text-align:center;padding:22px 18px 14px}.brand{display:inline-block;color:#1a1820;text-decoration:none;font:600 30px/1.1 Cormorant Garamond,Georgia,serif;letter-spacing:.02em}.tag{margin:5px 0 0;color:#786b76;font-size:12px;letter-spacing:.12em}.site-nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #eee8ed}.site-nav a{color:#5b2a4e;text-decoration:none;font-size:14px}.site-nav a:hover{text-decoration:underline}.art{max-width:760px;margin:32px auto;padding:0 20px}.art h1{font:600 clamp(32px,5vw,50px)/1.1 Cormorant Garamond,Georgia,serif}.hero{width:100%;height:auto;margin:12px 0 20px}.prose{font-size:18px;line-height:1.8}.prose img{max-width:100%;height:auto}.prose h2{font:600 28px Cormorant Garamond,Georgia,serif}.site-footer{margin-top:55px;padding:28px 18px;text-align:center;border-top:1px solid #e9e3e8;color:#786b76;font-size:13px}.site-footer a{color:#5b2a4e}a{color:#5b2a4e}@media(max-width:600px){.brand{font-size:25px}.site-nav{gap:16px}}
+/* IBC Belleza Luxé unified visual identity */
+
+:root{--bg:#f5f3ed;--ink:#17221e;--mute:#72766f;--line:#e2ded4;--acc:#173b32;--tint:#e8eee8;--bad:#a3332b;--serif:"Playfair Display","Cormorant Garamond",Georgia,serif}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans","Instrument Sans",Arial,sans-serif}
+.gate,.bar,dialog{border-color:var(--line)}
+.gate{box-shadow:0 18px 55px rgba(16,44,39,.08)}
+h1,.brand{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif}
+.btn{background:var(--acc);border-color:var(--acc);border-radius:3px}
+.btn.g{background:#fff;color:var(--acc)}
+input,select,textarea{border-color:var(--line);border-radius:3px}
+.bar{background:#102c27;color:#f5ecdc}
+.bar small{color:#d7c7a7}
+.bar .btn.g{background:transparent;color:#f5ecdc;border-color:#c6a56a}
+#nav{background:#173b32}
+#nav button,#nav a{border-radius:3px}
+
+</style></head><body>` +
     '<header class="site-header"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ.</a><p class="tag">The art of living beautifully</p></header>' +
     '<nav class="site-nav" aria-label="Main navigation">' + navHtml + '</nav>' +
     '<article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' • ' + esc(a.readTime) : '') + '</small><h1>' + title + '</h1>' +
@@ -304,11 +307,12 @@ function edit(a) {
     '<div class="box"><b>Status</b><select id="st"><option value="draft">Draft</option><option value="published">Published</option></select></div>' +
     (page ? pageBox() : postPages() + '<div class="box"><b>Post details</b><label>Home page section</label><select id="se">' + Object.entries(SEC).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select>' +
       '<label>Category</label><input id="ca" list="cl" value="' + esc(cur.category) + '" placeholder="Fashion, Beauty, Travel…">' + dl() + '<label>Short description</label><textarea id="ex" rows="3">' + esc(cur.excerpt) + '</textarea><label>Read time</label><input id="rt" value="' + esc(cur.readTime) + '" placeholder="Leave empty for automatic"></div>' +
-      '<div class="box"><b>Featured image</b><img id="pv" alt="" class="hide"><input id="im" value="' + esc(cur.image) + '" placeholder="Image address"><p style="margin:8px 0 0"><button class="btn s" id="ch">Choose or upload</button></p></div>') +
+      '<div class="box"><b>Featured image</b><img id="pv" alt="" class="hide"><input id="im" value="' + esc(cur.image) + '" placeholder="Image address"><p style="margin:8px 0 0"><button class="btn s" id="ch">Choose or upload</button></p></div>' +
+      '<div class="box"><b>Instagram Cover Generator</b><p class="cover-note">Publish करताना Instagram Portrait, Square आणि Story covers आपोआप तयार होऊन uploads/ मध्ये सेव्ह होतील.</p><label>Preview format</label><select id="coverFormat"><option value="portrait">Instagram Portrait · 1080 × 1350</option><option value="square">Instagram Square · 1080 × 1080</option><option value="story">Instagram Story · 1080 × 1920</option></select><img id="coverPreview" class="social-cover-preview hide" alt="Social cover preview"><div class="cover-actions"><button class="btn g s" id="previewCover">Preview</button><button class="btn s" id="generateCovers">Generate & Save All</button></div><p class="cover-note" id="coverStatus"></p></div>') +
     '</div></div>';
   $('#st').value = cur.status || 'published'; if (!page) $('#se').value = SEC[cur.section] !== undefined ? cur.section : '';
   const pv = () => { const v = $('#im').value.trim(), i = $('#pv'); i.src = imgSrc(v); i.classList.toggle('hide', !v); };
-  if (!page) { pv(); $('#im').oninput = pv; $('#ch').onclick = () => { $('#dlg').showModal(); run(null, () => media($('#dbody'), p => { $('#im').value = p; pv(); dirty = true; $('#dlg').close(); })); }; }
+  if (!page) { pv(); $('#im').oninput = pv; $('#ch').onclick = () => { $('#dlg').showModal(); run(null, () => media($('#dbody'), p => { $('#im').value = p; pv(); dirty = true; $('#dlg').close(); })); }; wireCoverTools(); }
   $('#main').oninput = () => dirty = true;
   if (!page) {
     let slugManuallyEdited = !!cur.slug;
@@ -330,6 +334,66 @@ function edit(a) {
     else document.execCommand(c);
   };
 }
+/* ---- Instagram / social cover generator ---- */
+const COVER_SIZES = { portrait:[1080,1350], square:[1080,1080], story:[1080,1920] };
+function coverImage(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => resolve(im); im.onerror = () => resolve(null);
+    im.src = imgSrc(src);
+  });
+}
+function drawCover(a, format, image) {
+  const [w,h] = COVER_SIZES[format], c = document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'); x.fillStyle='#102c27'; x.fillRect(0,0,w,h);
+  // Elegant editorial image panel, with dark green and antique-gold framing.
+  const top = format==='story' ? 190 : 120, bottom = format==='story' ? 250 : 180;
+  if(image){
+    const boxH=h-top-bottom, scale=Math.max(w/image.width,boxH/image.height), iw=image.width*scale, ih=image.height*scale;
+    x.save(); x.beginPath(); x.rect(0,top,w,boxH); x.clip(); x.drawImage(image,(w-iw)/2,top+(boxH-ih)/2,iw,ih); x.restore();
+    x.fillStyle='rgba(10,24,20,.38)'; x.fillRect(0,top,w,boxH);
+  }
+  x.strokeStyle='#c6a56a'; x.lineWidth=5; x.strokeRect(34,34,w-68,h-68);
+  x.fillStyle='#d8bd83'; x.textAlign='center'; x.font='600 '+(format==='story'?42:34)+'px Georgia';
+  x.fillText('IBC BELLEZA LUXÉ',w/2,format==='story'?112:84);
+  const title=String(a.title||'').trim(), maxW=w-130, lines=[];
+  const words=title.split(/\s+/); let line='';
+  const fs = format==='story'?76:format==='square'?65:70; x.font='700 '+fs+'px Georgia';
+  for(const word of words){const test=line?line+' '+word:word;if(x.measureText(test).width>maxW&&line){lines.push(line);line=word;}else line=test;} if(line)lines.push(line);
+  const maxLines=format==='story'?5:4; if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/[.,;:]?$/,'…');}
+  const lineH=fs*1.18, blockH=lines.length*lineH, y0=top+(h-top-bottom-blockH)/2+fs*.8;
+  x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.fillStyle='#fffaf0';x.textAlign='center';
+  lines.forEach((t,i)=>x.fillText(t,w/2,y0+i*lineH,maxW));x.shadowBlur=0;
+  x.fillStyle='#d8bd83';x.font='500 '+(format==='story'?32:25)+'px Arial';
+  x.fillText(String(a.category||'FASHION · BEAUTY · LIFESTYLE').toUpperCase(),w/2,h-(format==='story'?150:105),w-100);
+  x.fillStyle='#f7f0e2';x.font='22px Arial';x.fillText('THE ART OF LIVING BEAUTIFULLY',w/2,h-(format==='story'?95:62));
+  return c;
+}
+async function makeCover(a, format, image) {
+  const canvas=drawCover(a,format,image), dataUrl=canvas.toDataURL('image/jpeg',.92), base64=dataUrl.split(',')[1];
+  const path='uploads/social-'+slug(a.slug||a.title)+'-'+format+'-'+Date.now()+'.jpg';
+  await queue(()=>putRetry(path,{message:'Admin: generate '+format+' social cover for '+a.title,content:base64},'Social cover upload failed'));
+  return path;
+}
+async function generateSocialCovers(a) {
+  if(!a.image) throw new Error('Add a featured image before generating covers.');
+  const image=await coverImage(a.image); if(!image) throw new Error('Featured image could not be loaded. Please upload the image to the Media library first.');
+  const covers={};
+  for(const format of Object.keys(COVER_SIZES)) covers[format]=await makeCover(a,format,image);
+  a.socialCovers=covers;
+  const idx=data.findIndex(x=>x.id===a.id); if(idx>=0)data[idx]={...data[idx],socialCovers:covers};
+  await commit('Admin: save generated social covers for "'+a.title+'"');
+  return covers;
+}
+function wireCoverTools() {
+  const preview=async()=>{const a={...cur,title:$('#ti').value.trim(),category:$('#ca').value.trim(),image:$('#im').value.trim(),slug:$('#slug').value.trim()};if(!a.title||!a.image)throw new Error('Enter article title and featured image first.');const im=await coverImage(a.image);if(!im)throw new Error('Featured image could not be loaded. Upload it to Media first.');const cv=drawCover(a,$('#coverFormat').value,im);$('#coverPreview').src=cv.toDataURL('image/jpeg',.9);$('#coverPreview').classList.remove('hide');};
+  $('#previewCover').onclick=e=>run(e.target,preview,'Preparing…');
+  $('#coverFormat').onchange=()=>{if(!$('#coverPreview').classList.contains('hide'))run(null,preview);};
+  $('#generateCovers').onclick=e=>run(e.target,async()=>{const a={...cur,title:$('#ti').value.trim(),category:$('#ca').value.trim(),image:$('#im').value.trim(),slug:$('#slug').value.trim()};const covers=await generateSocialCovers(a);$('#coverStatus').textContent='Saved: '+Object.values(covers).join(' · ');toast('All three Instagram covers generated and saved.');},'Generating…');
+  if(cur.socialCovers){$('#coverStatus').textContent='Previously generated: '+Object.values(cur.socialCovers).join(' · ');}
+}
+
 async function save(status) {
   const title = $('#ti').value.trim(); if (!title) throw new Error('Add a title.');
   const page = cur.type === 'page'; let id = cur.id;
@@ -346,8 +410,8 @@ async function save(status) {
   if (page) Object.assign(a, { menu: o('menu'), footer: o('footer'), listCat: $('#lc').value.trim() }); else a.showOn = [...document.querySelectorAll('.sp:checked')].map(x => x.value);
   const i = data.findIndex(x => x.id === id);
   await mutate(() => { if (i >= 0) data[i] = a; else if (page) data.push(a); else data.unshift(a); }, 'Admin: ' + (i >= 0 ? 'update' : 'add') + ' "' + title + '"');
-  if (!page && status === 'published') await publishStaticArticle(a);
-  dirty = false; show(view); toast(status === 'published' ? 'Published. Article URL and social preview page created.' : 'Draft saved.');
+  if (!page && status === 'published') { await publishStaticArticle(a); const covers=await generateSocialCovers(a); a.socialCovers=covers; }
+  dirty = false; show(view); toast(status === 'published' ? 'Published. Article page and 3 Instagram covers created.' : 'Draft saved.');
 }
 
 /* ---- connect ---- */
