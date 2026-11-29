@@ -16,7 +16,12 @@
     "footer": true,
     "listCat": "",
     "format": "html",
-    "date": "2026-11-29T18:35:23.083Z"
+    "date": "2026-11-29T18:35:23.083Z",
+    "socialCovers": {
+      "portrait": "uploads/social-ms-word-portrait-1795977326722.jpg",
+      "square": "uploads/social-ms-word-square-1795977328987.jpg",
+      "story": "uploads/social-ms-word-story-1795977331172.jpg"
+    }
   },
   {
     "id": "8nm892i18a5",
