@@ -175,6 +175,55 @@ input,select,textarea{border-color:var(--line);border-radius:3px}
 #nav{background:#173b32}
 #nav button,#nav a{border-radius:3px}
 
+
+/* IBC BELLEZA LUXÉ — DARK LUXURY SIDEBAR */
+
+#nav {
+  background: #102c27 !important;
+  padding: 12px !important;
+  border-radius: 6px;
+  min-height: 260px;
+}
+
+#nav button,
+#nav a {
+  color: #ffffff !important;
+  background: transparent;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#nav button:hover,
+#nav a:hover {
+  background: #24483f !important;
+  color: #e8d4ac !important;
+}
+
+#nav button.on {
+  background: #c6a56a !important;
+  color: #102c27 !important;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  #nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  #nav button,
+  #nav a {
+    width: auto;
+  }
+}
+
 </style></head><body>` +
     '<header class="site-header"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ.</a><p class="tag">The art of living beautifully</p></header>' +
     '<nav class="site-nav" aria-label="Main navigation">' + navHtml + '</nav>' +
