@@ -203,7 +203,12 @@
     "showOn": [
       "fashion"
     ],
-    "slug": "diva-ibc-belleza-luxé-brings-its-world-of-style-to-ott"
+    "slug": "diva-ibc-belleza-luxé-brings-its-world-of-style-to-ott",
+    "socialCovers": {
+      "portrait": "uploads/social-diva-ibc-belleza-luxé-brings-its-world-of-style-to-ott-portrait-1795968876126.jpg",
+      "square": "uploads/social-diva-ibc-belleza-luxé-brings-its-world-of-style-to-ott-square-1795968878341.jpg",
+      "story": "uploads/social-diva-ibc-belleza-luxé-brings-its-world-of-style-to-ott-story-1795968880019.jpg"
+    }
   },
   {
     "id": "fashion",
