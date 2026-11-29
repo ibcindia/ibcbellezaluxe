@@ -19,30 +19,6 @@
     "date": "2026-11-29T19:08:56.115Z"
   },
   {
-    "id": "7nx1d241i27",
-    "slug": "template",
-    "type": "post",
-    "status": "published",
-    "section": "cover",
-    "category": "",
-    "title": "Template",
-    "excerpt": "",
-    "readTime": "1 min read",
-    "image": "uploads/1794844560898-diva-article-image.jpg",
-    "body": "Demo Templates&nbsp;",
-    "showOn": [
-      "fashion",
-      "short-film-festival-html",
-      "beauty",
-      "health"
-    ],
-    "menu": false,
-    "footer": true,
-    "listCat": "",
-    "format": "html",
-    "date": "2026-11-29T18:49:46.927Z"
-  },
-  {
     "id": "8nm892i18a5",
     "slug": "kalpana-sachin-bhojane-the-art-of-transformation",
     "type": "post",
