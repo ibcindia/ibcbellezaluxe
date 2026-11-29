@@ -115,41 +115,50 @@ const staticArticle = a => {
     .filter(x => (x.type || 'post') !== 'page' && !['cover', 'featured', 'trending'].includes(x.section))
     .map(x => x.category || 'More stories'))];
   const navPages = data.filter(x => x.type === 'page' && x.menu);
-  const footerPages = data.filter(x => x.type === 'page' && x.footer !== false);
   const pageHref = p => p.link || (p.type === 'page' || !p.slug
     ? publicBase() + 'article.html?id=' + encodeURIComponent(p.id)
     : publicBase() + 'articles/' + encodeURIComponent(p.slug) + '/');
-  const navHtml = '<a href="' + publicBase() + '">Home</a>' +
-    navCats.map(c => '<a href="' + publicBase() + '#c-' + slug(c) + '">' + esc(c) + '</a>').join('') +
-    navPages.map(p => '<a href="' + esc(pageHref(p)) + '">' + esc(p.title) + '</a>').join('');
-  const footerHtml = footerPages.map(p => '<a href="' + esc(pageHref(p)) + '">' + esc(p.title) + '</a>').join('');
-  const css = `:root{--ink:#1a1820;--mute:#6b6874;--line:#e6e3ea;--acc:#5b2a4e;--soft:#f6f4f7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "Instrument Sans",system-ui,sans-serif}a{color:inherit;text-decoration:none}
-.top{text-align:center;padding:20px 24px 8px}.brand{font:700 clamp(28px,5vw,40px) "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}.tag{color:var(--mute);font-size:14px;margin:0}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;padding:12px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}nav a{padding:4px 0;border-bottom:2px solid transparent;font-size:15px}nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}.art{max-width:760px;margin:32px auto}.art h1{font:600 clamp(32px,5vw,50px)/1.1 "Cormorant Garamond",Georgia,serif;margin:6px 0 16px}.art .hero{width:100%;border-radius:4px;margin-bottom:20px}.art small{color:var(--acc);font-weight:500}.prose{font-size:18px;line-height:1.8}.prose img{max-width:100%;height:auto}.prose blockquote{border-left:3px solid var(--acc);margin:1em 0;padding-left:16px;font-style:italic;color:var(--acc)}.prose h2{font:600 clamp(28px,4vw,38px) "Cormorant Garamond",Georgia,serif;margin:1.2em 0 .4em}
-footer{padding:36px 24px;text-align:center;color:var(--mute);font-size:15px}footer .brand{color:var(--ink);font-size:26px}footer p{margin:10px auto;max-width:520px}footer a{margin:0 10px}`;
+  const navHtml = '<a href="' + publicBase() + '">HOME</a>' +
+    navCats.map(c => '<a href="' + publicBase() + '#c-' + slug(c) + '">' + esc(c).toUpperCase() + '</a>').join('') +
+    (data.some(x => (x.type || 'post') !== 'page' && x.section === 'trending')
+      ? '<a href="' + publicBase() + '#trending">TRENDING</a>' : '') +
+    navPages.map(p => '<a href="' + esc(pageHref(p)) + '">' + esc(p.title).toUpperCase() + '</a>').join('');
   const schema = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: a.title,
-    description: a.excerpt || a.title, image: image || undefined,
-    datePublished: a.date || undefined, author: { '@type': 'Organization', name: 'IBC BELLEZA LUXÉ' },
-    publisher: { '@type': 'Organization', name: 'IBC BELLEZA LUXÉ' }, mainEntityOfPage: url
-  }).replace(/</g, '\\u003c');
+    description: a.excerpt || a.title, image: image ? [image] : undefined,
+    mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'IBC BELLEZA LUXÉ', url: publicBase() }
+  }).replace(/</g, '\u003c');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' | IBC BELLEZA LUXÉ</title><meta name="description" content="' + desc + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="article"><meta property="og:site_name" content="IBC BELLEZA LUXÉ">' +
-    '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '"><meta property="og:url" content="' + url + '">' +
-    (image ? '<meta property="og:image" content="' + esc(image) + '"><meta name="twitter:image" content="' + esc(image) + '">' : '') +
-    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '"><meta name="twitter:description" content="' + desc + '">' +
-    '<scr' + 'ipt type="application/ld+json">' + schema + '</scr' + 'ipt>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
-    '<style>' + css + '</style></head><body id="top">' +
-    '<header class="top"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ.</a><p class="tag">The art of living beautifully</p></header>' +
-    '<nav aria-label="Main">' + navHtml + '</nav>' +
-    '<main class="wrap"><article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' • ' + esc(a.readTime) : '') + '</small><h1>' + title + '</h1>' +
-    (image ? '<img class="hero" src="' + esc(image) + '" alt="' + title + '">' : '') + '<div class="prose">' + body + '</div></article></main>' +
-    '<footer><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ.</a><p>' + footerHtml + '</p><p>© ' + new Date().getFullYear() + ' IBC BELLEZA LUXÉ. All Rights Reserved.</p></footer></body></html>';
+    '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">' +
+    '<meta property="og:url" content="' + url + '">' + (image ? '<meta property="og:image" content="' + esc(image) + '">' : '') +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">' +
+    '<meta name="twitter:description" content="' + desc + '">' + (image ? '<meta name="twitter:image" content="' + esc(image) + '">' : '') +
+    '<script type="application/ld+json">' + schema + '<\\/script>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">' +
+    '<style>' +
+    ':root{--green:#102e29;--green2:#0b241f;--gold:#d8b66a;--paper:#fbfaf7;--ink:#102e29;--muted:#77736b;--line:#ded8c9}' +
+    '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Instrument Sans",Arial,sans-serif}' +
+    '.site-header{background:var(--green);color:var(--gold);text-align:center;padding:34px 18px 22px;border-bottom:1px solid rgba(216,182,106,.35)}' +
+    '.brand{display:inline-block;color:var(--gold);text-decoration:none;font:700 clamp(30px,5vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.09em}' +
+    '.tag{margin:16px 0 0;color:#f0d99e;font-size:12px;letter-spacing:.22em;text-transform:uppercase}' +
+    '.site-nav{display:flex;justify-content:center;align-items:center;gap:8px 34px;flex-wrap:wrap;padding:18px 18px;background:var(--green2);border-bottom:1px solid rgba(216,182,106,.45)}' +
+    '.site-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.07em;white-space:nowrap}.site-nav a:hover,.site-nav a:focus{color:var(--gold)}' +
+    '.art{max-width:900px;margin:42px auto 70px;padding:0 28px}.art>small{color:#a87832;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}' +
+    '.art h1{font:600 clamp(36px,5vw,58px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--green);margin:10px 0 24px}' +
+    '.hero{display:block;width:100%;height:auto;max-height:680px;object-fit:cover;margin:0 0 28px;border-radius:2px}.prose{font-size:18px;line-height:1.85;color:#282923}' +
+    '.prose p{margin:0 0 1.2em}.prose h2{font:600 32px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--green);margin:1.5em 0 .5em}' +
+    '.prose h3{font:600 25px "Cormorant Garamond",Georgia,serif;color:var(--green)}.prose img{max-width:100%;height:auto}.prose blockquote{border-left:3px solid var(--gold);margin:1.4em 0;padding:8px 20px;color:#66542d;font-style:italic;background:#f4f0e6}' +
+    '.site-footer{background:var(--green);color:#e9dfc6;text-align:center;padding:34px 18px 28px;border-top:3px solid var(--gold)}.site-footer .brand{font-size:28px}.site-footer p{margin:12px 0 0;font-size:12px;letter-spacing:.06em;color:#d8cba9}' +
+    'a{color:#946d2e}@media(max-width:700px){.site-header{padding:28px 14px 20px}.tag{font-size:10px;letter-spacing:.12em}.site-nav{gap:10px 18px;padding:14px 12px}.site-nav a{font-size:11px}.art{margin:28px auto 48px;padding:0 18px}.prose{font-size:17px}}' +
+    '</style></head><body>' +
+    '<header class="site-header"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ</a><p class="tag">FASHION · BEAUTY · LIFESTYLE · CULTURE · ENTERTAINMENT</p></header>' +
+    '<nav class="site-nav" aria-label="Main navigation">' + navHtml + '</nav>' +
+    '<article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' · ' + esc(a.readTime) + ' read' : '') + '</small><h1>' + title + '</h1>' +
+    (image ? '<img class="hero" src="' + esc(image) + '" alt="' + title + '">' : '') + '<div class="prose">' + body + '</div></article>' +
+    '<footer class="site-footer"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ</a><p>© 2026 IBC BELLEZA LUXÉ. ALL RIGHTS RESERVED.</p></footer></body></html>';
 };
 async function publishStaticArticle(a) {
   const path = 'articles/' + (a.slug || a.id) + '/index.html';
