@@ -211,18 +211,14 @@ const staticArticle = a => {
   const title = esc(a.title), desc = esc(a.excerpt || a.title), url = postUrl(a), image = absoluteImage(a.image);
   const body = (a.format === 'html' ? (a.body || '') : md(a.body || ''))
     .replace(/src="uploads\//g, 'src="' + publicBase() + 'uploads/');
-  const navCats = [...new Set(data
-    .filter(x => (x.type || 'post') !== 'page' && !['cover', 'featured', 'trending'].includes(x.section))
-    .map(x => x.category || 'More stories'))];
-  const navPages = data.filter(x => x.type === 'page' && x.menu);
-  const pageHref = p => p.link || (p.type === 'page' || !p.slug
-    ? publicBase() + 'article.html?id=' + encodeURIComponent(p.id)
-    : publicBase() + 'articles/' + encodeURIComponent(p.slug) + '/');
-  const navHtml = '<a href="' + publicBase() + '">Home</a>' +
-    navCats.map(c => '<a href="' + publicBase() + '#c-' + slug(c) + '">' + esc(c) + '</a>').join('') +
-    (data.some(x => (x.type || 'post') !== 'page' && x.section === 'trending')
-      ? '<a href="' + publicBase() + '#trending">Trending</a>' : '') +
-    navPages.map(p => '<a href="' + esc(pageHref(p)) + '">' + esc(p.title) + '</a>').join('');
+  const navHtml = '<a href="' + publicBase() + 'index.html#top">Home</a>' +
+    '<a href="' + publicBase() + 'index.html#stories">Latest</a>' +
+    '<a href="' + publicBase() + 'index.html#c-super-kids">Super Kids</a>' +
+    '<a href="' + publicBase() + 'index.html#c-beauty-pageant">Beauty Pageant</a>' +
+    '<a href="' + publicBase() + 'article.html?id=fashion">Fashion</a>' +
+    '<a href="' + publicBase() + 'short-film-festival.html">Short Film Festival</a>' +
+    '<a href="' + publicBase() + 'article.html?id=beauty">Beauty</a>' +
+    '<a href="' + publicBase() + 'article.html?id=health">Health</a>';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' | IBC BELLEZA LUXÉ</title><meta name="description" content="' + desc + '">' +
     '<link rel="canonical" href="' + url + '">' +
