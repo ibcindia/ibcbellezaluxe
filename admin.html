@@ -304,12 +304,21 @@ function edit(a) {
   $('#main').innerHTML = '<div class="hd"><button class="btn g" id="bk">← Back</button><span><button class="btn g" id="sd">Save draft</button> <button class="btn" id="pb">Publish</button></span></div>' +
     '<div class="ed"><div class="paper"><input class="ttl" id="ti" placeholder="Add title" value="' + esc(cur.title) + '">' +
     (page ? '<label>Permalink (web address)</label><input id="sl" value="' + esc(cur.id) + '" placeholder="about-us"' + (isNew ? '' : ' disabled') + '>' :
-      '<label>Article URL (auto-generated from title)</label><input id="slug" value="' + esc(cur.slug || (cur.title ? slug(cur.title) : '')) + '" placeholder="article-title"><small style="color:var(--mute)">Title बदलल्यास URL आपोआप अपडेट होईल. आवश्यक असल्यास येथे बदल करू शकता.</small>') +
-    '<div class="tb" id="tb"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="h2">H2</button><button data-c="blockquote">❝</button><button data-c="ul">• List</button><button data-c="link">Link</button><button data-c="img">Image</button><button data-c="clear">Clear</button></div>' +
+      '<label>Article Slug / URL</label><input id="slug" value="' + esc(cur.slug || (cur.title ? slug(cur.title) : '')) + '" placeholder="article-title"><small style="color:var(--mute)">Title बदलल्यास slug आपोआप तयार होईल. आवश्यक असल्यास येथे स्वतः बदल करू शकता.</small>') +
+    '<div class="tb" id="tb">
+       <button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i>I</i></button>
+       <button data-c="h2" title="Heading 2">H2</button><button data-c="blockquote" title="Quote">❝</button>
+       <button data-c="ul" title="Bullet list">• List</button>
+       <span style="width:1px;background:var(--line);margin:0 3px"></span>
+       <button data-c="justifyLeft" title="Align left">⇤ Left</button><button data-c="justifyCenter" title="Align center">↔ Center</button>
+       <button data-c="justifyRight" title="Align right">⇥ Right</button><button data-c="justifyFull" title="Justify">☰ Justify</button>
+       <span style="width:1px;background:var(--line);margin:0 3px"></span>
+       <button data-c="link">Link</button><button data-c="img">Image</button><button data-c="clear">Clear</button>
+     </div>' +
     '<div id="bd" contenteditable="true">' + html + '</div></div><div class="side">' +
     '<div class="box"><b>Status</b><select id="st"><option value="draft">Draft</option><option value="published">Published</option></select></div>' +
     (page ? pageBox() : postPages() + '<div class="box"><b>Post details</b><label>Home page section</label><select id="se">' + Object.entries(SEC).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select>' +
-      '<label>Category</label><input id="ca" list="cl" value="' + esc(cur.category) + '" placeholder="Fashion, Beauty, Travel…">' + dl() + '<label>Short description</label><textarea id="ex" rows="3">' + esc(cur.excerpt) + '</textarea><label>Read time</label><input id="rt" value="' + esc(cur.readTime) + '" placeholder="Leave empty for automatic"></div>' +
+      '<label>Category</label><input id="ca" list="cl" value="' + esc(cur.category) + '" placeholder="Fashion, Beauty, Travel…">' + dl() + '<label>Short description</label><textarea id="ex" rows="3">' + esc(cur.excerpt) + '</textarea><label>Hashtags</label><textarea id="ht" rows="3" placeholder="#WinterFashion2026 #LuxuryFashion #IBCBellezaLuxe">' + esc(Array.isArray(cur.hashtags) ? cur.hashtags.join(' ') : (cur.hashtags || '')) + '</textarea><small style="color:var(--mute)">Add hashtags separated by spaces. They will be saved with this article.</small><label>Read time</label><input id="rt" value="' + esc(cur.readTime) + '" placeholder="Leave empty for automatic"></div>' +
       '<div class="box"><b>Featured image</b><img id="pv" alt="" class="hide"><input id="im" value="' + esc(cur.image) + '" placeholder="Image address"><p style="margin:8px 0 0"><button class="btn s" id="ch">Choose or upload</button></p></div>') +
     '</div></div>';
   $('#st').value = cur.status || 'published'; if (!page) $('#se').value = SEC[cur.section] !== undefined ? cur.section : '';
@@ -343,7 +352,7 @@ async function save(status) {
   const body = fromEd($('#bd').innerHTML), words = $('#bd').innerText.trim().split(/\s+/).filter(Boolean).length;
   const a = { ...cur, id, title, status, body, format: 'html', date: cur.date || new Date().toISOString() };
   if (!page) {
-    Object.assign(a, { section: $('#se').value, category: $('#ca').value.trim(), excerpt: $('#ex').value.trim(), image: $('#im').value.trim(), slug: slug($('#slug').value || title) });
+    Object.assign(a, { section: $('#se').value, category: $('#ca').value.trim(), excerpt: $('#ex').value.trim(), hashtags: $('#ht').value.trim().split(/\s+/).filter(Boolean), image: $('#im').value.trim(), slug: slug($('#slug').value || title) });
     if (data.some(x => x.id !== id && (x.slug || slug(x.title || '')) === a.slug)) throw new Error('This article URL is already used. Change the URL slug.');
     a.readTime = $('#rt').value.trim() || Math.max(1, Math.round(words / 200)) + ' min read';
     if (status === 'published' && !a.image) throw new Error('Add a featured image before publishing.');
