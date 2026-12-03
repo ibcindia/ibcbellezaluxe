@@ -22,7 +22,6 @@
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('article.html')}?id=fashion">Fashion</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
-
   <span class="ibc-dynamic-nav"></span>
  </nav>`;
 
