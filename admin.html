@@ -387,7 +387,7 @@ const categoryManager = () => {
 };
 const ck = (on, cls, v, t) => '<label class="chk"><input type="checkbox" class="' + cls + '" value="' + esc(v) + '"' + (on ? ' checked' : '') + '> ' + esc(t) + '</label>';
 const pageBox = () => '<div class="box"><b>Page settings</b>' + ck(cur.menu, 'o', 'menu', 'Show in top menu') + ck(cur.footer !== false, 'o', 'footer', 'Show in footer') +
-  '<label>Auto-list a category here (optional)</label><input id="lc" list="cl" value="' + esc(cur.listCat || '') + '" placeholder="e.g. Fashion">' + dl() + '</div>' + categoryFields();
+  '<label>Auto-list a category here (optional)</label><input id="lc" list="cl" value="' + esc(cur.listCat || '') + '" placeholder="e.g. Fashion">' + dl() + '</div>';
 const postPages = () => { const P = data.filter(x => x.type === 'page'); return '<div class="box"><b>Also show on pages</b>' +
   (P.length ? P.map(p => ck((cur.showOn || []).includes(p.id), 'sp', p.id, p.title)).join('') : '<p class="em" style="padding:8px">No pages yet.</p>') + '</div>'; };
 function edit(a) {
