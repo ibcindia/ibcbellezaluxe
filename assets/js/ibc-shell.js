@@ -14,13 +14,11 @@
   </a>
   <p class="ibc-tag">Fashion · Beauty · Lifestyle · Culture · Entertainment</p>
  </div>
-
  <nav class="ibc-nav" aria-label="Main navigation">
   <a href="${url('index.html')}#top">Home</a>
   <a href="${url('index.html')}#stories">Latest</a>
   <a href="${url('index.html')}#c-super-kids">Super Kids</a>
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
-  <a href="${url('article.html')}?id=fashion">Fashion</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
   <span class="ibc-dynamic-nav"></span>
  </nav>`;
@@ -32,9 +30,7 @@
  <a class="ibc-footbrand" href="${url('index.html')}">
   IBC BELLEZA <span>LUXÉ</span>
  </a>
-
  <p>A global destination for fashion, beauty, lifestyle, culture and extraordinary personalities. Presented by International Broadcasting Corporation.</p>
-
  <div class="ibc-footlinks">
   <a href="${url('index.html')}#top">Home</a>
   <a href="${url('index.html')}#stories">Latest Stories</a>
@@ -44,7 +40,6 @@
   <a href="${url('index.html')}#contact">Contact</a>
   <span class="ibc-dynamic-footer"></span>
  </div>
-
  <p class="ibc-copy">© 2026 International Broadcasting Corporation. All Rights Reserved.</p>`;
 
  document.body.insertBefore(header,document.body.firstChild);
@@ -74,9 +69,7 @@
    const makeLink=item=>{
     const link=document.createElement('a');
     link.textContent=item.title||'Untitled Page';
-    link.href=url('articles/'+encodeURIComponent(item.slug||item.id)+'/');
-    link.style.marginRight='18px';
-    link.style.display='inline-block';
+    link.href=url('article.html')+'?id='+encodeURIComponent(item.id);
     return link;
    };
 
