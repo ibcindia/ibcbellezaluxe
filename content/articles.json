@@ -333,7 +333,7 @@
     "body": "",
     "showOn": [],
     "menu": true,
-    "footer": false,
+    "footer": true,
     "listCat": "",
     "format": "html",
     "date": "2026-12-03T19:47:30.924Z"
