@@ -46,6 +46,8 @@ aside a{display:block;padding:9px 12px;color:var(--acc);font-size:14px}
 .ttl{font:600 36px/1.15 var(--serif);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0 10px}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px;position:sticky;top:56px;background:#fff;padding:6px 0;z-index:3}
 .tb button{min-width:36px;padding:5px 9px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.tb button:hover{border-color:var(--acc);color:var(--acc)}
+.tb button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #bd{min-height:380px;border:1px solid var(--line);border-radius:6px;padding:16px;font:18px/1.7 var(--serif);outline-color:var(--acc)}
 #bd img,.prose img{max-width:100%;height:auto}
 #bd h2{font:600 28px var(--serif);margin:1em 0 .3em}
@@ -56,15 +58,106 @@ aside a{display:block;padding:9px 12px;color:var(--acc);font-size:14px}
 .grid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
 .grid div{display:flex;gap:6px;padding:6px;justify-content:center}
+.social-cover-preview{width:100%;border-radius:6px;display:block;margin:10px 0;background:#eee}.cover-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cover-note{font-size:12px;color:var(--mute);line-height:1.45}
 dialog{width:min(820px,94vw);border:0;border-radius:12px;padding:20px;max-height:86vh}
 dialog::backdrop{background:rgba(20,10,20,.5)}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:50}
 #toast.on{opacity:1}#toast.err{background:var(--bad)}
 input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px 0}
+#nav{padding:8px;border-radius:8px}#nav button,#nav a{color:#f5ecdc}
+#nav button.on{background:#c6a56a;color:#102c27}
+#authGate{max-width:440px}#authGate input[readonly]{background:#f8f6f1}
+@media(max-width:800px){#nav{display:flex;gap:4px}#nav button,#nav a{font-size:13px;padding:8px}}
+
+
+
+/* FINAL SIDEBAR OVERRIDE — IBC BELLEZA LUXÉ DARK LUXURY */
+#app .shell {
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 24px !important;
+}
+#app #nav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 260px !important;
+  padding: 14px !important;
+  margin: 0 !important;
+  background: #102c27 !important;
+  border: 1px solid #294a40 !important;
+  border-radius: 7px !important;
+}
+#app #nav button,
+#app #nav a {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 10px 13px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#app #nav button:hover,
+#app #nav a:hover,
+#app #nav button:focus-visible,
+#app #nav a:focus-visible {
+  color: #e8d4ac !important;
+  background: #294a40 !important;
+  outline: none !important;
+}
+#app #nav button.on,
+#app #nav button.on:hover {
+  color: #102c27 !important;
+  background: #c6a56a !important;
+  border-color: #c6a56a !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 800px) {
+  #app .shell { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  #app #nav {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    min-height: 0 !important;
+  }
+  #app #nav button, #app #nav a {
+    width: auto !important;
+    flex: 0 1 auto !important;
+  }
+}
 </style>
 </head>
 <body>
-<div id="gate" class="gate">
+<div id="authGate" class="gate">
+  <h1>IBC Belleza Luxé</h1>
+  <p style="color:var(--mute);margin:0 0 6px">Private Analytics & Admin Access</p>
+  <p>Sign in with the authorised administrator email to continue.</p>
+  <form id="authForm">
+    <label>Administrator email</label>
+    <input id="authEmail" type="email" value="ibcindiaceo@gmail.com" readonly>
+    <button class="btn" id="sendMagicLink">Send secure sign-in link</button>
+  </form>
+  <p id="authMsg" style="font-size:13px;color:var(--mute)" aria-live="polite"></p>
+</div>
+<div id="gate" class="gate hide">
   <h1>IBC Belleza Luxé</h1>
   <p style="color:var(--mute);margin:0 0 6px">Sign in to manage your site.</p>
   <form id="cf">
@@ -82,14 +175,23 @@ input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px
 <div id="app" class="hide">
   <header class="bar"><span class="brand">IBC Belleza Luxé <small>Admin</small></span><span><small id="conn"></small><button class="btn g s" id="out">Sign out</button></span></header>
   <div class="shell">
-    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><a href="index.html" target="_blank">View site ↗</a></aside>
+    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><button data-v="analytics">Article Analytics</button><a href="index.html" target="_blank">View site ↗</a></aside>
     <main id="main"></main>
   </div>
 </div>
 <dialog id="dlg"><div id="dbody"></div><p style="text-align:right;margin:12px 0 0"><button class="btn g" onclick="dlg.close()">Close</button></p></dialog>
 <div id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script>
+const SUPABASE_URL = 'https://xjecjmmdapavymbwagsv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx';
+const ANALYTICS_ENDPOINT = SUPABASE_URL + '/functions/v1/ibc-article-analytics';
+const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+const ADMIN_EMAIL = 'ibcindiaceo@gmail.com';
+let authEntered = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -111,54 +213,22 @@ const staticArticle = a => {
   const title = esc(a.title), desc = esc(a.excerpt || a.title), url = postUrl(a), image = absoluteImage(a.image);
   const body = (a.format === 'html' ? (a.body || '') : md(a.body || ''))
     .replace(/src="uploads\//g, 'src="' + publicBase() + 'uploads/');
-  const navCats = [...new Set(data
-    .filter(x => (x.type || 'post') !== 'page' && !['cover', 'featured', 'trending'].includes(x.section))
-    .map(x => x.category || 'More stories'))];
-  const navPages = data.filter(x => x.type === 'page' && x.menu);
-  const pageHref = p => p.link || (p.type === 'page' || !p.slug
-    ? publicBase() + 'article.html?id=' + encodeURIComponent(p.id)
-    : publicBase() + 'articles/' + encodeURIComponent(p.slug) + '/');
-  const navHtml = '<a href="' + publicBase() + '">HOME</a>' +
-    navCats.map(c => '<a href="' + publicBase() + '#c-' + slug(c) + '">' + esc(c).toUpperCase() + '</a>').join('') +
-    (data.some(x => (x.type || 'post') !== 'page' && x.section === 'trending')
-      ? '<a href="' + publicBase() + '#trending">TRENDING</a>' : '') +
-    navPages.map(p => '<a href="' + esc(pageHref(p)) + '">' + esc(p.title).toUpperCase() + '</a>').join('');
-  const schema = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Article', headline: a.title,
-    description: a.excerpt || a.title, image: image ? [image] : undefined,
-    mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'IBC BELLEZA LUXÉ', url: publicBase() }
-  }).replace(/</g, '\u003c');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' | IBC BELLEZA LUXÉ</title><meta name="description" content="' + desc + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="article"><meta property="og:site_name" content="IBC BELLEZA LUXÉ">' +
     '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">' +
-    '<meta property="og:url" content="' + url + '">' + (image ? '<meta property="og:image" content="' + esc(image) + '">' : '') +
+    '<meta property="og:url" content="' + url + '">' + (image ? '<meta property="og:image" content="' + esc(image) + '"><meta property="og:image:secure_url" content="' + esc(image) + '">' : '') +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">' +
     '<meta name="twitter:description" content="' + desc + '">' + (image ? '<meta name="twitter:image" content="' + esc(image) + '">' : '') +
-    '<script type="application/ld+json">' + schema + '</scr' + 'ipt>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">' +
-    '<style>' +
-    ':root{--green:#102e29;--green2:#0b241f;--gold:#d8b66a;--paper:#fbfaf7;--ink:#102e29;--muted:#77736b;--line:#ded8c9}' +
-    '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Instrument Sans",Arial,sans-serif}' +
-    '.site-header{background:var(--green);color:var(--gold);text-align:center;padding:34px 18px 22px;border-bottom:1px solid rgba(216,182,106,.35)}' +
-    '.brand{display:inline-block;color:var(--gold);text-decoration:none;font:700 clamp(30px,5vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.09em}' +
-    '.tag{margin:16px 0 0;color:#f0d99e;font-size:12px;letter-spacing:.22em;text-transform:uppercase}' +
-    '.site-nav{display:flex;justify-content:center;align-items:center;gap:8px 34px;flex-wrap:wrap;padding:18px 18px;background:var(--green2);border-bottom:1px solid rgba(216,182,106,.45)}' +
-    '.site-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.07em;white-space:nowrap}.site-nav a:hover,.site-nav a:focus{color:var(--gold)}' +
-    '.art{max-width:900px;margin:42px auto 70px;padding:0 28px}.art>small{color:#a87832;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}' +
-    '.art h1{font:600 clamp(36px,5vw,58px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--green);margin:10px 0 24px}' +
-    '.hero{display:block;width:100%;height:auto;max-height:680px;object-fit:cover;margin:0 0 28px;border-radius:2px}.prose{font-size:18px;line-height:1.85;color:#282923}' +
-    '.prose p{margin:0 0 1.2em}.prose h2{font:600 32px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--green);margin:1.5em 0 .5em}' +
-    '.prose h3{font:600 25px "Cormorant Garamond",Georgia,serif;color:var(--green)}.prose img{max-width:100%;height:auto}.prose blockquote{border-left:3px solid var(--gold);margin:1.4em 0;padding:8px 20px;color:#66542d;font-style:italic;background:#f4f0e6}' +
-    '.site-footer{background:var(--green);color:#e9dfc6;text-align:center;padding:34px 18px 28px;border-top:3px solid var(--gold)}.site-footer .brand{font-size:28px}.site-footer p{margin:12px 0 0;font-size:12px;letter-spacing:.06em;color:#d8cba9}' +
-    'a{color:#946d2e}@media(max-width:700px){.site-header{padding:28px 14px 20px}.tag{font-size:10px;letter-spacing:.12em}.site-nav{gap:10px 18px;padding:14px 12px}.site-nav a{font-size:11px}.art{margin:28px auto 48px;padding:0 18px}.prose{font-size:17px}}' +
-    '</style></head><body>' +
-    '<header class="site-header"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ</a><p class="tag">FASHION · BEAUTY · LIFESTYLE · CULTURE · ENTERTAINMENT</p></header>' +
-    '<nav class="site-nav" aria-label="Main navigation">' + navHtml + '</nav>' +
-    '<article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' · ' + esc(a.readTime) + ' read' : '') + '</small><h1>' + title + '</h1>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
+    '<link rel="stylesheet" href="../../assets/css/ibc-shell.css">' +
+    '<style>*{box-sizing:border-box}body{margin:0;color:#17221e;background:#fbfaf7;font:16px/1.6 Instrument Sans,Arial,sans-serif}.art{max-width:900px;margin:38px auto;padding:0 24px}.art h1{font:600 clamp(34px,5vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:#173b32;margin:14px 0 22px}.art small{color:#8b754e;letter-spacing:.08em;text-transform:uppercase}.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;margin:18px 0 26px}.prose{font-size:18px;line-height:1.85;color:#252a26}.prose img{max-width:100%;height:auto}.prose h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:#173b32}.prose a{color:#806239}@media(max-width:600px){.art{margin:26px auto;padding:0 17px}.prose{font-size:16px}}</style>' +
+    '</head><body>' +
+    '<article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' • ' + esc(a.readTime) : '') + '</small><h1>' + title + '</h1>' +
     (image ? '<img class="hero" src="' + esc(image) + '" alt="' + title + '">' : '') + '<div class="prose">' + body + '</div></article>' +
-    '<footer class="site-footer"><a class="brand" href="' + publicBase() + '">IBC BELLEZA LUXÉ</a><p>© 2026 IBC BELLEZA LUXÉ. ALL RIGHTS RESERVED.</p></footer></body></html>';
+    '<script>(function(){const endpoint="https://xjecjmmdapavymbwagsv.supabase.co/functions/v1/ibc-article-analytics";const key="sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx";const parts=location.pathname.split("/").filter(Boolean);const articleSlug=decodeURIComponent(parts[parts.length-1]||"");if(!articleSlug)return;let visitor=localStorage.getItem("ibcArticleVisitor");if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2))+Math.random().toString(36).slice(2);localStorage.setItem("ibcArticleVisitor",visitor)}const started=Date.now();let eventId=null;fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({action:"track",slug:articleSlug,visitorId:visitor,referrer:document.referrer}),keepalive:true}).then(r=>r.json()).then(x=>{if(x&&x.ok)eventId=x.eventId}).catch(()=>{});let sent=false;function sendDuration(){if(sent||!eventId)return;sent=true;const seconds=Math.min(86400,Math.floor((Date.now()-started)/1000));fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({action:"duration",eventId:eventId,visitorId:visitor,seconds:seconds}),keepalive:true}).catch(()=>{})}addEventListener("pagehide",sendDuration);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sendDuration()})})();<\/script>' +
+    '<script src="../../assets/js/ibc-shell.js" data-root="../../" defer><\/script></body></html>';
 };
 async function publishStaticArticle(a) {
   const path = 'articles/' + (a.slug || a.id) + '/index.html';
@@ -267,6 +337,7 @@ function show(v) {
   if (dirty && !confirm('You have unsaved changes. Leave without saving?')) return;
   dirty = false; view = v; flt = 'all'; q = '';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'analytics') { return run(null, loadAnalytics); }
   if (v === 'media') { $('#main').innerHTML = ''; return run(null, () => media($('#main'))); }
   const nm = v === 'post' ? 'Posts' : 'Pages';
   $('#main').innerHTML = '<div class="hd"><h1>' + nm + '</h1><button class="btn" id="add">Add new</button></div><div class="f"><div class="seg">' +
@@ -304,17 +375,18 @@ function edit(a) {
   $('#main').innerHTML = '<div class="hd"><button class="btn g" id="bk">← Back</button><span><button class="btn g" id="sd">Save draft</button> <button class="btn" id="pb">Publish</button></span></div>' +
     '<div class="ed"><div class="paper"><input class="ttl" id="ti" placeholder="Add title" value="' + esc(cur.title) + '">' +
     (page ? '<label>Permalink (web address)</label><input id="sl" value="' + esc(cur.id) + '" placeholder="about-us"' + (isNew ? '' : ' disabled') + '>' :
-      '<label>Article Slug / URL</label><input id="slug" value="' + esc(cur.slug || (cur.title ? slug(cur.title) : '')) + '" placeholder="article-title"><small style="color:var(--mute)">Title बदलल्यास slug आपोआप तयार होईल. आवश्यक असल्यास येथे स्वतः बदल करू शकता.</small>') +
-    '<div class="tb" id="tb"><button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i>I</i></button><button data-c="h2" title="Heading 2">H2</button><button data-c="blockquote" title="Quote">❝</button><button data-c="ul" title="Bullet list">• List</button><span style="width:1px;background:var(--line);margin:0 3px"></span><button data-c="justifyLeft" title="Align left">⇤ Left</button><button data-c="justifyCenter" title="Align center">↔ Center</button><button data-c="justifyRight" title="Align right">⇥ Right</button><button data-c="justifyFull" title="Justify">☰ Justify</button><span style="width:1px;background:var(--line);margin:0 3px"></span><button data-c="link">Link</button><button data-c="img">Image</button><button data-c="clear">Clear</button></div>' +
+      '<label>Article URL (auto-generated from title)</label><input id="slug" value="' + esc(cur.slug || (cur.title ? slug(cur.title) : '')) + '" placeholder="article-title"><small style="color:var(--mute)">Title बदलल्यास URL आपोआप अपडेट होईल. आवश्यक असल्यास येथे बदल करू शकता.</small>') +
+    '<div class="tb" id="tb"><button type="button" data-c="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-c="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-c="h2" title="Heading 2">H2</button><button type="button" data-c="blockquote" title="Block quote">❝</button><button type="button" data-c="ul" title="Bulleted list">• List</button><button type="button" data-c="justifyLeft" title="Align left" aria-label="Align left">Left</button><button type="button" data-c="justifyCenter" title="Align center" aria-label="Align center">Center</button><button type="button" data-c="justifyRight" title="Align right" aria-label="Align right">Right</button><button type="button" data-c="justifyFull" title="Justify text" aria-label="Justify text">Justify</button><button type="button" data-c="link" title="Insert link">Link</button><button type="button" data-c="img" title="Insert image">Image</button><button type="button" data-c="clear" title="Clear formatting">Clear</button></div>' +
     '<div id="bd" contenteditable="true">' + html + '</div></div><div class="side">' +
     '<div class="box"><b>Status</b><select id="st"><option value="draft">Draft</option><option value="published">Published</option></select></div>' +
     (page ? pageBox() : postPages() + '<div class="box"><b>Post details</b><label>Home page section</label><select id="se">' + Object.entries(SEC).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select>' +
-      '<label>Category</label><input id="ca" list="cl" value="' + esc(cur.category) + '" placeholder="Fashion, Beauty, Travel…">' + dl() + '<label>Short description</label><textarea id="ex" rows="3">' + esc(cur.excerpt) + '</textarea><label>Hashtags</label><textarea id="ht" rows="3" placeholder="#WinterFashion2026 #LuxuryFashion #IBCBellezaLuxe">' + esc(Array.isArray(cur.hashtags) ? cur.hashtags.join(' ') : (cur.hashtags || '')) + '</textarea><small style="color:var(--mute)">Add hashtags separated by spaces. They will be saved with this article.</small><label>Read time</label><input id="rt" value="' + esc(cur.readTime) + '" placeholder="Leave empty for automatic"></div>' +
-      '<div class="box"><b>Featured image</b><img id="pv" alt="" class="hide"><input id="im" value="' + esc(cur.image) + '" placeholder="Image address"><p style="margin:8px 0 0"><button class="btn s" id="ch">Choose or upload</button></p></div>') +
+      '<label>Category</label><input id="ca" list="cl" value="' + esc(cur.category) + '" placeholder="Fashion, Beauty, Travel…">' + dl() + '<label>Short description</label><textarea id="ex" rows="3">' + esc(cur.excerpt) + '</textarea><label>Read time</label><input id="rt" value="' + esc(cur.readTime) + '" placeholder="Leave empty for automatic"></div>' +
+      '<div class="box"><b>Featured image</b><img id="pv" alt="" class="hide"><input id="im" value="' + esc(cur.image) + '" placeholder="Image address"><p style="margin:8px 0 0"><button class="btn s" id="ch">Choose or upload</button></p></div>' +
+      '<div class="box"><b>Instagram Cover Generator</b><p class="cover-note">Publish करताना Instagram Portrait, Square आणि Story covers आपोआप तयार होऊन uploads/ मध्ये सेव्ह होतील.</p><label>Preview format</label><select id="coverFormat"><option value="portrait">Instagram Portrait · 1080 × 1350</option><option value="square">Instagram Square · 1080 × 1080</option><option value="story">Instagram Story · 1080 × 1920</option></select><img id="coverPreview" class="social-cover-preview hide" alt="Social cover preview"><div class="cover-actions"><button class="btn g s" id="previewCover">Preview</button><button class="btn s" id="generateCovers">Generate & Save All</button></div><p class="cover-note" id="coverStatus"></p></div>') +
     '</div></div>';
   $('#st').value = cur.status || 'published'; if (!page) $('#se').value = SEC[cur.section] !== undefined ? cur.section : '';
   const pv = () => { const v = $('#im').value.trim(), i = $('#pv'); i.src = imgSrc(v); i.classList.toggle('hide', !v); };
-  if (!page) { pv(); $('#im').oninput = pv; $('#ch').onclick = () => { $('#dlg').showModal(); run(null, () => media($('#dbody'), p => { $('#im').value = p; pv(); dirty = true; $('#dlg').close(); })); }; }
+  if (!page) { pv(); $('#im').oninput = pv; $('#ch').onclick = () => { $('#dlg').showModal(); run(null, () => media($('#dbody'), p => { $('#im').value = p; pv(); dirty = true; $('#dlg').close(); })); }; wireCoverTools(); }
   $('#main').oninput = () => dirty = true;
   if (!page) {
     let slugManuallyEdited = !!cur.slug;
@@ -336,6 +408,66 @@ function edit(a) {
     else document.execCommand(c);
   };
 }
+/* ---- Instagram / social cover generator ---- */
+const COVER_SIZES = { portrait:[1080,1350], square:[1080,1080], story:[1080,1920] };
+function coverImage(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => resolve(im); im.onerror = () => resolve(null);
+    im.src = imgSrc(src);
+  });
+}
+function drawCover(a, format, image) {
+  const [w,h] = COVER_SIZES[format], c = document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'); x.fillStyle='#102c27'; x.fillRect(0,0,w,h);
+  // Elegant editorial image panel, with dark green and antique-gold framing.
+  const top = format==='story' ? 190 : 120, bottom = format==='story' ? 250 : 180;
+  if(image){
+    const boxH=h-top-bottom, scale=Math.max(w/image.width,boxH/image.height), iw=image.width*scale, ih=image.height*scale;
+    x.save(); x.beginPath(); x.rect(0,top,w,boxH); x.clip(); x.drawImage(image,(w-iw)/2,top+(boxH-ih)/2,iw,ih); x.restore();
+    x.fillStyle='rgba(10,24,20,.38)'; x.fillRect(0,top,w,boxH);
+  }
+  x.strokeStyle='#c6a56a'; x.lineWidth=5; x.strokeRect(34,34,w-68,h-68);
+  x.fillStyle='#d8bd83'; x.textAlign='center'; x.font='600 '+(format==='story'?42:34)+'px Georgia';
+  x.fillText('IBC BELLEZA LUXÉ',w/2,format==='story'?112:84);
+  const title=String(a.title||'').trim(), maxW=w-130, lines=[];
+  const words=title.split(/\s+/); let line='';
+  const fs = format==='story'?76:format==='square'?65:70; x.font='700 '+fs+'px Georgia';
+  for(const word of words){const test=line?line+' '+word:word;if(x.measureText(test).width>maxW&&line){lines.push(line);line=word;}else line=test;} if(line)lines.push(line);
+  const maxLines=format==='story'?5:4; if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/[.,;:]?$/,'…');}
+  const lineH=fs*1.18, blockH=lines.length*lineH, y0=top+(h-top-bottom-blockH)/2+fs*.8;
+  x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.fillStyle='#fffaf0';x.textAlign='center';
+  lines.forEach((t,i)=>x.fillText(t,w/2,y0+i*lineH,maxW));x.shadowBlur=0;
+  x.fillStyle='#d8bd83';x.font='500 '+(format==='story'?32:25)+'px Arial';
+  x.fillText(String(a.category||'FASHION · BEAUTY · LIFESTYLE').toUpperCase(),w/2,h-(format==='story'?150:105),w-100);
+  x.fillStyle='#f7f0e2';x.font='22px Arial';x.fillText('THE ART OF LIVING BEAUTIFULLY',w/2,h-(format==='story'?95:62));
+  return c;
+}
+async function makeCover(a, format, image) {
+  const canvas=drawCover(a,format,image), dataUrl=canvas.toDataURL('image/jpeg',.92), base64=dataUrl.split(',')[1];
+  const path='uploads/social-'+slug(a.slug||a.title)+'-'+format+'-'+Date.now()+'.jpg';
+  await queue(()=>putRetry(path,{message:'Admin: generate '+format+' social cover for '+a.title,content:base64},'Social cover upload failed'));
+  return path;
+}
+async function generateSocialCovers(a) {
+  if(!a.image) throw new Error('Add a featured image before generating covers.');
+  const image=await coverImage(a.image); if(!image) throw new Error('Featured image could not be loaded. Please upload the image to the Media library first.');
+  const covers={};
+  for(const format of Object.keys(COVER_SIZES)) covers[format]=await makeCover(a,format,image);
+  a.socialCovers=covers;
+  const idx=data.findIndex(x=>x.id===a.id); if(idx>=0)data[idx]={...data[idx],socialCovers:covers};
+  await commit('Admin: save generated social covers for "'+a.title+'"');
+  return covers;
+}
+function wireCoverTools() {
+  const preview=async()=>{const a={...cur,title:$('#ti').value.trim(),category:$('#ca').value.trim(),image:$('#im').value.trim(),slug:$('#slug').value.trim()};if(!a.title||!a.image)throw new Error('Enter article title and featured image first.');const im=await coverImage(a.image);if(!im)throw new Error('Featured image could not be loaded. Upload it to Media first.');const cv=drawCover(a,$('#coverFormat').value,im);$('#coverPreview').src=cv.toDataURL('image/jpeg',.9);$('#coverPreview').classList.remove('hide');};
+  $('#previewCover').onclick=e=>run(e.target,preview,'Preparing…');
+  $('#coverFormat').onchange=()=>{if(!$('#coverPreview').classList.contains('hide'))run(null,preview);};
+  $('#generateCovers').onclick=e=>run(e.target,async()=>{const a={...cur,title:$('#ti').value.trim(),category:$('#ca').value.trim(),image:$('#im').value.trim(),slug:$('#slug').value.trim()};const covers=await generateSocialCovers(a);$('#coverStatus').textContent='Saved: '+Object.values(covers).join(' · ');toast('All three Instagram covers generated and saved.');},'Generating…');
+  if(cur.socialCovers){$('#coverStatus').textContent='Previously generated: '+Object.values(cur.socialCovers).join(' · ');}
+}
+
 async function save(status) {
   const title = $('#ti').value.trim(); if (!title) throw new Error('Add a title.');
   const page = cur.type === 'page'; let id = cur.id;
@@ -343,7 +475,7 @@ async function save(status) {
   const body = fromEd($('#bd').innerHTML), words = $('#bd').innerText.trim().split(/\s+/).filter(Boolean).length;
   const a = { ...cur, id, title, status, body, format: 'html', date: cur.date || new Date().toISOString() };
   if (!page) {
-    Object.assign(a, { section: $('#se').value, category: $('#ca').value.trim(), excerpt: $('#ex').value.trim(), hashtags: $('#ht').value.trim().split(/\s+/).filter(Boolean), image: $('#im').value.trim(), slug: slug($('#slug').value || title) });
+    Object.assign(a, { section: $('#se').value, category: $('#ca').value.trim(), excerpt: $('#ex').value.trim(), image: $('#im').value.trim(), slug: slug($('#slug').value || title) });
     if (data.some(x => x.id !== id && (x.slug || slug(x.title || '')) === a.slug)) throw new Error('This article URL is already used. Change the URL slug.');
     a.readTime = $('#rt').value.trim() || Math.max(1, Math.round(words / 200)) + ' min read';
     if (status === 'published' && !a.image) throw new Error('Add a featured image before publishing.');
@@ -352,10 +484,202 @@ async function save(status) {
   if (page) Object.assign(a, { menu: o('menu'), footer: o('footer'), listCat: $('#lc').value.trim() }); else a.showOn = [...document.querySelectorAll('.sp:checked')].map(x => x.value);
   const i = data.findIndex(x => x.id === id);
   await mutate(() => { if (i >= 0) data[i] = a; else if (page) data.push(a); else data.unshift(a); }, 'Admin: ' + (i >= 0 ? 'update' : 'add') + ' "' + title + '"');
-  if (!page && status === 'published') await publishStaticArticle(a);
-  dirty = false; show(view); toast(status === 'published' ? 'Published. Article URL and social preview page created.' : 'Draft saved.');
+  if (!page && status === 'published') { await publishStaticArticle(a); const covers=await generateSocialCovers(a); a.socialCovers=covers; }
+  dirty = false; show(view); toast(status === 'published' ? 'Published. Article page and 3 Instagram covers created.' : 'Draft saved.');
 }
 
+/* ---- private article analytics ---- */
+async function analyticsRequest(payload) {
+  const { data: sessionData } = await sbClient.auth.getSession();
+  const session = sessionData && sessionData.session;
+  if (!session) throw new Error('Your admin session has expired. Sign in again.');
+  const response = await fetch(ANALYTICS_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_PUBLISHABLE_KEY,
+      'Authorization': 'Bearer ' + session.access_token
+    },
+    body: JSON.stringify(payload),
+    cache: 'no-store'
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || 'Could not load analytics.');
+  return result;
+}
+function statCard(label, value, note) {
+  return '<div class="box"><small style="color:var(--mute)">' + esc(label) + '</small><div style="font:600 30px var(--serif);margin:5px 0">' + esc(value) + '</div><small style="color:var(--mute)">' + esc(note || '') + '</small></div>';
+}
+function analyticsTable(rows, firstLabel) {
+  if (!rows || !rows.length) return '<p class="em">No data collected yet.</p>';
+  return '<div class="rows">' + rows.map(x => '<div class="row"><div class="t"><b>' + esc(x.label || x.name || x.slug || 'Unknown') + '</b><span>' + esc(x.sub || '') + '</span></div><b>' + esc(x.views) + '</b></div>').join('') + '</div>';
+}
+function renderAnalytics(r) {
+  const published = data.filter(a => (a.type || 'post') === 'post' && (a.status || 'published') === 'published').length;
+  const daily = (r.daily || []).slice(-30);
+  const maxDaily = Math.max(1, ...daily.map(x => x.views));
+  const articleRows = (r.articleStats || []).map(x => {
+    const a = data.find(y => (y.slug || slug(y.title || '')) === x.slug);
+    return { label: a ? a.title : x.slug, views: x.views, sub: x.uniqueVisitors + ' unique visitors · ' + x.averageReadingSeconds + ' sec avg. reading' };
+  });
+  const topRows = (r.topArticles || []).map(x => {
+    const a = data.find(y => (y.slug || slug(y.title || '')) === x.slug);
+    return { label: a ? a.title : x.slug, views: x.views, sub: x.uniqueVisitors + ' unique visitors' };
+  });
+  const listRows = arr => (arr || []).slice(0,8).map(x => ({label:x.name,views:x.views}));
+  $('#main').innerHTML =
+    '<div class="hd"><div><h1>Article Analytics</h1><small style="color:var(--mute)">Private report · last 90 days unless noted</small></div><button class="btn" id="refreshAnalytics">Refresh data</button></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">' +
+      statCard('Total article views', Number(r.totalViews || 0).toLocaleString('en-IN'), 'All recorded time') +
+      statCard("Today's views", Number(r.todayViews || 0).toLocaleString('en-IN'), 'Today, UTC') +
+      statCard('Unique visitors', Number(r.visitors || 0).toLocaleString('en-IN'), '90-day window') +
+      statCard('Returning visitors', Number(r.returningVisitors || 0).toLocaleString('en-IN'), 'Visitors with 2+ views') +
+      statCard('Average reading time', (r.averageReadingSeconds || 0) + ' sec', '90-day window') +
+      statCard('Published articles', published.toLocaleString('en-IN'), 'From your article library') +
+    '</div>' +
+    '<div class="box" style="margin-bottom:16px"><b>Daily article views · last 30 days</b><div style="display:flex;align-items:end;gap:5px;height:150px;padding-top:16px">' +
+      (daily.length ? daily.map(x => '<div title="' + esc(x.date + ': ' + x.views) + '" style="flex:1;min-width:3px;height:' + Math.max(3, Math.round(x.views/maxDaily*120)) + 'px;background:#173b32;border-radius:3px 3px 0 0"></div>').join('') : '<span class="em">No daily data yet.</span>') +
+    '</div><small style="color:var(--mute)">' + (daily.length ? esc(daily[0].date) + ' → ' + esc(daily[daily.length-1].date) : 'Views will appear after articles receive visits') + '</small></div>' +
+    '<div class="ed" style="grid-template-columns:1fr 1fr;margin-bottom:16px">' +
+      '<div class="box"><b>Top 10 articles · 90 days</b>' + analyticsTable(topRows) + '</div>' +
+      '<div class="box"><b>Device breakdown · 90 days</b>' + analyticsTable(listRows(r.devices)) + '</div>' +
+    '</div>' +
+    '<div class="box" style="margin-bottom:16px"><b>All article performance · 90 days</b>' + analyticsTable(articleRows) + '</div>' +
+    '<div class="ed" style="grid-template-columns:1fr 1fr">' +
+      '<div class="box"><b>Referral sources</b>' + analyticsTable(listRows(r.referrers)) + '</div>' +
+      '<div class="box"><b>Countries</b>' + ((r.countries || []).length ? analyticsTable(listRows(r.countries)) : '<p class="em">Country detection is not enabled yet. No country data is collected.</p>') + '</div>' +
+    '</div>' +
+    (r.truncated ? '<p class="cover-note">Note: the 90-day detailed report reached its 10,000-event display limit. Total views remain exact.</p>' : '');
+  $('#refreshAnalytics').onclick = e => run(e.target, loadAnalytics, 'Refreshing…');
+}
+async function loadAnalytics() {
+  $('#main').innerHTML = '<p class="em">Loading private analytics…</p>';
+  const report = await analyticsRequest({action:'stats'});
+  renderAnalytics(report);
+}
+
+/* ---- private article analytics ---- */
+async function analyticsRequest(payload) {
+  const { data: sessionData } = await sbClient.auth.getSession();
+  const session = sessionData && sessionData.session;
+  if (!session) throw new Error('Your admin session has expired. Sign in again.');
+  const response = await fetch(ANALYTICS_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_PUBLISHABLE_KEY,
+      'Authorization': 'Bearer ' + session.access_token
+    },
+    body: JSON.stringify(payload),
+    cache: 'no-store'
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || 'Could not load analytics.');
+  return result;
+}
+function statCard(label, value, note) {
+  return '<div class="box"><small style="color:var(--mute)">' + esc(label) + '</small><div style="font:600 30px var(--serif);margin:5px 0">' + esc(value) + '</div><small style="color:var(--mute)">' + esc(note || '') + '</small></div>';
+}
+function analyticsTable(rows) {
+  if (!rows || !rows.length) return '<p class="em">No data collected yet.</p>';
+  return '<div class="rows">' + rows.map(x => '<div class="row"><div class="t"><b>' + esc(x.label || x.name || x.slug || 'Unknown') + '</b><span>' + esc(x.sub || '') + '</span></div><b>' + esc(x.views) + '</b></div>').join('') + '</div>';
+}
+function renderAnalytics(r) {
+  const published = data.filter(a => (a.type || 'post') === 'post' && (a.status || 'published') === 'published').length;
+  const daily = (r.daily || []).slice(-30);
+  const maxDaily = Math.max(1, ...daily.map(x => x.views));
+  const articleRows = (r.articleStats || []).map(x => {
+    const a = data.find(y => (y.slug || slug(y.title || '')) === x.slug);
+    return { label: a ? a.title : x.slug, views: x.views, sub: x.uniqueVisitors + ' unique visitors · ' + x.averageReadingSeconds + ' sec avg. reading' };
+  });
+  const topRows = (r.topArticles || []).map(x => {
+    const a = data.find(y => (y.slug || slug(y.title || '')) === x.slug);
+    return { label: a ? a.title : x.slug, views: x.views, sub: x.uniqueVisitors + ' unique visitors' };
+  });
+  const listRows = arr => (arr || []).slice(0,8).map(x => ({label:x.name,views:x.views}));
+  $('#main').innerHTML =
+    '<div class="hd"><div><h1>Article Analytics</h1><small style="color:var(--mute)">Private report · last 90 days unless noted</small></div><button class="btn" id="refreshAnalytics">Refresh data</button></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">' +
+      statCard('Total article views', Number(r.totalViews || 0).toLocaleString('en-IN'), 'All recorded time') +
+      statCard("Today's views", Number(r.todayViews || 0).toLocaleString('en-IN'), 'Today, UTC') +
+      statCard('Unique visitors', Number(r.visitors || 0).toLocaleString('en-IN'), '90-day window') +
+      statCard('Returning visitors', Number(r.returningVisitors || 0).toLocaleString('en-IN'), 'Visitors with 2+ views') +
+      statCard('Average reading time', (r.averageReadingSeconds || 0) + ' sec', '90-day window') +
+      statCard('Published articles', published.toLocaleString('en-IN'), 'From your article library') +
+    '</div>' +
+    '<div class="box" style="margin-bottom:16px"><b>Daily article views · last 30 days</b><div style="display:flex;align-items:end;gap:5px;height:150px;padding-top:16px">' +
+      (daily.length ? daily.map(x => '<div title="' + esc(x.date + ': ' + x.views) + '" style="flex:1;min-width:3px;height:' + Math.max(3, Math.round(x.views/maxDaily*120)) + 'px;background:#173b32;border-radius:3px 3px 0 0"></div>').join('') : '<span class="em">No daily data yet.</span>') +
+    '</div><small style="color:var(--mute)">' + (daily.length ? esc(daily[0].date) + ' → ' + esc(daily[daily.length-1].date) : 'Views will appear after articles receive visits') + '</small></div>' +
+    '<div class="ed" style="grid-template-columns:1fr 1fr;margin-bottom:16px">' +
+      '<div class="box"><b>Top 10 articles · 90 days</b>' + analyticsTable(topRows) + '</div>' +
+      '<div class="box"><b>Device breakdown · 90 days</b>' + analyticsTable(listRows(r.devices)) + '</div>' +
+    '</div>' +
+    '<div class="box" style="margin-bottom:16px"><b>All article performance · 90 days</b>' + analyticsTable(articleRows) + '</div>' +
+    '<div class="ed" style="grid-template-columns:1fr 1fr">' +
+      '<div class="box"><b>Referral sources</b>' + analyticsTable(listRows(r.referrers)) + '</div>' +
+      '<div class="box"><b>Countries</b>' + ((r.countries || []).length ? analyticsTable(listRows(r.countries)) : '<p class="em">Country detection is not enabled yet. No country data is collected.</p>') + '</div>' +
+    '</div>' +
+    (r.truncated ? '<p class="cover-note">Note: the 90-day detailed report reached its 10,000-event display limit. Total views remain exact.</p>' : '');
+  $('#refreshAnalytics').onclick = e => run(e.target, loadAnalytics, 'Refreshing…');
+}
+async function loadAnalytics() {
+  $('#main').innerHTML = '<p class="em">Loading private analytics…</p>';
+  const report = await analyticsRequest({action:'stats'});
+  renderAnalytics(report);
+}
+
+/* ---- Supabase administrator sign-in ---- */
+function showAuthGate(message) {
+  $('#authGate').classList.remove('hide');
+  $('#gate').classList.add('hide');
+  $('#app').classList.add('hide');
+  if (message) $('#authMsg').textContent = message;
+}
+async function enterAdmin(session) {
+  if (authEntered) return;
+  const email = (session && session.user && session.user.email || '').toLowerCase();
+  if (email !== ADMIN_EMAIL) {
+    await sbClient.auth.signOut();
+    showAuthGate('This email is not authorised for IBC Analytics.');
+    return;
+  }
+  authEntered = true;
+  $('#authGate').classList.add('hide');
+  if (cfg.repo && cfg.token) {
+    try { await start(); } catch (er) { gate(er.message); }
+  } else {
+    gate();
+  }
+}
+$('#authForm').onsubmit = e => {
+  e.preventDefault();
+  run($('#sendMagicLink'), async () => {
+    $('#authMsg').textContent = 'Sending secure sign-in link…';
+    const { error } = await sbClient.auth.signInWithOtp({
+      email: ADMIN_EMAIL,
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: location.origin + location.pathname
+      }
+    });
+    if (error) throw error;
+    $('#authMsg').textContent = 'Sign-in link sent to ' + ADMIN_EMAIL + '. Open the email and click the link in this same browser.';
+    toast('Check your email for the secure sign-in link.');
+  }, 'Sending…');
+};
+sbClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session) Promise.resolve().then(() => enterAdmin(session));
+  if (event === 'SIGNED_OUT') {
+    authEntered = false;
+    showAuthGate('You have been signed out.');
+  }
+});
+async function initAdminAuth() {
+  showAuthGate();
+  const { data, error } = await sbClient.auth.getSession();
+  if (error) return showAuthGate('Could not verify your sign-in. Please reload and try again.');
+  if (data.session) await enterAdmin(data.session);
+}
 /* ---- connect ---- */
 async function start() {
   $('#gate').classList.add('hide'); $('#app').classList.remove('hide');
@@ -374,10 +698,10 @@ $('#cf').onsubmit = e => { e.preventDefault(); run($('#go'), async () => {
   try { await start(); } catch (er) { gate(); throw er; }
   localStorage.setItem('ibcAdmin', JSON.stringify(cfg));
 }, 'Connecting…'); };
-$('#out').onclick = () => { localStorage.removeItem('ibcAdmin'); location.reload(); };
+$('#out').onclick = async () => { localStorage.removeItem('ibcAdmin'); await sbClient.auth.signOut(); location.reload(); };
 $('#nav').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); };
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-if (cfg.repo && cfg.token) start().catch(er => gate(er.message));
+initAdminAuth();
 </script>
 </body>
 </html>
