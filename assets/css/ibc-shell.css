@@ -15,4 +15,12 @@
 #ibc-site-footer a{color:#f3e6c9;text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 #ibc-site-footer a:hover{color:var(--ibc-gold)}
 #ibc-site-footer .ibc-copy{padding-top:15px;border-top:1px solid rgba(200,169,107,.25);font-size:10px;letter-spacing:.08em}
-@media(max-width:640px){#ibc-site-header .ibc-mast{padding:17px 12px 13px}#ibc-site-header .ibc-nav{gap:10px 17px;padding:12px 10px}#ibc-site-header .ibc-nav a{font-size:9px}#ibc-site-footer{margin-top:42px;padding:32px 15px 20px}}
+/* Shared breadcrumb navigation */
+.ibc-breadcrumb{max-width:1440px;margin:0 auto;padding:13px 30px;background:#fbfaf7;border-bottom:1px solid #e7e4dc;font-family:Arial,sans-serif}
+.ibc-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ibc-breadcrumb li{display:inline-flex;align-items:center;gap:8px;color:#77766f;font-size:11px;line-height:1.5}
+.ibc-breadcrumb li+li:before{content:"›";color:#b89a65;font-size:16px;line-height:1}
+.ibc-breadcrumb a{color:#987744;text-decoration:none}
+.ibc-breadcrumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.ibc-breadcrumb [aria-current="page"]{color:#183d35;font-weight:700}
+@media(max-width:640px){#ibc-site-header .ibc-mast{padding:17px 12px 13px}#ibc-site-header .ibc-nav{gap:10px 17px;padding:12px 10px}#ibc-site-header .ibc-nav a{font-size:9px}#ibc-site-footer{margin-top:42px;padding:32px 15px 20px}.ibc-breadcrumb{padding:11px 16px}.ibc-breadcrumb li{font-size:10px}}
