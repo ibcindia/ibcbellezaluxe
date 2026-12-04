@@ -4,15 +4,15 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#172e27}
 .profile{max-width:1280px;margin:auto;padding:42px 24px 76px;opacity:0;animation:reveal .7s ease .42s forwards}
-.postcard{display:grid;grid-template-columns:minmax(300px,.88fr) minmax(0,1.12fr);min-height:570px;background:#fffdf8;border:1px solid #c9b991;outline:1px solid #e3d8c0;outline-offset:7px;box-shadow:0 18px 55px #34281918;margin:10px auto 54px;overflow:hidden}
-.postcard-copy{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.postcard{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1fr);align-items:stretch;min-height:0;max-height:660px;background:#fffdf8;border:1px solid #c9b991;outline:1px solid #e3d8c0;outline-offset:7px;box-shadow:0 18px 55px #34281918;margin:10px auto 54px;overflow:hidden}
+.postcard-copy{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0}
 .postcard-copy:after{content:"";position:absolute;right:22px;top:22px;bottom:22px;border-right:1px dashed #c9b991}
 .kicker{font:700 10px Arial;letter-spacing:.25em;text-transform:uppercase;color:#a2824a}
 .profile-head h1{font:600 clamp(34px,4.4vw,58px)/1.06 Georgia,serif;margin:18px 0;color:#183b31}
 .profile-head p{font:16px/1.85 Arial,sans-serif;color:#656e68;margin:8px 0 22px;max-width:470px;white-space:pre-line}
 .category{font:11px Arial;letter-spacing:.16em;text-transform:uppercase;color:#9a7947}
-.postcard-photo{min-height:570px;background:#e7e0d3;position:relative}
-.postcard-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;cursor:zoom-in}
+.postcard-photo{height:clamp(360px,48vw,620px);min-height:0;background:#e7e0d3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:14px}
+.postcard-photo img{width:100%;height:100%;position:relative;inset:auto;object-fit:contain;object-position:center;cursor:zoom-in;display:block}
 .postcard-stamp{position:absolute;right:22px;top:22px;border:1px solid #ffffffb8;color:#fff;padding:10px 12px;font:700 9px Arial;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 5px #0008}
 .gallery-title{font:600 30px Georgia,serif;color:#183b31;margin:0 0 20px}
 .photos{columns:3 240px;column-gap:12px}.photos img{width:100%;height:auto;display:block;margin:0 0 12px;break-inside:avoid;cursor:zoom-in}
@@ -21,7 +21,7 @@
 @keyframes reveal{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 #shutter{position:fixed;inset:0;z-index:1000;pointer-events:none}#shutter:before,#shutter:after{content:"";position:absolute;top:0;bottom:0;width:50%;background:#102c27;animation:openShutter .75s cubic-bezier(.76,0,.24,1) forwards}#shutter:before{left:0;transform-origin:left}#shutter:after{right:0;transform-origin:right}
 @keyframes openShutter{to{transform:scaleX(0)}}
-@media(max-width:760px){.profile{padding:24px 16px 50px}.postcard{grid-template-columns:1fr;min-height:0;margin-bottom:42px}.postcard-copy{padding:32px 26px}.postcard-copy:after{display:none}.postcard-photo{min-height:0;height:min(115vw,560px);grid-row:1}.profile-head h1{font-size:38px}.profile-head p{font-size:14px}.photos{columns:2 145px;column-gap:7px}.photos img{margin-bottom:7px}.gallery-title{font-size:25px}}
+@media(max-width:760px){.profile{padding:24px 16px 50px}.postcard{grid-template-columns:1fr;min-height:0;max-height:none;margin-bottom:42px}.postcard-copy{padding:28px 24px}.postcard-copy:after{display:none}.postcard-photo{height:min(105vw,480px);min-height:0;grid-row:1;padding:10px}.profile-head h1{font-size:38px}.profile-head p{font-size:14px}.photos{columns:2 145px;column-gap:7px}.photos img{margin-bottom:7px}.gallery-title{font-size:25px}}
 </style></head>
 <body><div id="shutter"></div><main class="profile"><section class="postcard"><div class="postcard-copy profile-head"><div class="kicker">IBC Reality Show · Contestant Profile</div><h1 id="name">Loading…</h1><div class="category" id="category"></div><p id="description"></p></div><div class="postcard-photo"><img id="heroPhoto" alt="Contestant portrait"><div class="postcard-stamp">IBC Belleza Luxé</div></div></section><h2 class="gallery-title" id="galleryTitle">Photo Gallery</h2><section id="photos" class="photos"></section></main><div id="lightbox" class="lightbox"><button class="close" aria-label="Close">×</button><img alt="Contestant photograph"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>
