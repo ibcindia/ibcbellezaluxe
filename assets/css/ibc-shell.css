@@ -40,3 +40,14 @@
  #ibc-site-header .ibc-nav-trigger{font-size:9px}
  #ibc-site-header .ibc-dropdown-menu{position:absolute;left:auto;right:0;min-width:210px}
 }
+
+/* IBC Reality Show navigation link and separate submenu toggle */
+#ibc-site-header .ibc-nav-dropdown{gap:6px}
+#ibc-site-header .ibc-nav .ibc-nav-trigger{display:inline-block;color:#f5efe3;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+#ibc-site-header .ibc-nav .ibc-nav-trigger:hover,#ibc-site-header .ibc-nav .ibc-nav-trigger:focus{color:var(--ibc-gold);border-color:var(--ibc-gold)}
+#ibc-site-header .ibc-nav-toggle{appearance:none;border:1px solid rgba(200,169,107,.5);border-radius:3px;background:transparent;color:var(--ibc-gold);font:700 13px Arial,sans-serif;padding:3px 7px;cursor:pointer}
+#ibc-site-header .ibc-nav-toggle:hover,#ibc-site-header .ibc-nav-toggle:focus{background:rgba(200,169,107,.12)}
+@media(max-width:640px){
+ #ibc-site-header .ibc-nav .ibc-nav-trigger{font-size:9px}
+ #ibc-site-header .ibc-nav-toggle{font-size:12px;padding:3px 6px}
+}
