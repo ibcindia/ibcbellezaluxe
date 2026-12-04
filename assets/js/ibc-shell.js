@@ -18,17 +18,7 @@
   <a href="${url('index.html')}#c-super-kids">Super Kids</a>
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
-  <div class="ibc-nav-dropdown">
-   <button class="ibc-nav-trigger" type="button" aria-expanded="false">IBC Reality Show <span aria-hidden="true">⌄</span></button>
-   <div class="ibc-dropdown-menu">
-    <a class="ibc-dropdown-parent" href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Belleza Luxé Diva 2026</a>
-    <div class="ibc-submenu">
-     <a href="${url('contestants.html')}">Contestants</a>
-     <a href="${url('groomers.html')}">Groomers</a>
-     <a href="${url('juries.html')}">Juries</a>
-    </div>
-   </div>
-  </div>
+  <a href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Reality Show</a>
   <span class="ibc-dynamic-nav"></span>
  </nav>`;
  const footer=document.createElement('footer');
@@ -45,20 +35,6 @@
  </div>
  <p class="ibc-copy">© 2026 International Broadcasting Corporation. All Rights Reserved.</p>`;
  document.body.insertBefore(header,document.body.firstChild);
- const realityTrigger=header.querySelector('.ibc-nav-trigger');
- const realityDropdown=header.querySelector('.ibc-nav-dropdown');
- realityTrigger.addEventListener('click',event=>{
-  event.preventDefault();
-  event.stopPropagation();
-  const opened=realityDropdown.classList.toggle('is-open');
-  realityTrigger.setAttribute('aria-expanded',String(opened));
- });
- document.addEventListener('click',event=>{
-  if(!realityDropdown.contains(event.target)){
-   realityDropdown.classList.remove('is-open');
-   realityTrigger.setAttribute('aria-expanded','false');
-  }
- });
  document.body.appendChild(footer);
 
  // Breadcrumb navigation is shared by every page using this shell.
