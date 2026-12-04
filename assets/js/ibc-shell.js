@@ -19,7 +19,8 @@
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
   <div class="ibc-nav-dropdown">
-   <button class="ibc-nav-trigger" type="button" aria-expanded="false">IBC Reality Show <span aria-hidden="true">⌄</span></button>
+   <a class="ibc-nav-trigger" href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Reality Show</a>
+   <button class="ibc-nav-toggle" type="button" aria-label="Open IBC Reality Show submenu" aria-expanded="false">⌄</button>
    <div class="ibc-dropdown-menu">
     <a class="ibc-dropdown-parent" href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Belleza Luxé Diva 2026</a>
     <div class="ibc-submenu">
@@ -45,16 +46,18 @@
  </div>
  <p class="ibc-copy">© 2026 International Broadcasting Corporation. All Rights Reserved.</p>`;
  document.body.insertBefore(header,document.body.firstChild);
- const realityTrigger=header.querySelector('.ibc-nav-trigger');
+ const realityToggle=header.querySelector('.ibc-nav-toggle');
  const realityDropdown=header.querySelector('.ibc-nav-dropdown');
- realityTrigger.addEventListener('click',()=>{
+ realityToggle.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
   const opened=realityDropdown.classList.toggle('is-open');
-  realityTrigger.setAttribute('aria-expanded',String(opened));
+  realityToggle.setAttribute('aria-expanded',String(opened));
  });
  document.addEventListener('click',event=>{
   if(!realityDropdown.contains(event.target)){
    realityDropdown.classList.remove('is-open');
-   realityTrigger.setAttribute('aria-expanded','false');
+   realityToggle.setAttribute('aria-expanded','false');
   }
  });
  document.body.appendChild(footer);
