@@ -24,3 +24,19 @@
 .ibc-breadcrumb a:hover{text-decoration:underline;text-underline-offset:3px}
 .ibc-breadcrumb [aria-current="page"]{color:#183d35;font-weight:700}
 @media(max-width:640px){#ibc-site-header .ibc-mast{padding:17px 12px 13px}#ibc-site-header .ibc-nav{gap:10px 17px;padding:12px 10px}#ibc-site-header .ibc-nav a{font-size:9px}#ibc-site-footer{margin-top:42px;padding:32px 15px 20px}.ibc-breadcrumb{padding:11px 16px}.ibc-breadcrumb li{font-size:10px}}
+
+/* IBC Reality Show multi-level navigation */
+#ibc-site-header .ibc-nav-dropdown{position:relative;display:inline-flex;align-items:center}
+#ibc-site-header .ibc-nav-trigger{appearance:none;border:0;background:transparent;color:#f5efe3;font:700 11px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;cursor:pointer}
+#ibc-site-header .ibc-nav-trigger:hover,#ibc-site-header .ibc-nav-trigger:focus{color:var(--ibc-gold)}
+#ibc-site-header .ibc-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#0b241f;border:1px solid rgba(200,169,107,.45);box-shadow:0 12px 28px rgba(0,0,0,.22);padding:7px 0;z-index:1200}
+#ibc-site-header .ibc-nav-dropdown:hover>.ibc-dropdown-menu,#ibc-site-header .ibc-nav-dropdown:focus-within>.ibc-dropdown-menu,#ibc-site-header .ibc-nav-dropdown.is-open>.ibc-dropdown-menu{display:block}
+#ibc-site-header .ibc-dropdown-menu>a,#ibc-site-header .ibc-submenu>a{display:block;padding:11px 16px;color:#f5efe3;white-space:nowrap;border:0;font-size:10px}
+#ibc-site-header .ibc-dropdown-menu a:hover{color:var(--ibc-gold);background:rgba(255,255,255,.05)}
+#ibc-site-header .ibc-submenu{border-top:1px solid rgba(200,169,107,.2);padding:4px 0}
+#ibc-site-header .ibc-nav-trigger span{color:var(--ibc-gold);margin-left:4px}
+@media(max-width:640px){
+ #ibc-site-header .ibc-nav-dropdown{display:block}
+ #ibc-site-header .ibc-nav-trigger{font-size:9px}
+ #ibc-site-header .ibc-dropdown-menu{position:absolute;left:auto;right:0;min-width:210px}
+}
