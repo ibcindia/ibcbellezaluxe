@@ -4,7 +4,7 @@
  const root=current && current.dataset.root ? current.dataset.root : './';
  const url=(p)=>root+p;
  const path=window.location.pathname.replace(/\\/g,'/');
- const isHome=/(^|\\/)index\\.html$/.test(path) || path==='/' || path.endsWith('/');
+ const isHome=path==='/' || /\\/index\\.html$/.test(path);
  const header=document.createElement('header');
  header.id='ibc-site-header';
  header.innerHTML=`
