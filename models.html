@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Models | IBC Belleza Luxé</title><meta name="description" content="Discover international and Indian models, editorial stories, photo galleries and IBC model rankings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/ibc-shell.css">
+<style>
+:root{--g:#102c27;--gold:#c6a56a;--paper:#fbfaf7;--ink:#191b19;--muted:#777970;--line:#e7e2d8;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 'DM Sans',Arial,sans-serif}
+.hero{background:linear-gradient(110deg,rgba(8,25,21,.94),rgba(16,44,39,.64)),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=85') center 32%/cover;color:#fff;padding:90px 7vw 82px}
+.kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#e0c58f}.hero h1{font:600 clamp(46px,8vw,94px)/.98 var(--serif);margin:14px 0}.hero p{max-width:560px;color:#e9e6dd;font-size:14px}
+.wrap{max-width:1300px;margin:auto;padding:0 28px}.main-tabs{display:flex;justify-content:center;gap:0;margin:-27px auto 45px;position:relative;z-index:2;max-width:980px;background:#fff;box-shadow:0 12px 36px #15251e18}
+.main-tabs button{flex:1;border:0;border-right:1px solid var(--line);background:#fff;padding:20px 12px;color:var(--g);font-weight:700;font-size:11px;letter-spacing:.12em;cursor:pointer}.main-tabs button:last-child{border:0}.main-tabs button.active{background:var(--g);color:#f4e8ce}
+.intro{text-align:center;margin:0 auto 28px}.intro .kicker{color:#9b7845}.intro h2{font:600 clamp(28px,4vw,43px) var(--serif);color:var(--g);margin:7px 0}.intro p{color:var(--muted);max-width:620px;margin:0 auto}
+.subtabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 30px}.subtabs button{background:transparent;border:1px solid #cfc9bc;padding:9px 17px;color:var(--g);font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.subtabs button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.model-card{background:#fff;border:1px solid var(--line);min-width:0}.model-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e9e5dc}.card-copy{padding:15px}.card-copy small{font-size:9px;letter-spacing:.16em;color:#997744;text-transform:uppercase}.card-copy h3{font:600 20px/1.2 var(--serif);color:var(--g);margin:5px 0}.card-copy p{font-size:11px;color:var(--muted);margin:0}.rank{display:inline-block;margin-top:9px;padding:4px 9px;background:#f2eee5;color:#80643a;font-size:10px;letter-spacing:.08em}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;border:1px dashed #d5cfc2;color:var(--muted)}
+.news-list{max-width:850px;margin:auto}.news{padding:20px 0;border-bottom:1px solid var(--line)}.news small{color:#9a7440;letter-spacing:.12em;text-transform:uppercase;font-size:9px}.news h3{font:600 24px var(--serif);color:var(--g);margin:6px 0}.news p{color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;background:#e9e5dc}
+.section{display:none}.section.active{display:block}.note{text-align:center;color:var(--muted);font-size:11px;margin:36px 0 60px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.hero{padding:65px 22px 70px}.wrap{padding:0 16px}.main-tabs{margin:-20px 12px 35px}.main-tabs button{padding:16px 5px;font-size:9px;letter-spacing:.04em}.cards{gap:12px}.card-copy{padding:10px}.card-copy h3{font-size:17px}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<section class="hero"><div class="kicker">IBC Belleza Luxé · The Model Edit</div><h1>MODELS</h1><p>A curated world of faces, stories and rising talent — from international fashion voices to India's next generation and the IBC-ranked contestants.</p></section>
+<main class="wrap">
+<div class="main-tabs" role="tablist"><button class="active" data-main="international">INTERNATIONAL MODELS</button><button data-main="indian">INDIAN MODELS</button><button data-main="ranking">IBC RANKING</button></div>
+<div class="intro"><div class="kicker">Faces. Stories. Influence.</div><h2 id="sectionTitle">International Models</h2><p id="sectionDesc">Discover international models, their latest stories, portfolios and rankings.</p></div>
+<div class="subtabs" id="subtabs"></div>
+<section class="section active" id="models"><div class="cards" id="modelCards"></div></section>
+<section class="section" id="news"><div class="news-list" id="newsList"></div></section>
+<section class="section" id="gallery"><div class="gallery" id="galleryGrid"></div></section>
+<section class="section" id="ranking"><div class="cards" id="rankingCards"></div></section>
+<p class="note">Model profiles and rankings are curated and published by International Broadcasting Corporation.</p>
+</main>
+<script src="assets/js/ibc-shell.js" data-root="./"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);let all=[],main='international',sub='models';
+const titles={international:['International Models','Discover international models, their latest stories, portfolios and rankings.'],indian:['Indian Models','Meet Indian models, explore their editorials, photo stories and rankings.'],ranking:['IBC Model Ranking','The official IBC ranking of models who have participated in IBC Belleza Luxé Diva.']};
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=()=>all.filter(x=>x.group===main || (main==='ranking'&&x.group==='ranking'));
+function setMain(v){main=v;sub=v==='ranking'?'ranking':'models';document.querySelectorAll('[data-main]').forEach(b=>b.classList.toggle('active',b.dataset.main===v));$('#sectionTitle').textContent=titles[v][0];$('#sectionDesc').textContent=titles[v][1];render();}
+function render(){const tabs=main==='ranking'?[['ranking','Ranking'],['news','News'],['gallery','Photo Gallery']]:[['models','Models'],['news','News'],['gallery','Photo Gallery'],['ranking','Ranking']];$('#subtabs').innerHTML=tabs.map(([k,t])=>'<button data-sub="'+k+'" class="'+(sub===k?'active':'')+'">'+t+'</button>').join('');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$('#'+(sub==='models'?'models':sub)).classList.add('active');
+const items=list().sort((a,b)=>(Number(a.rank)||9999)-(Number(b.rank)||9999));
+if(sub==='models'||sub==='ranking'){const html=items.filter(x=>x.type!=='news').map(x=>'<article class="model-card"><img loading="lazy" src="'+esc(x.photo||'')+'" alt="'+esc(x.name)+'"><div class="card-copy"><small>'+esc(x.country||'IBC Model')+'</small><h3>'+esc(x.name)+'</h3><p>'+esc(x.bio||'')+'</p>'+(x.rank?'<span class="rank">RANK #'+esc(x.rank)+'</span>':'')+'</div></article>').join('')||'<div class="empty">Model profiles will be published here soon.</div>';$('#modelCards').innerHTML=html;$('#rankingCards').innerHTML=html;}
+if(sub==='news'){const news=items.flatMap(x=>(x.news||[]).map(n=>({name:x.name,...n})));$('#newsList').innerHTML=news.length?news.map(n=>'<article class="news"><small>'+esc(n.date||'IBC Editorial')+' · '+esc(n.name)+'</small><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p></article>').join(''):'<div class="empty">Model news and editorial features will appear here.</div>';}
+if(sub==='gallery'){const imgs=items.flatMap(x=>[...(x.gallery||[]),...(x.photo?[x.photo]:[])]);$('#galleryGrid').innerHTML=imgs.length?imgs.map(src=>'<img loading="lazy" src="'+esc(src)+'" alt="IBC model gallery">').join(''):'<div class="empty">Photo galleries will be added here.</div>';}
+}
+$('#subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;sub=b.dataset.sub;render();});
+document.querySelector('.main-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-main]');if(b)setMain(b.dataset.main);});
+fetch('content/models.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{all=Array.isArray(d)?d:[];render();}).catch(()=>render());
+})();
+</script></body></html>
