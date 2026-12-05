@@ -136,7 +136,7 @@
     "country": "American",
     "bio": "International fashion model recognised for luxury runway shows, fashion-editorial covers and campaigns across leading global houses.",
     "rank": null,
-    "photo": "",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bella_Hadid_at_the_2026_Cannes_Film_Festival_01_(cropped).jpg",
     "gallery": [],
     "news": [
       {
@@ -184,7 +184,14 @@
     "sources": [
       "https://models.com/models/bella-hadid"
     ],
-    "newsUpdatedAt": "2026-12-05T21:30:55.854701+00:00"
+    "newsUpdatedAt": "2026-12-05T21:30:55.854701+00:00",
+    "photoCredit": {
+      "author": "Gabriel Hutchinson / WikiPortraits",
+      "source": "https://commons.wikimedia.org/wiki/File:Bella_Hadid_at_the_2026_Cannes_Film_Festival_01_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Image credited to the photographer; personality-rights clearance may be required for commercial reuse."
+    }
   },
   {
     "id": "gigi-hadid",
@@ -193,7 +200,7 @@
     "country": "American",
     "bio": "Global fashion model with an extensive runway, editorial and advertising career spanning major international fashion brands.",
     "rank": null,
-    "photo": "",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gigi_Hadid_2016.jpg",
     "gallery": [],
     "news": [
       {
@@ -241,7 +248,14 @@
     "sources": [
       "https://models.com/models/gigi-hadid"
     ],
-    "newsUpdatedAt": "2026-12-05T21:30:56.454839+00:00"
+    "newsUpdatedAt": "2026-12-05T21:30:56.454839+00:00",
+    "photoCredit": {
+      "author": "The Door",
+      "source": "https://commons.wikimedia.org/wiki/File:Gigi_Hadid_2016.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Image credited to the photographer; no endorsement implied."
+    }
   },
   {
     "id": "adut-akech",
@@ -250,7 +264,7 @@
     "country": "South Sudanese-Australian",
     "bio": "International runway model known for appearances at major couture and ready-to-wear fashion houses and high-profile editorial work.",
     "rank": null,
-    "photo": "",
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Adut_Akech_at_Roberto_Cavalli_FW22.jpg",
     "gallery": [],
     "news": [
       {
@@ -274,7 +288,14 @@
     "sources": [
       "https://models.com/models/adut-akech"
     ],
-    "newsUpdatedAt": "2026-12-05T21:30:56.868307+00:00"
+    "newsUpdatedAt": "2026-12-05T21:30:56.868307+00:00",
+    "photoCredit": {
+      "author": "Christopher Macsurak",
+      "source": "https://commons.wikimedia.org/wiki/File:Adut_Akech_at_Roberto_Cavalli_FW22.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Image credited to the photographer; no endorsement implied."
+    }
   },
   {
     "id": "liu-wen",
