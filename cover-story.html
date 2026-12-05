@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c27">
+<meta name="description" content="The Cover Story by IBC Belleza Luxé — in-depth fashion, beauty, culture and personality features.">
+<title>Cover Story | IBC Belleza Luxé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/ibc-shell.css">
+<style>
+:root{--green:#102c27;--gold:#c6a56a;--ink:#171916;--muted:#74766f;--line:#e7e4dc;--paper:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.cover-wrap{max-width:1370px;margin:auto;padding:0 34px}
+.cover-heading{padding:42px 0 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#9a7440}
+.cover-heading h1{font:600 clamp(38px,5vw,64px)/1.05 "Playfair Display",Georgia,serif;color:var(--green);margin:9px 0}
+.cover-heading p{max-width:680px;color:var(--muted);font-size:13px;margin:0}
+.cover-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:34px;align-items:center;padding:35px 0 42px;border-bottom:1px solid var(--line)}
+.cover-feature img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9e6df}
+.cover-feature h2{font:600 clamp(29px,3.6vw,46px)/1.12 "Playfair Display",Georgia,serif;color:var(--green);margin:10px 0 12px}
+.cover-feature p{font-size:13px;color:var(--muted);margin:0 0 20px}
+.read-link{display:inline-block;border-bottom:1px solid var(--gold);padding-bottom:6px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.cover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px;padding:30px 0 55px}
+.cover-card{min-width:0}
+.cover-card img,.cover-placeholder{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e6df}
+.cover-card small{display:block;margin-top:13px;color:#9a7440;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.cover-card h3{font:600 clamp(19px,2.2vw,26px)/1.17 "Playfair Display",Georgia,serif;margin:7px 0;color:var(--green)}
+.cover-card p{font-size:12px;color:var(--muted);margin:0}
+.cover-card:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.empty{padding:50px 0;text-align:center;color:var(--muted)}
+@media(max-width:850px){.cover-feature{grid-template-columns:1fr;gap:20px}.cover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cover-wrap{padding:0 16px}.cover-heading{padding:30px 0 20px}.cover-feature{padding:24px 0 30px}.cover-grid{gap:22px 15px;padding-top:23px}.cover-card h3{font-size:18px}.cover-card p{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="cover-wrap">
+  <header class="cover-heading">
+    <div class="eyebrow">The Editorial Collection</div>
+    <h1>Cover Story</h1>
+    <p>Exceptional people, defining moments and ideas shaping fashion, beauty, lifestyle and culture — selected by the editors of IBC Belleza Luxé.</p>
+  </header>
+  <section id="cover-content" aria-live="polite">
+    <p class="empty">Loading cover stories…</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('cover-content');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const image = value => value ? new URL(value, window.location.href).href : '';
+  const link = item => item.link || (item.slug ? 'articles/' + encodeURIComponent(item.slug) + '/' : 'article.html?id=' + encodeURIComponent(item.id));
+  fetch('content/articles.json', {cache:'no-store'})
+    .then(response => { if(!response.ok) throw new Error('Article data unavailable'); return response.json(); })
+    .then(items => {
+      if(!Array.isArray(items)) throw new Error('Invalid article data');
+      const covers = items.filter(item => item && item.status === 'published' && item.type !== 'page' && String(item.section || '').toLowerCase() === 'cover')
+        .sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if(!covers.length) {
+        root.innerHTML = '<p class="empty">Our next cover story is being prepared. Please visit again soon.</p>';
+        return;
+      }
+      const lead = covers[0];
+      const leadImage = image(lead.image);
+      let output = '<a class="cover-feature" href="' + esc(link(lead)) + '">';
+      output += leadImage ? '<img src="' + esc(leadImage) + '" alt="' + esc(lead.title) + '">' : '<div class="cover-placeholder"></div>';
+      output += '<div><div class="eyebrow">Featured Cover Story</div><h2>' + esc(lead.title) + '</h2>';
+      if(lead.excerpt) output += '<p>' + esc(lead.excerpt) + '</p>';
+      output += '<span class="read-link">Read the Cover Story ↗</span></div></a>';
+      const more = covers.slice(1);
+      if(more.length) {
+        output += '<div class="eyebrow" style="padding-top:28px">More from the Cover Collection</div><div class="cover-grid">';
+        output += more.map(item => {
+          const src = image(item.image);
+          return '<a class="cover-card" href="' + esc(link(item)) + '">' +
+            (src ? '<img loading="lazy" src="' + esc(src) + '" alt="' + esc(item.title) + '">' : '<div class="cover-placeholder"></div>') +
+            '<small>' + esc(item.category || 'Cover Story') + '</small><h3>' + esc(item.title) + '</h3>' +
+            (item.excerpt ? '<p>' + esc(item.excerpt) + '</p>' : '') + '</a>';
+        }).join('');
+        output += '</div>';
+      }
+      root.innerHTML = output;
+    })
+    .catch(error => {
+      console.error(error);
+      root.innerHTML = '<p class="empty">Cover stories could not be loaded. Please check content/articles.json.</p>';
+    });
+})();
+</script>
+<script src="assets/js/ibc-shell.js" data-root="./" defer></script>
+</body>
+</html>
