@@ -197,7 +197,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 const slug = s => String(s || '').normalize('NFC').toLowerCase().trim()
   .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'article';
-const SEC = {'':'Normal (shown in its category on Home)', cover:'Cover story', featured:'Top picks', trending:'Trending Now'};
+const SEC = {'':'Normal (shown in its category on Home)', cover:'Cover story', signature:'The Signature Story', featured:'Top picks', trending:'Trending Now'};
 const PATH = 'content/articles.json';
 let cfg = JSON.parse(localStorage.getItem('ibcAdmin') || '{}'), data = [], sha = null, view = 'post', flt = 'all', q = '', cur = null, dirty = false, range = null;
 const raw = () => 'https://raw.githubusercontent.com/' + cfg.repo + '/' + cfg.branch + '/';
