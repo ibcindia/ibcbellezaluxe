@@ -51,5 +51,5 @@ for model in models:
 
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(models, f, ensure_ascii=False, indent=2)
-    f.write("\\n")
+    f.write(chr(10))
 print("Model profiles:", len(models), "| New news items:", updated)
