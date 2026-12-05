@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c27">
-<meta name="description" content="The Cover Story by IBC Belleza Luxé — in-depth fashion, beauty, culture and personality features.">
-<title>Cover Story | IBC Belleza Luxé</title>
+<meta name="description" content="Cover Page Story by IBC Belleza Luxé — in-depth fashion, beauty, culture and personality features.">
+<title>Cover Page Story | IBC Belleza Luxé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 <main class="cover-wrap">
   <header class="cover-heading">
     <div class="eyebrow">The Editorial Collection</div>
-    <h1>Cover Story</h1>
+    <h1>Cover Page Story</h1>
     <p>Exceptional people, defining moments and ideas shaping fashion, beauty, lifestyle and culture — selected by the editors of IBC Belleza Luxé.</p>
   </header>
   <section id="cover-content" aria-live="polite">
@@ -68,9 +68,9 @@ a{color:inherit;text-decoration:none}
       const leadImage = image(lead.image);
       let output = '<a class="cover-feature" href="' + esc(link(lead)) + '">';
       output += leadImage ? '<img src="' + esc(leadImage) + '" alt="' + esc(lead.title) + '">' : '<div class="cover-placeholder"></div>';
-      output += '<div><div class="eyebrow">Featured Cover Story</div><h2>' + esc(lead.title) + '</h2>';
+      output += '<div><div class="eyebrow">Featured Cover Page Story</div><h2>' + esc(lead.title) + '</h2>';
       if(lead.excerpt) output += '<p>' + esc(lead.excerpt) + '</p>';
-      output += '<span class="read-link">Read the Cover Story ↗</span></div></a>';
+      output += '<span class="read-link">Read the Cover Page Story ↗</span></div></a>';
       const more = covers.slice(1);
       if(more.length) {
         output += '<div class="eyebrow" style="padding-top:28px">More from the Cover Collection</div><div class="cover-grid">';
