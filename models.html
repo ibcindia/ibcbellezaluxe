@@ -20,10 +20,10 @@
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.hero{padding:65px 22px 70px}.wrap{padding:0 16px}.main-tabs{margin:-20px 12px 35px}.main-tabs button{padding:16px 5px;font-size:9px;letter-spacing:.04em}.cards{gap:12px}.card-copy{padding:10px}.card-copy h3{font-size:17px}.gallery{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<section class="hero"><div class="kicker">IBC Belleza Luxé · The Model Edit</div><h1>MODELS</h1><p>A curated world of faces, stories and rising talent — from international fashion voices to India's next generation and the IBC-ranked contestants.</p></section>
+<section class="hero"><div class="kicker">IBC Belleza Luxé · The Model Edit</div><h1>MODELS</h1><p>A curated world of faces, stories and rising talent — discover model profiles, editorial stories, photo galleries and IBC rankings.</p></section>
 <main class="wrap">
-<div class="main-tabs" role="tablist"><button class="active" data-main="international">INTERNATIONAL MODELS</button><button data-main="indian">INDIAN MODELS</button><button data-main="ranking">IBC RANKING</button></div>
-<div class="intro"><div class="kicker">Faces. Stories. Influence.</div><h2 id="sectionTitle">International Models</h2><p id="sectionDesc">Discover international models, their latest stories, portfolios and rankings.</p></div>
+<div class="main-tabs" role="tablist"><button class="active" data-main="models">ALL MODELS</button><button data-main="ranking">IBC RANKING</button></div>
+<div class="intro"><div class="kicker">Faces. Stories. Influence.</div><h2 id="sectionTitle">All Models</h2><p id="sectionDesc">Explore all model profiles, latest stories, photo galleries and rankings in one place.</p></div>
 <div class="subtabs" id="subtabs"></div>
 <section class="section active" id="models"><div class="cards" id="modelCards"></div></section>
 <section class="section" id="news"><div class="news-list" id="newsList"></div></section>
@@ -34,10 +34,10 @@
 <script src="assets/js/ibc-shell.js" data-root="./"></script>
 <script>
 (function(){
-const $=s=>document.querySelector(s);let all=[],main='international',sub='models';
-const titles={international:['International Models','Discover international models, their latest stories, portfolios and rankings.'],indian:['Indian Models','Meet Indian models, explore their editorials, photo stories and rankings.'],ranking:['IBC Model Ranking','The official IBC ranking of models who have participated in IBC Belleza Luxé Diva.']};
+const $=s=>document.querySelector(s);let all=[],main='models',sub='models';
+const titles={models:['All Models','Explore all model profiles, latest stories, photo galleries and rankings in one place.'],ranking:['IBC Model Ranking','The official IBC ranking of models who have participated in IBC Belleza Luxé Diva.']};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const list=()=>all.filter(x=>x.group===main || (main==='ranking'&&x.group==='ranking'));
+const list=()=>main==='ranking'?all.filter(x=>x.group==='ranking'):all.filter(x=>x.group!=='ranking');
 function setMain(v){main=v;sub=v==='ranking'?'ranking':'models';document.querySelectorAll('[data-main]').forEach(b=>b.classList.toggle('active',b.dataset.main===v));$('#sectionTitle').textContent=titles[v][0];$('#sectionDesc').textContent=titles[v][1];render();}
 function render(){const tabs=main==='ranking'?[['ranking','Ranking'],['news','News'],['gallery','Photo Gallery']]:[['models','Models'],['news','News'],['gallery','Photo Gallery'],['ranking','Ranking']];$('#subtabs').innerHTML=tabs.map(([k,t])=>'<button data-sub="'+k+'" class="'+(sub===k?'active':'')+'">'+t+'</button>').join('');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$('#'+(sub==='models'?'models':sub)).classList.add('active');
 const items=list().sort((a,b)=>(Number(a.rank)||9999)-(Number(b.rank)||9999));
