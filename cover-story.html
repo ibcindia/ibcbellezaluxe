@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c27">
-<meta name="description" content="Cover Page Story by IBC Belleza Luxé — in-depth fashion, beauty, culture and personality features.">
-<title>Cover Page Story | IBC Belleza Luxé</title>
+<meta name="description" content="The Signature Story by IBC Belleza Luxé — in-depth fashion, beauty, culture and personality features.">
+<title>The Signature Story | IBC Belleza Luxé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -41,11 +41,11 @@ a{color:inherit;text-decoration:none}
 <main class="cover-wrap">
   <header class="cover-heading">
     <div class="eyebrow">The Editorial Collection</div>
-    <h1>Cover Page Story</h1>
+    <h1>The Signature Story</h1>
     <p>Exceptional people, defining moments and ideas shaping fashion, beauty, lifestyle and culture — selected by the editors of IBC Belleza Luxé.</p>
   </header>
   <section id="cover-content" aria-live="polite">
-    <p class="empty">Loading cover stories…</p>
+    <p class="empty">Loading signature stories…</p>
   </section>
 </main>
 <script>
@@ -61,24 +61,24 @@ a{color:inherit;text-decoration:none}
       const covers = items.filter(item => item && item.status === 'published' && item.type !== 'page' && String(item.section || '').toLowerCase() === 'cover')
         .sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
       if(!covers.length) {
-        root.innerHTML = '<p class="empty">Our next cover story is being prepared. Please visit again soon.</p>';
+        root.innerHTML = '<p class="empty">Our next signature story is being prepared. Please visit again soon.</p>';
         return;
       }
       const lead = covers[0];
       const leadImage = image(lead.image);
       let output = '<a class="cover-feature" href="' + esc(link(lead)) + '">';
       output += leadImage ? '<img src="' + esc(leadImage) + '" alt="' + esc(lead.title) + '">' : '<div class="cover-placeholder"></div>';
-      output += '<div><div class="eyebrow">Featured Cover Page Story</div><h2>' + esc(lead.title) + '</h2>';
+      output += '<div><div class="eyebrow">Featured The Signature Story</div><h2>' + esc(lead.title) + '</h2>';
       if(lead.excerpt) output += '<p>' + esc(lead.excerpt) + '</p>';
-      output += '<span class="read-link">Read the Cover Page Story ↗</span></div></a>';
+      output += '<span class="read-link">Read the The Signature Story ↗</span></div></a>';
       const more = covers.slice(1);
       if(more.length) {
-        output += '<div class="eyebrow" style="padding-top:28px">More from the Cover Collection</div><div class="cover-grid">';
+        output += '<div class="eyebrow" style="padding-top:28px">More from the Signature Collection</div><div class="cover-grid">';
         output += more.map(item => {
           const src = image(item.image);
           return '<a class="cover-card" href="' + esc(link(item)) + '">' +
             (src ? '<img loading="lazy" src="' + esc(src) + '" alt="' + esc(item.title) + '">' : '<div class="cover-placeholder"></div>') +
-            '<small>' + esc(item.category || 'Cover Story') + '</small><h3>' + esc(item.title) + '</h3>' +
+            '<small>' + esc(item.category || 'Signature Story') + '</small><h3>' + esc(item.title) + '</h3>' +
             (item.excerpt ? '<p>' + esc(item.excerpt) + '</p>' : '') + '</a>';
         }).join('');
         output += '</div>';
@@ -91,6 +91,6 @@ a{color:inherit;text-decoration:none}
     });
 })();
 </script>
-<script src="assets/js/ibc-shell.js?v=20261205-2" data-root="./" defer></script>
+<script src="assets/js/ibc-shell.js?v=20261205-3" data-root="./" defer></script>
 </body>
 </html>
