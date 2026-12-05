@@ -20,6 +20,7 @@
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
   <a href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Reality Show</a>
+  <a href="${url('models.html')}">Models</a>
   <span class="ibc-dynamic-nav"></span>
  </nav>`;
  const footer=document.createElement('footer');
