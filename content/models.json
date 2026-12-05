@@ -1,1 +1,310 @@
-[]
+[
+  {
+    "id": "anok-yai",
+    "name": "Anok Yai",
+    "group": "international",
+    "country": "South Sudanese-American",
+    "bio": "International fashion model known for her runway work and major luxury fashion campaigns. Her career includes leading fashion-week appearances and global editorial features.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/anok-yai",
+    "sources": [
+      "https://models.com/models/anok-yai"
+    ]
+  },
+  {
+    "id": "alex-consani",
+    "name": "Alex Consani",
+    "group": "international",
+    "country": "American",
+    "bio": "Fashion model and digital creator whose runway appearances and fashion campaigns have made her a prominent contemporary face in the international industry.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/alex-consani",
+    "sources": [
+      "https://models.com/models/alex-consani"
+    ]
+  },
+  {
+    "id": "bella-hadid",
+    "name": "Bella Hadid",
+    "group": "international",
+    "country": "American",
+    "bio": "International fashion model recognised for luxury runway shows, fashion-editorial covers and campaigns across leading global houses.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/bella-hadid",
+    "sources": [
+      "https://models.com/models/bella-hadid"
+    ]
+  },
+  {
+    "id": "gigi-hadid",
+    "name": "Gigi Hadid",
+    "group": "international",
+    "country": "American",
+    "bio": "Global fashion model with an extensive runway, editorial and advertising career spanning major international fashion brands.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/gigi-hadid",
+    "sources": [
+      "https://models.com/models/gigi-hadid"
+    ]
+  },
+  {
+    "id": "adut-akech",
+    "name": "Adut Akech",
+    "group": "international",
+    "country": "South Sudanese-Australian",
+    "bio": "International runway model known for appearances at major couture and ready-to-wear fashion houses and high-profile editorial work.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/adut-akech",
+    "sources": [
+      "https://models.com/models/adut-akech"
+    ]
+  },
+  {
+    "id": "liu-wen",
+    "name": "Liu Wen",
+    "group": "international",
+    "country": "Chinese",
+    "bio": "One of the most internationally recognised Chinese fashion models, with a long-running career in luxury runway shows, campaigns and magazine editorials.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/liu-wen",
+    "sources": [
+      "https://models.com/models/liu-wen"
+    ]
+  },
+  {
+    "id": "paloma-elsesser",
+    "name": "Paloma Elsesser",
+    "group": "international",
+    "country": "American",
+    "bio": "Fashion model known for editorial, runway and campaign work, and for advocating broader representation in the fashion industry.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/paloma-elsesser",
+    "sources": [
+      "https://models.com/models/paloma-elsesser"
+    ]
+  },
+  {
+    "id": "kendall-jenner",
+    "name": "Kendall Jenner",
+    "group": "international",
+    "country": "American",
+    "bio": "Fashion and runway model whose work includes international fashion-week appearances and campaigns for major luxury and commercial brands.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "https://models.com/models/kendall-jenner",
+    "sources": [
+      "https://models.com/models/kendall-jenner"
+    ]
+  },
+  {
+    "id": "bhavitha-mandava",
+    "name": "Bhavitha Mandava",
+    "group": "indian",
+    "country": "India",
+    "bio": "Hyderabad-born Indian fashion model who has attracted international attention through major luxury runway appearances, including Chanel. Her career reflects the growing presence of Indian talent on global runways.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hellomagazine.in/fashion/story/the-second-coming-of-the-indian-supermodel-1456721-2026-10-06",
+      "https://www.hindustantimes.com/lifestyle/brunch/walk-out-why-indian-models-fire-up-global-shows-but-get-ignored-back-home-101795764113255-amp.html"
+    ]
+  },
+  {
+    "id": "bhumika-arora",
+    "name": "Bhumika Arora",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian runway model from Karnal, Haryana, recognised internationally after breaking into the Paris fashion circuit and walking for leading global designers.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hellomagazine.in/fashion/story/the-second-coming-of-the-indian-supermodel-1456721-2026-10-06",
+      "https://tectova.com/talent/from/india"
+    ]
+  },
+  {
+    "id": "pooja-mor",
+    "name": "Pooja Mor",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian fashion model with an established international runway career, including work for prominent luxury fashion houses across major fashion weeks.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://tectova.com/talent/from/india"
+    ]
+  },
+  {
+    "id": "lakshmi-menon",
+    "name": "Lakshmi Menon",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian supermodel with a long-standing international career spanning luxury runway shows, fashion campaigns and editorial work.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hellomagazine.in/fashion/story/the-second-coming-of-the-indian-supermodel-1456721-2026-10-06",
+      "https://tectova.com/talent/from/india"
+    ]
+  },
+  {
+    "id": "avanti-nagrath",
+    "name": "Avanti Nagrath",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian fashion model who has walked for leading international fashion houses and built a strong presence on the global runway circuit.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://tectova.com/talent/from/india",
+      "https://fashiondb.com/countries/india"
+    ]
+  },
+  {
+    "id": "ujjwala-raut",
+    "name": "Ujjwala Raut",
+    "group": "indian",
+    "country": "India",
+    "bio": "Pioneering Indian supermodel whose international career includes major fashion-week runways and campaigns, helping open doors for Indian models globally.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://tectova.com/talent/from/india",
+      "https://www.hellomagazine.in/fashion/story/the-second-coming-of-the-indian-supermodel-1456721-2026-10-06"
+    ]
+  },
+  {
+    "id": "ravleen-varghese",
+    "name": "Ravleen Varghese",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian model from Kerala whose international breakthrough includes a Victoria’s Secret runway appearance in 2026, reported as a milestone for South Indian representation.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.grazia.co.in/fashion/these-models-from-india-are-ruling-the-worlds-biggest-runways-16353.amp",
+      "https://www.ndtv.com/lifestyle/meet-two-indian-models-who-walked-the-ramp-at-victorias-secret-fashion-show-2026-12207352"
+    ]
+  },
+  {
+    "id": "arya-bendkhale",
+    "name": "Arya Bendkhale",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian model from Maharashtra whose international runway and campaign credits include Giorgio Armani, Burberry, Kenzo and H&M, according to recent fashion coverage.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hindustantimes.com/lifestyle/brunch/walk-out-why-indian-models-fire-up-global-shows-but-get-ignored-back-home-101795764113255-amp.html",
+      "https://www.hellomagazine.in/fashion/story/the-second-coming-of-the-indian-supermodel-1456721-2026-10-06"
+    ]
+  },
+  {
+    "id": "nandana-vinodkumar",
+    "name": "Nandana Vinodkumar",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian model whose recent international fashion coverage highlights her participation in Chanel’s Paris runway presentation.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hindustantimes.com/lifestyle/brunch/walk-out-why-indian-models-fire-up-global-shows-but-get-ignored-back-home-101795764113255-amp.html"
+    ]
+  },
+  {
+    "id": "mona-bhujel",
+    "name": "Mona Bhujel",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian model featured in recent international runway coverage, reflecting the expanding representation of Indian talent at major luxury fashion shows.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://www.hindustantimes.com/lifestyle/brunch/walk-out-why-indian-models-fire-up-global-shows-but-get-ignored-back-home-101795764113255-amp.html"
+    ]
+  },
+  {
+    "id": "nayonikaa-shetty",
+    "name": "Nayonikaa Shetty",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian runway model with credits across major international fashion-week seasons and leading designer labels.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://tectova.com/talent/from/india",
+      "https://fashiondb.com/countries/india"
+    ]
+  },
+  {
+    "id": "radhika-nair",
+    "name": "Radhika Nair",
+    "group": "indian",
+    "country": "India",
+    "bio": "Indian fashion model with an established international runway record, including appearances for major luxury fashion houses.",
+    "rank": null,
+    "photo": "",
+    "gallery": [],
+    "news": [],
+    "profileUrl": "",
+    "sources": [
+      "https://tectova.com/talent/from/india"
+    ]
+  }
+]
