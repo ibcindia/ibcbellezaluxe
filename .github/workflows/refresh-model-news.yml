@@ -1,0 +1,29 @@
+name: Refresh Model News
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-news-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Refresh model news from public RSS results
+        run: python scripts/update_model_news.py
+      - name: Commit news updates
+        run: |
+          if git diff --quiet -- content/models.json; then
+            echo "No new model news."
+            exit 0
+          fi
+          git config user.name "IBC Model News Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/models.json
+          git commit -m "Refresh international and Indian model news"
+          git push
