@@ -323,5 +323,20 @@
     "listCat": "",
     "format": "html",
     "date": "2026-11-29T11:32:48.081Z"
+  },
+  {
+    "id": "the-signature-story",
+    "title": "The Signature Story",
+    "type": "page",
+    "status": "published",
+    "body": "<p>Exclusive editorial features from IBC Belleza Luxé.</p><p>This page is managed through the dedicated Signature Story page on the website.</p>",
+    "format": "html",
+    "menu": false,
+    "footer": false,
+    "listCat": "",
+    "categories": [],
+    "category": "",
+    "hashtags": [],
+    "date": "2026-12-05T00:00:00.000Z"
   }
 ]
