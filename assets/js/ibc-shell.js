@@ -15,7 +15,7 @@
  <nav class="ibc-nav" aria-label="Main navigation">
   <a href="${url('index.html')}#top">Home</a>
   <a href="${url('index.html')}#stories">Latest</a>
-  <a href="${url('cover-story.html')}">Cover Story</a>
+  <a href="${url('cover-story.html')}">Cover Page Story</a>
   <a href="${url('index.html')}#c-super-kids">Super Kids</a>
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
