@@ -216,8 +216,37 @@ footer p{max-width:650px;margin:12px auto;color:#c4c5bc;font-size:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/ibc-shell.css">
+
+<style id="ibc-brand-intro-style">
+#ibc-brand-intro{position:fixed;inset:0;z-index:999999;background:radial-gradient(ellipse at 50% 44%,#24463c 0%,#102c27 58%,#071713 100%);display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+#ibc-brand-intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.ibc-brand-lockup{position:relative;text-align:center;padding:34px 20px;overflow:hidden}
+.ibc-brand-name{display:flex;align-items:center;justify-content:center;gap:.16em;color:#f3e6ce;font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,7vw,66px);font-weight:600;letter-spacing:.075em;line-height:1.12;white-space:nowrap}
+.ibc-brand-name span{display:inline-block;opacity:0;transform:translateY(17px);animation:ibc-letter-in .55s cubic-bezier(.2,.7,.2,1) forwards}
+.ibc-brand-name span:nth-child(1){animation-delay:.08s}.ibc-brand-name span:nth-child(2){animation-delay:.16s}.ibc-brand-name span:nth-child(3){animation-delay:.24s}
+.ibc-brand-name span:nth-child(4){animation-delay:.32s}.ibc-brand-name span:nth-child(5){animation-delay:.4s}.ibc-brand-name span:nth-child(6){animation-delay:.48s}
+.ibc-brand-name span:nth-child(7){animation-delay:.56s}.ibc-brand-name span:nth-child(8){animation-delay:.64s}.ibc-brand-name span:nth-child(9){animation-delay:.72s}
+.ibc-brand-name .ibc-brand-gold{color:#d4b477}
+.ibc-brand-rule{height:1px;width:min(78%,390px);margin:19px auto 0;background:linear-gradient(90deg,transparent,#d7b879,transparent);transform:scaleX(0);transform-origin:center;animation:ibc-rule-in .8s .75s ease forwards}
+.ibc-brand-tagline{margin:14px 0 0;color:#d9c9aa;font:9px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;opacity:0;animation:ibc-tag-in .55s 1s ease forwards}
+@keyframes ibc-letter-in{to{opacity:1;transform:translateY(0)}}
+@keyframes ibc-rule-in{to{transform:scaleX(1)}}
+@keyframes ibc-tag-in{to{opacity:.82}}
+@media(max-width:480px){.ibc-brand-name{font-size:clamp(23px,7vw,34px);letter-spacing:.035em;gap:.11em}.ibc-brand-lockup{padding:25px 12px}}
+@media(prefers-reduced-motion:reduce){.ibc-brand-name span,.ibc-brand-rule,.ibc-brand-tagline{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body id="top">
+
+<div id="ibc-brand-intro" aria-label="IBC Belleza Luxe">
+ <div class="ibc-brand-lockup">
+  <div class="ibc-brand-name" aria-label="IBC BELLEZA LUXE">
+   <span>I</span><span>B</span><span>C</span><span class="ibc-brand-gold"> </span><span>B</span><span>E</span><span>L</span><span>L</span><span>E</span><span>Z</span><span>A</span><span class="ibc-brand-gold"> </span><span class="ibc-brand-gold">L</span><span class="ibc-brand-gold">U</span><span class="ibc-brand-gold">X</span><span class="ibc-brand-gold">E</span>
+  </div>
+  <div class="ibc-brand-rule"></div>
+  <div class="ibc-brand-tagline">FASHION · BEAUTY · CULTURE</div>
+ </div>
+</div>
 <main class="wrap" id="root">
   <p class="empty">Loading the latest stories…</p>
 </main>
@@ -308,5 +337,27 @@ window.addEventListener('scroll', () => backTop.classList.toggle('show', window.
 backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 <script src="assets/js/ibc-shell.js?v=20261205-4" data-root="" defer></script>
+
+<script>
+(function(){
+ const intro=document.getElementById('ibc-brand-intro');
+ const root=document.getElementById('root');
+ if(!intro)return;
+ let pageLoaded=document.readyState==='complete';
+ let contentReady=!!(root&&root.children.length&&!root.querySelector('.empty'));
+ let dismissed=false;
+ function finish(){
+  if(dismissed||!pageLoaded||!contentReady)return;
+  dismissed=true;
+  const elapsed=Date.now()-started;
+  setTimeout(function(){intro.classList.add('is-done');setTimeout(function(){intro.remove()},750)},Math.max(0,1750-elapsed));
+ }
+ const started=Date.now();
+ if(!pageLoaded)window.addEventListener('load',function(){pageLoaded=true;finish()},{once:true});
+ if(contentReady)finish();
+ else if(root){const observer=new MutationObserver(function(){if(root.children.length&&!root.querySelector('.empty')){contentReady=true;observer.disconnect();finish()}});observer.observe(root,{childList:true,subtree:true})}
+ setTimeout(function(){if(!dismissed){intro.classList.add('is-done');setTimeout(function(){intro.remove()},750)}},9000);
+})();
+</script>
 </body>
 </html>
