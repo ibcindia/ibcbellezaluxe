@@ -206,7 +206,7 @@ const fromEd = h => h.split(raw()).join('');
 const imgSrc = v => !v ? '' : /^(https?:|data:)/.test(v) ? v : raw() + v;
 const publicBase = () => location.hostname.endsWith('github.io')
   ? location.origin + '/' + cfg.repo.split('/')[1] + '/'
-  : 'https://ibcbellezaluxe.in/';
+  : 'https://www.ibcbellezaluxe.in/';
 const absoluteImage = v => !v ? '' : /^(https?:)/.test(v) ? v : publicBase() + String(v).replace(/^\//, '');
 const postUrl = a => publicBase() + 'articles/' + encodeURIComponent(a.slug || a.id) + '/';
 const staticArticle = a => {
@@ -293,7 +293,7 @@ async function putRetry(path, body, what) {
 }
 
 async function publishSitemap() {
-  const base = 'https://ibcbellezaluxe.in/';
+  const base = 'https://www.ibcbellezaluxe.in/';
   const urls = [{loc:base, priority:'1.0', changefreq:'daily'}];
   const fixed = ['ibc-belleza-luxe-diva-2026.html','diva-ott-reality-show.html','contestant-gallery.html','contestants.html','groomers.html','juries.html','models.html','short-film-festival.html','film-application.html'];
   fixed.forEach(path => urls.push({loc:base + path, priority:'0.7', changefreq:'weekly'}));
