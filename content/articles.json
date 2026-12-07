@@ -43,7 +43,12 @@
     "footer": true,
     "listCat": "",
     "format": "html",
-    "date": "2026-12-07T15:52:08.523Z"
+    "date": "2026-12-07T15:52:08.523Z",
+    "socialCovers": {
+      "portrait": "uploads/social-the-cover-story-neel-singh-the-man-behind-the-runway-portrait-1796658733201.jpg",
+      "square": "uploads/social-the-cover-story-neel-singh-the-man-behind-the-runway-square-1796658735811.jpg",
+      "story": "uploads/social-the-cover-story-neel-singh-the-man-behind-the-runway-story-1796658738249.jpg"
+    }
   },
   {
     "id": "lyvpnm5c0ip",
