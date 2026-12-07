@@ -225,7 +225,7 @@ footer p{max-width:650px;margin:12px auto;color:#c4c5bc;font-size:12px}
 .ramp-stage{position:relative;width:min(76vw,340px);height:min(56vh,430px);min-height:270px;display:grid;place-items:center;perspective:800px}
 .ramp-light{position:absolute;inset:0 8%;background:linear-gradient(#e2ca9d2b,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
 .ramp-floor{position:absolute;bottom:2%;width:90%;height:28%;background:linear-gradient(transparent,#cdae772b);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);border-bottom:1px solid #e2ca9d66}
-.ramp-model{position:relative;z-index:2;width:56%;height:92%;transform-origin:50% 85%;animation:ramp-approach 4.15s cubic-bezier(.2,.65,.25,1) both}
+.ramp-model{position:relative;z-index:2;width:100%;height:92%;transform-origin:50% 85%;animation:ramp-approach 4.15s cubic-bezier(.2,.65,.25,1) both}\n.ramp-figure{transform-box:fill-box;transform-origin:50% 85%}\n.ramp-figure-one{animation:figure-one 1.25s ease-in-out infinite alternate}\n.ramp-figure-two{animation:figure-two 1.05s ease-in-out infinite alternate}\n.ramp-figure-three{animation:figure-three 1.35s ease-in-out infinite alternate}\n@keyframes figure-one{from{transform:translateY(2px) rotate(-.7deg)}to{transform:translateY(-2px) rotate(.7deg)}}\n@keyframes figure-two{from{transform:translateY(-1px)}to{transform:translateY(2px)}}\n@keyframes figure-three{from{transform:translateY(2px) rotate(.5deg)}to{transform:translateY(-2px) rotate(-.5deg)}}
 .ramp-body{transform-origin:90px 125px;animation:ramp-bob .55s ease-in-out infinite alternate}
 .ramp-arm-l{transform-origin:58px 108px;animation:ramp-arm-l .55s ease-in-out infinite alternate}
 .ramp-arm-r{transform-origin:122px 108px;animation:ramp-arm-r .55s ease-in-out infinite alternate}
@@ -241,65 +241,54 @@ footer p{max-width:650px;margin:12px auto;color:#c4c5bc;font-size:12px}
 @keyframes ramp-leg-l{from{transform:rotate(-19deg)}to{transform:rotate(20deg)}}
 @keyframes ramp-leg-r{from{transform:rotate(20deg)}to{transform:rotate(-19deg)}}
 @keyframes ramp-progress{to{transform:scaleX(1)}}
-@media(max-width:600px){.ramp-model{width:66%}.ramp-brand{letter-spacing:.1em}}
-@media(prefers-reduced-motion:reduce){.ramp-model,.ramp-body,.ramp-arm-l,.ramp-arm-r,.ramp-leg-l,.ramp-leg-r,.ramp-progress span{animation-duration:.01ms;animation-iteration-count:1}}
+@media(max-width:600px){.ramp-model{width:100%}.ramp-brand{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ramp-model,.ramp-figure-one,.ramp-figure-two,.ramp-figure-three,.ramp-body,.ramp-arm-l,.ramp-arm-r,.ramp-leg-l,.ramp-leg-r,.ramp-progress span{animation-duration:.01ms;animation-iteration-count:1}}
 </style>
 </head>
 <body id="top">
 <div id="ibc-rampwalk-loader" role="status" aria-label="IBC Belleza Luxé is loading"><div class="ramp-inner">
 <div class="ramp-brand">IBC Belleza Luxé</div><div class="ramp-kicker">Fashion · Beauty · Culture</div>
 <div class="ramp-stage" aria-hidden="true"><div class="ramp-light"></div><div class="ramp-floor"></div>
-<svg class="ramp-model" viewBox="0 0 180 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fashion model in a gold bikini walking the runway">
+<svg class="ramp-model" viewBox="0 0 420 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three elegant fashion models in bikini runway silhouettes">
 <defs>
- <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3c9a8"/><stop offset=".48" stop-color="#d99f7d"/><stop offset="1" stop-color="#b9785e"/></linearGradient>
- <linearGradient id="bikini" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e3b6"/><stop offset=".48" stop-color="#c6a15e"/><stop offset="1" stop-color="#8e6939"/></linearGradient>
- <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302019"/><stop offset=".55" stop-color="#100d0b"/><stop offset="1" stop-color="#493025"/></linearGradient>
- <linearGradient id="heel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e7c7"/><stop offset="1" stop-color="#b18b4f"/></linearGradient>
- <filter id="softShadow" x="-40%" y="-20%" width="180%" height="150%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <linearGradient id="silhouette-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1dfb8"/><stop offset=".5" stop-color="#c5a36a"/><stop offset="1" stop-color="#8d6d3e"/></linearGradient>
+ <linearGradient id="silhouette-black" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292522"/><stop offset="1" stop-color="#090b0a"/></linearGradient>
 </defs>
-<ellipse cx="91" cy="371" rx="34" ry="6" fill="#000" opacity=".23" filter="url(#softShadow)"/>
-<g class="ramp-leg-l">
- <path d="M78 230 C72 252 69 274 68 296 C67 316 63 337 61 355 L73 359 C81 338 86 317 89 296 L98 245Z" fill="url(#skin)"/>
- <path d="M61 352 L73 355 L75 364 Q85 368 91 373 L90 376 L48 376 Q46 373 52 369 L61 363Z" fill="url(#skin)"/>
- <path d="M51 373 L90 373 L94 378 L48 378Z" fill="url(#heel)"/><path d="M68 358 L73 371" stroke="#b88668" stroke-width="2"/>
+<!-- Left: hand-on-head runway pose -->
+<g class="ramp-figure ramp-figure-one" fill="url(#silhouette-black)" stroke="none">
+ <path d="M66 66 C54 49 60 24 80 18 C100 11 117 27 112 48 C110 61 101 70 91 74 L94 91 C109 96 120 108 124 126 L132 171 C135 184 130 195 119 204 L106 224 L101 274 L88 348 Q85 360 73 358 Q65 355 69 344 L80 272 L80 232 L68 218 L54 257 L37 316 L24 354 Q20 364 10 359 Q4 355 10 344 L31 282 L45 219 L48 169 L43 133 C40 111 48 94 67 88Z"/>
+ <path d="M103 30 C120 27 134 40 146 54 L173 79 Q182 88 172 97 L141 117 L125 110 L151 87 L124 67 L105 57Z"/>
+ <path d="M70 84 Q88 77 103 88 L115 118 L108 147 Q89 157 65 146 L58 116Z" fill="#f7f2e9"/>
+ <path d="M59 146 Q83 154 108 145 L119 196 Q101 213 75 211 L51 193Z" fill="#f7f2e9"/>
+ <path d="M56 191 Q79 202 111 191 L101 211 Q82 223 62 211Z" fill="url(#silhouette-gold)"/>
+ <path d="M73 350 L91 350 L91 360 L65 360Z" fill="url(#silhouette-gold)"/>
 </g>
-<g class="ramp-leg-r">
- <path d="M98 230 C105 252 111 273 115 296 C119 316 125 338 130 355 L119 360 C108 340 100 319 95 298 L84 246Z" fill="url(#skin)"/>
- <path d="M119 352 L131 354 L136 364 Q143 367 148 372 L147 376 L108 376 Q106 373 113 369 L120 363Z" fill="url(#skin)"/>
- <path d="M108 373 L148 373 L151 378 L105 378Z" fill="url(#heel)"/><path d="M126 358 L130 371" stroke="#b88668" stroke-width="2"/>
+<!-- Centre: confident classic runway stance -->
+<g class="ramp-figure ramp-figure-two" fill="url(#silhouette-black)" stroke="none">
+ <path d="M194 62 C181 49 183 21 201 12 C220 3 241 17 239 42 C238 59 230 71 217 76 L218 91 C235 98 244 112 247 132 L253 185 L264 219 L291 275 L316 342 Q320 354 309 360 Q298 365 292 351 L263 292 L234 244 L218 216 L212 272 L218 343 Q221 357 209 362 Q196 367 192 351 L190 278 L184 222 L169 206 Q160 196 167 183 L181 146 L178 124 C176 107 182 94 197 88Z"/>
+ <path d="M194 89 Q210 102 225 89 L239 119 L229 147 Q211 162 190 146 L184 118Z" fill="#f7f2e9"/>
+ <path d="M189 145 Q211 158 232 144 L243 188 Q215 203 180 189Z" fill="#f7f2e9"/>
+ <path d="M180 187 Q212 198 243 186 L239 207 Q210 220 183 207Z" fill="url(#silhouette-gold)"/>
+ <path d="M194 350 L216 350 L220 361 L191 361Z" fill="url(#silhouette-gold)"/>
+ <path d="M232 105 Q247 111 251 130 L258 174 L249 207 Q242 212 238 203 L239 169 L224 137Z"/>
+ <path d="M184 108 Q170 119 166 140 L154 174 Q151 185 160 189 Q168 191 172 181 L190 145Z"/>
 </g>
-<g class="ramp-body">
- <!-- torso and waist -->
- <path d="M76 91 C69 103 66 119 68 137 C70 151 66 166 64 181 C61 198 65 216 70 235 Q90 244 111 235 C116 216 119 198 115 181 C112 165 110 151 112 137 C114 119 108 102 103 91 C94 98 85 98 76 91Z" fill="url(#skin)"/>
- <!-- shoulders and arms -->
- <path d="M73 98 C62 100 57 111 53 127 L42 163 Q39 171 45 174 Q51 176 55 168 L70 137 L82 112Z" fill="url(#skin)"/>
- <path d="M106 98 C118 101 123 112 127 128 L138 163 Q141 171 135 174 Q129 176 125 168 L110 137 L98 112Z" fill="url(#skin)"/>
- <!-- bikini top straps and cups -->
- <path d="M72 103 L77 126 M108 103 L103 126" stroke="url(#bikini)" stroke-width="3.2" stroke-linecap="round"/>
- <path d="M72 119 Q79 111 88 121 Q92 125 90 139 Q79 144 68 135Z" fill="url(#bikini)" stroke="#f6e6c5" stroke-width="1.1"/>
- <path d="M108 119 Q101 111 92 121 Q88 125 90 139 Q101 144 112 135Z" fill="url(#bikini)" stroke="#f6e6c5" stroke-width="1.1"/>
- <path d="M88 126 Q90 130 92 126" fill="none" stroke="#8d693b" stroke-width="1.4"/>
- <!-- navel and bikini bottom -->
- <ellipse cx="90" cy="171" rx="2" ry="3" fill="#a96f58" opacity=".7"/>
- <path d="M68 190 Q79 184 90 190 Q101 184 112 190 L106 212 Q90 222 74 212Z" fill="url(#bikini)" stroke="#f3dfb4" stroke-width="1.2"/>
- <path d="M69 191 Q90 198 111 191" fill="none" stroke="#f6e6c5" stroke-width="1.5"/>
- <path d="M75 212 Q90 219 105 212" fill="none" stroke="#8e6939" stroke-width="1"/>
- <!-- bikini side ties -->
- <path d="M70 193 L62 188 L68 199 M110 193 L118 188 L112 199" fill="none" stroke="#d7b574" stroke-width="2" stroke-linecap="round"/>
+<!-- Right: hand on hip, strong pageant pose -->
+<g class="ramp-figure ramp-figure-three" fill="url(#silhouette-black)" stroke="none">
+ <path d="M325 64 C313 48 317 22 336 13 C357 4 377 20 374 44 C372 61 364 72 350 77 L351 92 C369 98 378 112 382 132 L390 169 Q396 190 382 205 L369 222 L376 277 L392 345 Q396 359 384 362 Q372 365 369 350 L350 283 L339 239 L328 214 L321 265 L322 344 Q323 359 310 362 Q298 364 297 349 L298 270 L289 220 L277 190 Q271 177 279 164 L294 126 C299 108 308 96 326 89Z"/>
+ <path d="M329 89 Q346 101 362 88 L377 118 L366 146 Q346 158 326 145 L318 117Z" fill="#f7f2e9"/>
+ <path d="M322 145 Q347 157 370 144 L381 188 Q350 206 311 190Z" fill="#f7f2e9"/>
+ <path d="M312 188 Q346 201 381 185 L374 208 Q345 224 315 207Z" fill="url(#silhouette-gold)"/>
+ <path d="M302 112 Q285 122 278 145 L265 178 Q260 190 270 194 Q279 196 283 185 L302 150Z"/>
+ <path d="M370 108 Q388 111 395 131 L408 165 Q414 180 405 192 L386 214 Q379 219 373 211 Q368 204 376 197 L389 177 L377 148Z"/>
+ <path d="M302 349 L322 349 L326 361 L297 361Z" fill="url(#silhouette-gold)"/>
 </g>
-<!-- head, neck and face -->
-<path d="M82 76 L81 94 Q90 101 99 94 L98 76Z" fill="url(#skin)"/>
-<ellipse cx="90" cy="57" rx="17" ry="22" fill="url(#skin)"/>
-<path d="M73 59 C68 38 79 25 94 28 C111 30 111 47 106 63 L103 49 Q96 46 91 39 Q85 51 73 53Z" fill="url(#hair)"/>
-<path d="M74 52 C69 69 72 92 65 111 Q61 121 56 126 C63 95 55 62 66 43Z" fill="url(#hair)"/>
-<path d="M105 49 C115 72 108 94 119 119 Q111 113 108 103 C104 87 108 68 105 49Z" fill="url(#hair)"/>
-<path d="M82 60 Q85 62 87 60 M94 60 Q97 62 99 60" stroke="#5d3c31" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-<path d="M88 69 Q90 71 92 69" stroke="#9e5f58" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-<path d="M84 77 Q90 81 96 77" stroke="#a75e58" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-<!-- gold accessories -->
-<path d="M73 67 Q68 69 72 73 M107 67 Q112 69 108 73" fill="none" stroke="#e7c77e" stroke-width="2"/>
-<circle cx="72" cy="74" r="2" fill="#e8d2a4"/><circle cx="108" cy="74" r="2" fill="#e8d2a4"/>
-<path d="M90 92 L90 97" stroke="#d9b66f" stroke-width="1.5"/>
+<!-- fine editorial gold contour accents -->
+<g fill="none" stroke="url(#silhouette-gold)" stroke-width="1.7" stroke-linecap="round" opacity=".9">
+ <path d="M65 117 Q84 127 109 117 M61 193 Q83 204 108 194"/>
+ <path d="M187 118 Q210 130 233 118 M181 190 Q211 201 241 189"/>
+ <path d="M320 118 Q346 130 371 117 M312 190 Q347 202 380 188"/>
+</g>
 </svg></div><div class="ramp-caption">The runway is yours.</div><div class="ramp-progress"><span></span></div></div></div>
 <main class="wrap" id="root">
   <p class="empty">Loading the latest stories…</p>
