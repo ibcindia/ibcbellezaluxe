@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBC Belleza Luxé | Fashion, Beauty & Culture</title>
-<meta name="description" content="Discover fashion trends, beauty insights, lifestyle, celebrity profiles, pageant stories and OTT entertainment from IBC Belleza Luxé, India's fashion and culture magazine.">
+<meta name="description" content="Discover fashion, beauty, lifestyle, celebrity profiles, pageant stories and OTT entertainment from IBC Belleza Luxé, India.">
 <link rel="canonical" href="https://www.ibcbellezaluxe.in/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
@@ -260,7 +260,7 @@ fetch('content/articles.json', {cache:'no-store'})
   if (lead) {
     out += '<section class="hero"><div class="hero-grid">' +
       '<a class="hero-feature" href="' + esc(href(lead)) + '">' +
-      (image(lead) ? '<img src="' + image(lead) + '" alt="' + esc(lead.title) + '">' : '') +
+      (image(lead) ? '<img fetchpriority="high" decoding="async" src="' + image(lead) + '" alt="' + esc(lead.title) + '">' : '') +
       '<div class="hero-content"><div class="eyebrow">' + esc(lead.category || 'The Cover Story') + '</div>' +
       '<h1>' + esc(lead.title) + '</h1><p>' + esc(lead.excerpt || 'Discover the people, ideas and stories shaping the world of fashion, beauty and culture.') + '</p>' +
       '<span class="text-link">Explore the story&nbsp; ↗</span></div></a>' +
