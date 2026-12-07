@@ -297,7 +297,7 @@ async function publishSitemap() {
   const urls = [{loc:base, priority:'1.0', changefreq:'daily'}];
   const fixed = ['ibc-belleza-luxe-diva-2026.html','diva-ott-reality-show.html','contestant-gallery.html','contestants.html','groomers.html','juries.html','models.html','short-film-festival.html','film-application.html'];
   fixed.forEach(path => urls.push({loc:base + path, priority:'0.7', changefreq:'weekly'}));
-  data.filter(a => a && a.status === 'published' && a.type !== 'page' && (a.slug || a.id))
+  data.filter(a => a && a.status === 'published' && a.type === 'post' && a.slug)
     .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.8',changefreq:'monthly'}));
   data.filter(a => a && a.status === 'published' && a.type === 'page' && a.id)
     .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.6',changefreq:'monthly'}));
