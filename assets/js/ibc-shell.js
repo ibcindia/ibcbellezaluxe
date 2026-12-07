@@ -72,7 +72,7 @@
     const category=String(item.category||'').trim();
     if(item.type!=='page' && category){
      const categoryPage=published.find(x=>x.type==='page' && String(x.title||'').trim().toLowerCase()===category.toLowerCase());
-     if(categoryPage) add(categoryPage.title,'article.html?id='+encodeURIComponent(categoryPage.id),false);
+     if(categoryPage) add(categoryPage.title,url('articles/'+encodeURIComponent(categoryPage.slug || categoryPage.id)+'/'),false);
      else add(category,url('index.html')+'#c-'+category.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),false);
     }
     add(item.title||'Untitled',null,true);
@@ -93,7 +93,7 @@
   navSlot.style.display='contents'; footerSlot.style.display='contents';
   const makeLink=item=>{
    const link=document.createElement('a'); link.textContent=item.title||'Untitled Page';
-   link.href=url('article.html')+'?id='+encodeURIComponent(item.id); return link;
+   link.href=url('articles/'+encodeURIComponent(item.slug || item.id)+'/'); return link;
   };
   pages.filter(item=>item.menu===true).forEach(item=>navSlot.appendChild(makeLink(item)));
   pages.filter(item=>item.footer===true).forEach(item=>footerSlot.appendChild(makeLink(item)));
