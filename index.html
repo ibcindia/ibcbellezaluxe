@@ -216,8 +216,47 @@ footer p{max-width:650px;margin:12px auto;color:#c4c5bc;font-size:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/ibc-shell.css">
+<style id="ibc-rampwalk-style">
+#ibc-rampwalk-loader{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#23453b,#102b25 55%,#071713);color:#f4ead8;transition:opacity .75s,visibility .75s}
+#ibc-rampwalk-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.ramp-inner{width:min(92vw,520px);height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ramp-brand{font:600 clamp(20px,4vw,30px) Georgia,serif;letter-spacing:.15em;color:#e7d2a8;text-transform:uppercase}
+.ramp-kicker{margin-top:10px;font:10px Arial,sans-serif;letter-spacing:.3em;color:#d3bd91;text-transform:uppercase}
+.ramp-stage{position:relative;width:min(76vw,340px);height:min(56vh,430px);min-height:270px;display:grid;place-items:center;perspective:800px}
+.ramp-light{position:absolute;inset:0 8%;background:linear-gradient(#e2ca9d2b,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.ramp-floor{position:absolute;bottom:2%;width:90%;height:28%;background:linear-gradient(transparent,#cdae772b);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);border-bottom:1px solid #e2ca9d66}
+.ramp-model{position:relative;z-index:2;width:56%;height:92%;transform-origin:50% 85%;animation:ramp-approach 4.15s cubic-bezier(.2,.65,.25,1) both}
+.ramp-body{transform-origin:90px 125px;animation:ramp-bob .55s ease-in-out infinite alternate}
+.ramp-arm-l{transform-origin:58px 108px;animation:ramp-arm-l .55s ease-in-out infinite alternate}
+.ramp-arm-r{transform-origin:122px 108px;animation:ramp-arm-r .55s ease-in-out infinite alternate}
+.ramp-leg-l{transform-origin:85px 220px;animation:ramp-leg-l .55s ease-in-out infinite alternate}
+.ramp-leg-r{transform-origin:96px 220px;animation:ramp-leg-r .55s ease-in-out infinite alternate}
+.ramp-caption{color:#e8d7b8;font:italic 17px Georgia,serif}
+.ramp-progress{width:150px;height:2px;margin-top:22px;background:#e7d2a833;overflow:hidden}
+.ramp-progress span{display:block;height:100%;background:#d7b879;transform:scaleX(0);transform-origin:left;animation:ramp-progress 4.15s linear forwards}
+@keyframes ramp-approach{0%{transform:translateY(32px) scale(.68);opacity:.65}18%{opacity:1}100%{transform:translateY(-5px) scale(1.04);opacity:1}}
+@keyframes ramp-bob{from{transform:translateY(-2px) rotate(-1deg)}to{transform:translateY(2px) rotate(1deg)}}
+@keyframes ramp-arm-l{from{transform:rotate(13deg)}to{transform:rotate(-15deg)}}
+@keyframes ramp-arm-r{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+@keyframes ramp-leg-l{from{transform:rotate(-19deg)}to{transform:rotate(20deg)}}
+@keyframes ramp-leg-r{from{transform:rotate(20deg)}to{transform:rotate(-19deg)}}
+@keyframes ramp-progress{to{transform:scaleX(1)}}
+@media(max-width:600px){.ramp-model{width:66%}.ramp-brand{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ramp-model,.ramp-body,.ramp-arm-l,.ramp-arm-r,.ramp-leg-l,.ramp-leg-r,.ramp-progress span{animation-duration:.01ms;animation-iteration-count:1}}
+</style>
 </head>
 <body id="top">
+<div id="ibc-rampwalk-loader" role="status" aria-label="IBC Belleza Luxé is loading"><div class="ramp-inner">
+<div class="ramp-brand">IBC Belleza Luxé</div><div class="ramp-kicker">Fashion · Beauty · Culture</div>
+<div class="ramp-stage" aria-hidden="true"><div class="ramp-light"></div><div class="ramp-floor"></div>
+<svg class="ramp-model" viewBox="0 0 180 360" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="ramp-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4e6c9"/><stop offset="1" stop-color="#b9955d"/></linearGradient></defs>
+<g class="ramp-leg-l"><path d="M82 210Q78 254 69 300L66 339Q66 346 76 346L84 344L91 300L99 251L99 214Z" fill="#171b18"/><path d="M66 337Q58 344 58 350Q58 354 83 353L89 350L84 343Z" fill="url(#ramp-gold)"/></g>
+<g class="ramp-leg-r"><path d="M94 210Q104 250 107 287L116 337Q119 345 128 342L132 337L125 286L113 215Z" fill="#20231f"/><path d="M116 336Q109 342 111 349Q115 353 137 348L141 344L131 339Z" fill="url(#ramp-gold)"/></g>
+<g class="ramp-body"><circle cx="90" cy="54" r="19" fill="#171b18"/><path d="M76 74Q90 68 104 74L115 102L109 147Q112 169 123 215Q91 230 57 215Q70 174 70 146L65 103Z" fill="url(#ramp-gold)"/><path d="M76 76Q90 86 104 76L109 111Q90 123 71 111Z" fill="#17251f"/><path d="M71 145Q90 158 110 145L119 212Q90 225 60 212Z" fill="#17251f"/><path d="M77 76Q61 84 55 103L46 145Q45 153 52 154Q59 154 62 145L76 113Z" fill="#171b18"/><path d="M103 76Q119 84 125 103L134 145Q135 153 128 154Q121 154 118 145L104 113Z" fill="#171b18"/></g>
+<g class="ramp-arm-l"><path d="M55 101Q47 126 43 155L38 190Q37 198 44 199Q51 198 53 190L64 150L69 111Z" fill="#171b18"/></g><g class="ramp-arm-r"><path d="M125 101Q133 126 137 155L142 190Q143 198 136 199Q129 198 127 190L116 150L111 111Z" fill="#171b18"/></g>
+<path d="M75 32Q79 10 98 21Q111 30 105 51Q100 38 88 36Q82 46 72 49Z" fill="#111713"/><path d="M66 214Q90 226 119 214" fill="none" stroke="#e4c993" stroke-width="2"/>
+</svg></div><div class="ramp-caption">The runway is yours.</div><div class="ramp-progress"><span></span></div></div></div>
 <main class="wrap" id="root">
   <p class="empty">Loading the latest stories…</p>
 </main>
@@ -308,5 +347,6 @@ window.addEventListener('scroll', () => backTop.classList.toggle('show', window.
 backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 <script src="assets/js/ibc-shell.js?v=20261205-4" data-root="" defer></script>
+<script>(function(){const l=document.getElementById('ibc-rampwalk-loader'),r=document.getElementById('root');if(!l||!r)return;const t=Date.now();let ready=r.children.length>0&&!r.querySelector('.empty'),loaded=document.readyState==='complete';const done=()=>{if(!ready||!loaded)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{l.classList.add('is-leaving');setTimeout(()=>l.remove(),850)},Math.max(0,(reduced?700:4350)-(Date.now()-t)))};if(!loaded)window.addEventListener('load',()=>{loaded=true;done()},{once:true});if(ready)done();else{const o=new MutationObserver(()=>{if(r.children.length&&!r.querySelector('.empty')){ready=true;o.disconnect();done()}});o.observe(r,{childList:true})}setTimeout(()=>{l.classList.add('is-leaving');setTimeout(()=>l.remove(),850)},12000)})();</script>
 </body>
 </html>
