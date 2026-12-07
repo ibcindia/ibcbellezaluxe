@@ -210,12 +210,12 @@ const publicBase = () => location.hostname.endsWith('github.io')
 const absoluteImage = v => !v ? '' : /^(https?:)/.test(v) ? v : publicBase() + String(v).replace(/^\//, '');
 const postUrl = a => publicBase() + 'articles/' + encodeURIComponent(a.slug || a.id) + '/';
 const staticArticle = a => {
-  const title = esc(a.title), desc = esc(String(a.excerpt || a.title).replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 155)), url = postUrl(a), image = absoluteImage(a.image);
+  const title = esc(a.title), desc = esc(String(a.excerpt || a.title).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155)), url = postUrl(a), image = absoluteImage(a.image);
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": a.type === "page" ? "WebPage" : "Article",
     "headline": a.title,
-    "description": String(a.excerpt || a.title).replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 155),
+    "description": String(a.excerpt || a.title).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 155),
     "image": image ? [image] : undefined,
     "datePublished": a.date || undefined,
     "dateModified": a.updatedAt || a.date || undefined,
@@ -225,7 +225,7 @@ const staticArticle = a => {
     "keywords": (a.categories || []).join(", ") || undefined,
     "inLanguage": "en-IN",
     "mainEntityOfPage": url
-  }).replace(/</g, "\\\\u003c");
+  }).replace(/</g, "\\u003c");
   const body = (a.format === 'html' ? (a.body || '') : md(a.body || ''))
     .replace(/src="uploads\//g, 'src="' + publicBase() + 'uploads/');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -302,9 +302,9 @@ async function publishSitemap() {
   data.filter(a => a && a.status === 'published' && a.type === 'page' && a.id)
     .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.6',changefreq:'monthly'}));
   const unique = [...new Map(urls.map(x => [x.loc,x])).values()];
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
-    unique.map(x => '  <url><loc>' + x.loc + '</loc>' + (x.lastmod ? '<lastmod>' + x.lastmod + '</lastmod>' : '') + '<changefreq>' + x.changefreq + '</changefreq><priority>' + x.priority + '</priority></url>').join('\\n') +
+    unique.map(x => '  <url><loc>' + x.loc + '</loc>' + (x.lastmod ? '<lastmod>' + x.lastmod + '</lastmod>' : '') + '<changefreq>' + x.changefreq + '</changefreq><priority>' + x.priority + '</priority></url>').join('\n') +
     '\\n</urlset>\\n';
   const old = await gh('sitemap.xml');
   const body = {message:'SEO: refresh XML sitemap',content:b64(xml)};
