@@ -47,6 +47,16 @@
   crumb.innerHTML='<ol><li><a href="'+url('index.html')+'">Home</a></li></ol>';
   header.insertAdjacentElement('afterend',crumb);
   const list=crumb.querySelector('ol');
+  const publishBreadcrumbSchema=()=>{
+   const entries=[...list.querySelectorAll('li')].map((li,index)=>{
+    const link=li.querySelector('a'), current=li.querySelector('[aria-current="page"]');
+    return {"@type":"ListItem","position":index+1,"name":(link||current)?.textContent||"Page",...(link?{"item":link.href}:{})};
+   });
+   const script=document.createElement('script');
+   script.type='application/ld+json';
+   script.textContent=JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":entries});
+   document.head.appendChild(script);
+  };
   const add=(label,href,isCurrent)=>{
    if(!label) return;
    const li=document.createElement('li');
@@ -79,7 +89,11 @@
    }else{
     add(staticTitle||'Current Page',null,true);
    }
-  }).catch(()=>add(staticTitle||'Current Page',null,true));
+   publishBreadcrumbSchema();
+  }).catch(()=>{
+   add(staticTitle||'Current Page',null,true);
+   publishBreadcrumbSchema();
+  });
  }
 
  fetch(url('content/articles.json'),{cache:'no-store'}).then(response=>{
