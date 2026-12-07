@@ -303,9 +303,9 @@ async function publishSitemap() {
     .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.6',changefreq:'monthly'}));
   const unique = [...new Map(urls.map(x => [x.loc,x])).values()];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     unique.map(x => '  <url><loc>' + x.loc + '</loc>' + (x.lastmod ? '<lastmod>' + x.lastmod + '</lastmod>' : '') + '<changefreq>' + x.changefreq + '</changefreq><priority>' + x.priority + '</priority></url>').join('\n') +
-    '\\n</urlset>\\n';
+    '\n</urlset>\n';
   const old = await gh('sitemap.xml');
   const body = {message:'SEO: refresh XML sitemap',content:b64(xml)};
   if(old.ok) body.sha=(await old.json()).sha;
