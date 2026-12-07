@@ -545,7 +545,7 @@ async function save(status) {
   const page = cur.type === 'page'; let id = cur.id;
   if (!id) { id = page ? slug($('#sl').value || title) : uid(); if (!id || data.some(x => x.id === id)) throw new Error('This permalink is already used. Choose another.'); }
   const body = fromEd($('#bd').innerHTML), words = $('#bd').innerText.trim().split(/\s+/).filter(Boolean).length;
-  const a = { ...cur, id, title, status, body, format: 'html', date: cur.date || new Date().toISOString() };
+  const a = { ...cur, id, title, status, body, format: 'html', date: cur.date || new Date().toISOString(), updatedAt: new Date().toISOString() };
   if (!page) {
     Object.assign(a, { section: $('#se').value, excerpt: $('#ex').value.trim(), image: $('#im').value.trim(), slug: slug($('#slug').value || title) });
     if (data.some(x => x.id !== id && (x.slug || slug(x.title || '')) === a.slug)) throw new Error('This article URL is already used. Change the URL slug.');
