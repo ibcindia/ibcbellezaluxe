@@ -206,11 +206,26 @@ const fromEd = h => h.split(raw()).join('');
 const imgSrc = v => !v ? '' : /^(https?:|data:)/.test(v) ? v : raw() + v;
 const publicBase = () => location.hostname.endsWith('github.io')
   ? location.origin + '/' + cfg.repo.split('/')[1] + '/'
-  : location.origin + location.pathname.replace(/admin\.html?$/i, '');
+  : 'https://ibcbellezaluxe.in/';
 const absoluteImage = v => !v ? '' : /^(https?:)/.test(v) ? v : publicBase() + String(v).replace(/^\//, '');
 const postUrl = a => publicBase() + 'articles/' + encodeURIComponent(a.slug || a.id) + '/';
 const staticArticle = a => {
-  const title = esc(a.title), desc = esc(a.excerpt || a.title), url = postUrl(a), image = absoluteImage(a.image);
+  const title = esc(a.title), desc = esc(String(a.excerpt || a.title).replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 155)), url = postUrl(a), image = absoluteImage(a.image);
+  const schema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": a.type === "page" ? "WebPage" : "Article",
+    "headline": a.title,
+    "description": String(a.excerpt || a.title).replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 155),
+    "image": image ? [image] : undefined,
+    "datePublished": a.date || undefined,
+    "dateModified": a.updatedAt || a.date || undefined,
+    "author": {"@type":"Organization","name":"IBC Belleza Luxé"},
+    "publisher": {"@type":"Organization","name":"International Broadcasting Corporation"},
+    "articleSection": a.category || undefined,
+    "keywords": (a.categories || []).join(", ") || undefined,
+    "inLanguage": "en-IN",
+    "mainEntityOfPage": url
+  }).replace(/</g, "\\\\u003c");
   const body = (a.format === 'html' ? (a.body || '') : md(a.body || ''))
     .replace(/src="uploads\//g, 'src="' + publicBase() + 'uploads/');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -221,6 +236,7 @@ const staticArticle = a => {
     '<meta property="og:url" content="' + url + '">' + (image ? '<meta property="og:image" content="' + esc(image) + '"><meta property="og:image:secure_url" content="' + esc(image) + '">' : '') +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">' +
     '<meta name="twitter:description" content="' + desc + '">' + (image ? '<meta name="twitter:image" content="' + esc(image) + '">' : '') +
+    '<script type="application/ld+json">' + schema + '</script>' +
     '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="../../assets/css/ibc-shell.css">' +
     '<style>*{box-sizing:border-box}body{margin:0;color:#17221e;background:#fbfaf7;font:16px/1.6 Instrument Sans,Arial,sans-serif}.art{max-width:900px;margin:38px auto;padding:0 24px}.art h1{font:600 clamp(34px,5vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:#173b32;margin:14px 0 22px}.art small{color:#8b754e;letter-spacing:.08em;text-transform:uppercase}.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;margin:18px 0 26px}.prose{font-size:18px;line-height:1.85;color:#252a26}.prose img{max-width:100%;height:auto}.prose h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:#173b32}.prose a{color:#806239}@media(max-width:600px){.art{margin:26px auto;padding:0 17px}.prose{font-size:16px}}</style>' +
@@ -274,6 +290,27 @@ async function putRetry(path, body, what) {
     await fail(r, what);
   }
   throw new Error(what + ': GitHub is busy. Wait a few seconds and try again.');
+}
+
+async function publishSitemap() {
+  const base = 'https://ibcbellezaluxe.in/';
+  const urls = [{loc:base, priority:'1.0', changefreq:'daily'}];
+  const fixed = ['ibc-belleza-luxe-diva-2026.html','diva-ott-reality-show.html','contestant-gallery.html','contestants.html','groomers.html','juries.html','models.html','short-film-festival.html','film-application.html'];
+  fixed.forEach(path => urls.push({loc:base + path, priority:'0.7', changefreq:'weekly'}));
+  data.filter(a => a && a.status === 'published' && a.type !== 'page' && (a.slug || a.id))
+    .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.8',changefreq:'monthly'}));
+  data.filter(a => a && a.status === 'published' && a.type === 'page' && a.id)
+    .forEach(a => urls.push({loc:base + 'articles/' + encodeURIComponent(a.slug || a.id) + '/',lastmod:(a.updatedAt || a.date || '').slice(0,10),priority:'0.6',changefreq:'monthly'}));
+  const unique = [...new Map(urls.map(x => [x.loc,x])).values()];
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+    unique.map(x => '  <url><loc>' + x.loc + '</loc>' + (x.lastmod ? '<lastmod>' + x.lastmod + '</lastmod>' : '') + '<changefreq>' + x.changefreq + '</changefreq><priority>' + x.priority + '</priority></url>').join('\\n') +
+    '\\n</urlset>\\n';
+  const old = await gh('sitemap.xml');
+  const body = {message:'SEO: refresh XML sitemap',content:b64(xml)};
+  if(old.ok) body.sha=(await old.json()).sha;
+  else if(old.status!==404) await fail(old,'Could not check sitemap');
+  await queue(()=>putRetry('sitemap.xml',body,'Sitemap update failed'));
 }
 async function load() {
   const r = await gh(PATH);
@@ -524,7 +561,8 @@ async function save(status) {
     await publishStaticArticle(a);
     if (!page) { const covers=await generateSocialCovers(a); a.socialCovers=covers; }
   }
-  dirty = false; show(view); toast(status === 'published' ? (page ? 'Page published with the shared Header and Footer.' : 'Published. Article page and 3 Instagram covers created.') : 'Draft saved.');
+  await publishSitemap();
+  dirty = false; show(view); toast(status === 'published' ? (page ? 'Page published with the shared Header and Footer. SEO sitemap refreshed.' : 'Published. Article page, SEO schema, sitemap and 3 Instagram covers created.') : 'Draft saved. SEO sitemap refreshed.');
 }
 
 /* ---- private article analytics ---- */
