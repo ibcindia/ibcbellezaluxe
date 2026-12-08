@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "winner-1796752613077",
+    "rank": null,
+    "articleLikes": 100,
+    "instagramLikes": 100,
+    "adminPoints": 14556,
+    "totalScore": 14756,
+    "name": "Mamta",
+    "title": "Mrs India",
+    "organization": "IBC",
+    "year": 2026,
+    "quarter": "Q1 2027",
+    "photo": "uploads/1796752601691-mamta-photo.jpg",
+    "city": "",
+    "state": "",
+    "country": "",
+    "profession": "",
+    "instagram": "",
+    "otherTitles": "",
+    "bio": "",
+    "journey": "",
+    "achievements": "",
+    "status": "draft"
+  }
+]
