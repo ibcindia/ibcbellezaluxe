@@ -175,7 +175,7 @@ input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px
 <div id="app" class="hide">
   <header class="bar"><span class="brand">IBC Belleza Luxé <small>Admin</small></span><span><small id="conn"></small><button class="btn g s" id="out">Sign out</button></span></header>
   <div class="shell">
-    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><a href="admin-contestant-gallery.html">Contestant Gallery</a><a href="admin-models.html">Models & Ranking</a><button data-v="category">Categories</button><button data-v="analytics">Article Analytics</button><a href="index.html" target="_blank">View site ↗</a></aside>
+    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><a href="admin-contestant-gallery.html">Contestant Gallery</a><a href="admin-models.html">Models & Ranking</a><button data-v="category">Categories</button><button data-v="top100">India’s Top 100</button><button data-v="analytics">Article Analytics</button><a href="index.html" target="_blank">View site ↗</a></aside>
     <main id="main"></main>
   </div>
 </div>
@@ -374,6 +374,7 @@ function show(v) {
   if (dirty && !confirm('You have unsaved changes. Leave without saving?')) return;
   dirty = false; view = v; flt = 'all'; q = '';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'top100') { return run(null, top100Manager); }
   if (v === 'analytics') { return run(null, loadAnalytics); }
   if (v === 'category') { return categoryManager(); }
   if (v === 'media') { $('#main').innerHTML = ''; return run(null, () => media($('#main'))); }
@@ -563,6 +564,82 @@ async function save(status) {
   }
   await publishSitemap();
   dirty = false; show(view); toast(status === 'published' ? (page ? 'Page published with the shared Header and Footer. SEO sitemap refreshed.' : 'Published. Article page, SEO schema, sitemap and 3 Instagram covers created.') : 'Draft saved. SEO sitemap refreshed.');
+}
+
+
+/* ---- India’s Top 100 Beauty Pageant Winners ---- */
+const TOP100_PATH = 'content/top-100-ranking.json';
+let top100Items = [], top100Sha = null, top100Edit = -1;
+async function loadTop100() {
+  const r = await gh(TOP100_PATH);
+  if (r.status === 404) { top100Items = []; top100Sha = null; return; }
+  if (!r.ok) await fail(r, 'Could not load Top 100 ranking data');
+  const j = await r.json(); top100Sha = j.sha;
+  top100Items = JSON.parse(unb64(j.content) || '[]');
+  if (!Array.isArray(top100Items)) throw new Error('Top 100 JSON must contain an array.');
+}
+async function saveTop100() {
+  const body = {message:'Admin: update India Top 100 ranking',content:b64(JSON.stringify(top100Items,null,2))};
+  if (top100Sha) body.sha = top100Sha;
+  const result = await queue(() => putRetry(TOP100_PATH, body, 'Could not save Top 100 ranking'));
+  top100Sha = result.content.sha;
+}
+function renderTop100() {
+  const edition = $('#t100Edition')?.value || '';
+  const list = top100Items.map((x,i)=>({...x,_i:i})).filter(x=>!edition||x.quarter===edition)
+    .sort((a,b)=>(Number(a.rank)||999)-(Number(b.rank)||999));
+  $('#t100Rows').innerHTML = list.length ? list.map(x =>
+    '<div class="row"><div class="t"><b>#'+esc(x.rank)+' · '+esc(x.name)+'</b><span>'+esc(x.title||'')+' · '+esc(x.organization||'')+' · '+esc(x.quarter||'')+' · '+(x.status==='published'?'Published':'Draft')+'</span></div><button class="btn g s" data-t100-edit="'+x._i+'">Edit</button><button class="btn d s" data-t100-del="'+x._i+'">Delete</button></div>'
+  ).join('') : '<p class="em">No entries in this edition yet. Select “Add Winner” to create the first entry.</p>';
+  $('#t100Count').textContent = list.length + ' entries · ' + top100Items.length + ' total saved';
+}
+function openTop100Form(i=-1) {
+  top100Edit=i; const x=i<0?{}:top100Items[i];
+  $('#t100FormTitle').textContent=i<0?'Add Pageant Winner':'Edit Pageant Winner';
+  $('#t100Name').value=x.name||''; $('#t100Title').value=x.title||'';
+  $('#t100Org').value=x.organization||''; $('#t100Year').value=x.year||new Date().getFullYear();
+  $('#t100Quarter').value=x.quarter||$('#t100Edition').value||'Q1 2027';
+  $('#t100Rank').value=x.rank||''; $('#t100Photo').value=x.photo||'';
+  $('#t100Bio').value=x.bio||''; $('#t100Status').value=x.status||'draft';
+  $('#t100Editor').classList.remove('hide'); $('#t100Editor').scrollIntoView({behavior:'smooth'});
+}
+async function top100Manager() {
+  $('#main').innerHTML='<p class="em">Loading Top 100 ranking data…</p>';
+  await loadTop100();
+  $('#main').innerHTML =
+    '<div class="hd"><div><h1>India’s Top 100</h1><small style="color:var(--mute)">Quarterly national ranking · Admin management</small></div><button class="btn" id="t100Add">+ Add Winner</button></div>'+
+    '<div class="box" style="margin-bottom:14px"><b>Ranking integrity</b><p style="margin:6px 0 0;color:var(--mute);font-size:13px">Registration payment does not buy rank or ranking points. Verify the title and supporting proof before publishing. Only entries marked Published appear on the public leaderboard.</p></div>'+
+    '<div class="f"><select id="t100Edition"><option value="">All editions</option>'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select><span id="t100Count" style="align-self:center;color:var(--mute)"></span></div>'+
+    '<div class="rows" id="t100Rows"></div>'+
+    '<section class="box hide" id="t100Editor" style="margin-top:18px"><h2 id="t100FormTitle" style="font:600 27px var(--serif);margin:0">Add Pageant Winner</h2>'+
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+
+    '<div><label>Winner Name *</label><input id="t100Name"></div><div><label>Winning Title *</label><input id="t100Title" placeholder="Mrs India, Miss Maharashtra…"></div>'+
+    '<div><label>Pageant Organisation</label><input id="t100Org"></div><div><label>Winning Year</label><input id="t100Year" type="number" min="2000" max="2100"></div>'+
+    '<div><label>Quarterly Edition *</label><select id="t100Quarter">'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select></div>'+
+    '<div><label>Rank (1–100) *</label><input id="t100Rank" type="number" min="1" max="100"></div></div>'+
+    '<label>Winner Photo URL or uploads path</label><input id="t100Photo" placeholder="uploads/winner-photo.jpg or https://…">'+
+    '<label>Profile / Achievement Summary</label><textarea id="t100Bio" rows="3"></textarea>'+
+    '<label>Publication Status</label><select id="t100Status"><option value="draft">Draft — keep private</option><option value="published">Published — show publicly</option></select>'+
+    '<p class="cover-note">Before publishing, verify the pageant title, organisation, winning year and proof/certificate or official announcement. Photo must be uploaded to Media first or use a publicly accessible image URL.</p>'+
+    '<button class="btn" id="t100Save">Save Winner</button> <button class="btn g" id="t100Cancel">Cancel</button></section>';
+  $('#t100Add').onclick=()=>openTop100Form();
+  $('#t100Edition').onchange=renderTop100;
+  $('#t100Rows').onclick=e=>{
+    const edit=e.target.closest('[data-t100-edit]'),del=e.target.closest('[data-t100-del]');
+    if(edit)openTop100Form(Number(edit.dataset.t100Edit));
+    if(del){const i=Number(del.dataset.t100Del);if(confirm('Delete '+top100Items[i].name+' from the ranking data?'))run(del,async()=>{top100Items.splice(i,1);await saveTop100();renderTop100();toast('Winner deleted.');});}
+  };
+  $('#t100Cancel').onclick=()=>$('#t100Editor').classList.add('hide');
+  $('#t100Save').onclick=e=>run(e.target,async()=>{
+    const name=$('#t100Name').value.trim(), title=$('#t100Title').value.trim(), rank=Number($('#t100Rank').value), quarter=$('#t100Quarter').value;
+    if(!name||!title)throw new Error('Enter winner name and winning title.');
+    if(!Number.isInteger(rank)||rank<1||rank>100)throw new Error('Rank must be between 1 and 100.');
+    if(top100Items.some((x,i)=>i!==top100Edit&&x.quarter===quarter&&Number(x.rank)===rank))throw new Error('This rank is already assigned in the selected quarter.');
+    const entry={id:top100Edit<0?'winner-'+Date.now():top100Items[top100Edit].id,rank,name,title,organization:$('#t100Org').value.trim(),year:Number($('#t100Year').value)||null,quarter,photo:$('#t100Photo').value.trim(),bio:$('#t100Bio').value.trim(),status:$('#t100Status').value};
+    if(top100Edit<0)top100Items.push(entry);else top100Items[top100Edit]=entry;
+    await saveTop100();$('#t100Editor').classList.add('hide');renderTop100();toast('Ranking entry saved.');
+  },'Saving…');
+  renderTop100();
 }
 
 /* ---- private article analytics ---- */
