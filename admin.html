@@ -595,7 +595,7 @@ function renderTop100() {
   const list = top100Items.map((x,i)=>({...x,_i:i})).filter(x=>!edition||x.quarter===edition)
     .sort((a,b)=>(Number(a.rank)||999)-(Number(b.rank)||999));
   $('#t100Rows').innerHTML = list.length ? list.map(x =>
-    '<div class="row"><div class="t"><b>#'+esc(x.rank)+' · '+esc(x.name)+'</b><span>'+esc(x.title||'')+' · '+esc(x.organization||'')+' · '+esc(x.quarter||'')+' · '+(x.status==='published'?'Published':'Draft')+'</span></div><button class="btn g s" data-t100-edit="'+x._i+'">Edit</button><button class="btn d s" data-t100-del="'+x._i+'">Delete</button></div>'
+    '<div class="row"><div class="t"><b>'+(x.status==='published'?'#'+esc(x.rank||'—')+' · ':'Draft · ')+esc(x.name)+'</b><span>'+esc(x.title||'')+' · '+esc(x.quarter||'')+' · Score: '+((Number(x.articleLikes)||0)+(Number(x.instagramLikes)||0)+(Number(x.adminPoints)||0))+' (Article '+(Number(x.articleLikes)||0)+' + Instagram '+(Number(x.instagramLikes)||0)+' + Admin '+(Number(x.adminPoints)||0)+')</span></div><button class="btn g s" data-t100-edit="'+x._i+'">Edit</button><button class="btn d s" data-t100-del="'+x._i+'">Delete</button></div>'
   ).join('') : '<p class="em">No entries in this edition yet. Select “Add Winner” to create the first entry.</p>';
   $('#t100Count').textContent = list.length + ' entries · ' + top100Items.length + ' total saved';
 }
@@ -629,6 +629,9 @@ async function top100Manager() {
     '<p class="cover-note">Before publishing, verify the pageant title, organisation, winning year and proof/certificate or official announcement. Photo must be uploaded to Media first or use a publicly accessible image URL.</p>'+
     '<button class="btn" id="t100Save">Save Winner</button> <button class="btn g" id="t100Cancel">Cancel</button></section>';
   $('#t100Add').onclick=()=>openTop100Form();
+  const updateT100ScorePreview=()=>{const a=Math.max(0,Math.floor(Number($('#t100ArticleLikes').value)||0)),b=Math.max(0,Math.floor(Number($('#t100InstagramLikes').value)||0)),c=Math.max(0,Math.floor(Number($('#t100AdminPoints').value)||0));$('#t100ScorePreview').textContent='Total Score: '+(a+b+c)+' · Rank: calculated automatically on Save';};
+  ['t100ArticleLikes','t100InstagramLikes','t100AdminPoints'].forEach(id=>$('#'+id).addEventListener('input',updateT100ScorePreview));
+  updateT100ScorePreview();
   $('#t100PhotoChoose').onclick=()=>$('#t100PhotoFile').click();
   $('#t100PhotoFile').onchange=e=>{
     const file=e.target.files&&e.target.files[0]; if(!file)return;
