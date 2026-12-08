@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "winner-1796751581975",
+    "rank": 1,
+    "name": "Mamta",
+    "title": "Mrs India",
+    "organization": "IBC",
+    "year": 2026,
+    "quarter": "Q1 2027",
+    "photo": "file:///C:/Users/my%20pc/Downloads/Mamta%20Photo.png",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "country": "India",
+    "profession": "Job",
+    "instagram": "https://instagram.com",
+    "otherTitles": "Mamta",
+    "bio": "Mamta",
+    "journey": "Mamta",
+    "achievements": "Mamta",
+    "status": "published"
+  }
+]
