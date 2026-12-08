@@ -1,7 +1,7 @@
 [
   {
     "id": "winner-1796752613077",
-    "rank": null,
+    "rank": 1,
     "articleLikes": 100,
     "instagramLikes": 100,
     "adminPoints": 14556,
@@ -21,6 +21,6 @@
     "bio": "",
     "journey": "",
     "achievements": "",
-    "status": "draft"
+    "status": "published"
   }
 ]
