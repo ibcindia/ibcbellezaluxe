@@ -617,12 +617,22 @@ async function top100Manager() {
     '<div><label>Pageant Organisation</label><input id="t100Org"></div><div><label>Winning Year</label><input id="t100Year" type="number" min="2000" max="2100"></div>'+
     '<div><label>Quarterly Edition *</label><select id="t100Quarter">'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select></div>'+
     '<div><label>Rank (1–100) *</label><input id="t100Rank" type="number" min="1" max="100"></div></div>'+
-    '<label>Winner Photo URL or uploads path</label><input id="t100Photo" placeholder="uploads/winner-photo.jpg or https://…">'+
+    '<label>Winner Photo</label><input id="t100Photo" placeholder="Upload a photo below or paste a public image URL"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn g" type="button" id="t100PhotoChoose">Upload Winner Photo</button><input id="t100PhotoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><small id="t100PhotoStatus" class="cover-note">Choose a JPG, PNG or WebP photo. It will be uploaded to the website.</small></div>'+
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px">'+'<div><label>City</label><input id="t100City"></div><div><label>State</label><input id="t100State"></div><div><label>Country</label><input id="t100Country" value="India"></div><div><label>Profession</label><input id="t100Profession"></div></div>'+'<label>Instagram Profile URL</label><input id="t100Instagram" placeholder="https://www.instagram.com/">'+'<label>Other Pageant Titles</label><textarea id="t100OtherTitles" rows="2"></textarea>'+'<label>Short Introduction (100–150 words)</label><textarea id="t100Bio" rows="3"></textarea>'+'<label>Pageant Journey</label><textarea id="t100Journey" rows="3"></textarea>'+'<label>Major / Professional Achievements</label><textarea id="t100Achievements" rows="3"></textarea>'+
     '<label>Publication Status</label><select id="t100Status"><option value="draft">Draft — keep private</option><option value="published">Published — show publicly</option></select>'+
     '<p class="cover-note">Before publishing, verify the pageant title, organisation, winning year and proof/certificate or official announcement. Photo must be uploaded to Media first or use a publicly accessible image URL.</p>'+
     '<button class="btn" id="t100Save">Save Winner</button> <button class="btn g" id="t100Cancel">Cancel</button></section>';
   $('#t100Add').onclick=()=>openTop100Form();
+  $('#t100PhotoChoose').onclick=()=>$('#t100PhotoFile').click();
+  $('#t100PhotoFile').onchange=e=>{
+    const file=e.target.files&&e.target.files[0]; if(!file)return;
+    run($('#t100PhotoChoose'),async()=>{
+      const path=await upload(file);
+      $('#t100Photo').value=path;
+      $('#t100PhotoStatus').textContent='Uploaded successfully: '+path;
+      toast('Winner photo uploaded. Save the profile to attach it.');
+    },'Uploading…');
+  };
   $('#t100Edition').onchange=renderTop100;
   $('#t100Rows').onclick=e=>{
     const edit=e.target.closest('[data-t100-edit]'),del=e.target.closest('[data-t100-del]');
