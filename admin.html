@@ -236,7 +236,7 @@ const staticArticle = a => {
     '<meta property="og:url" content="' + url + '">' + (image ? '<meta property="og:image" content="' + esc(image) + '"><meta property="og:image:secure_url" content="' + esc(image) + '">' : '') +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">' +
     '<meta name="twitter:description" content="' + desc + '">' + (image ? '<meta name="twitter:image" content="' + esc(image) + '">' : '') +
-    '<script type="application/ld+json">' + schema + '</script>' +
+    '<script type="application/ld+json">' + schema + '<\\/script>' +
     '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="../../assets/css/ibc-shell.css">' +
     '<style>*{box-sizing:border-box}body{margin:0;color:#17221e;background:#fbfaf7;font:16px/1.6 Instrument Sans,Arial,sans-serif}.art{max-width:900px;margin:38px auto;padding:0 24px}.art h1{font:600 clamp(34px,5vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:#173b32;margin:14px 0 22px}.art small{color:#8b754e;letter-spacing:.08em;text-transform:uppercase}.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;margin:18px 0 26px}.prose{font-size:18px;line-height:1.85;color:#252a26}.prose img{max-width:100%;height:auto}.prose h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:#173b32}.prose a{color:#806239}@media(max-width:600px){.art{margin:26px auto;padding:0 17px}.prose{font-size:16px}}</style>' +
