@@ -600,15 +600,15 @@ function openTop100Form(i=-1) {
   $('#t100Org').value=x.organization||''; $('#t100Year').value=x.year||new Date().getFullYear();
   $('#t100Quarter').value=x.quarter||$('#t100Edition').value||'Q1 2027';
   $('#t100Rank').value=x.rank||''; $('#t100Photo').value=x.photo||'';
-  $('#t100Bio').value=x.bio||''; $('#t100Status').value=x.status||'draft';
+  $('#t100Bio').value=x.bio||''; $('#t100City').value=x.city||''; $('#t100State').value=x.state||''; $('#t100Country').value=x.country||''; $('#t100Profession').value=x.profession||''; $('#t100Instagram').value=x.instagram||''; $('#t100Journey').value=x.journey||''; $('#t100Achievements').value=x.achievements||''; $('#t100OtherTitles').value=x.otherTitles||''; $('#t100Status').value=x.status||'draft';
   $('#t100Editor').classList.remove('hide'); $('#t100Editor').scrollIntoView({behavior:'smooth'});
 }
 async function top100Manager() {
   $('#main').innerHTML='<p class="em">Loading Top 100 ranking data…</p>';
   await loadTop100();
   $('#main').innerHTML =
-    '<div class="hd"><div><h1>India’s Top 100</h1><small style="color:var(--mute)">Quarterly national ranking · Admin management</small></div><button class="btn" id="t100Add">+ Add Winner</button></div>'+
-    '<div class="box" style="margin-bottom:14px"><b>Ranking integrity</b><p style="margin:6px 0 0;color:var(--mute);font-size:13px">Registration payment does not buy rank or ranking points. Verify the title and supporting proof before publishing. Only entries marked Published appear on the public leaderboard.</p></div>'+
+    '<div class="hd"><div><h1>India’s Top 100</h1><small style="color:var(--mute)">WhatsApp registration review · Profile approval · Quarterly ranking</small></div><button class="btn" id="t100Add">+ Add Verified Profile</button></div>'+
+    '<div class="box" style="margin-bottom:14px"><b>WhatsApp Registration Workflow</b><p style="margin:6px 0 0;color:var(--mute);font-size:13px">1. Receive the contestant’s details and four photographs on WhatsApp. 2. Verify the title, organisation and winning year. 3. Add the profile here as Draft. 4. Confirm the contestant’s written publication consent. 5. Assign a quarterly rank and change status to Published only after approval. This panel does not import WhatsApp messages automatically.</p><p style="margin:8px 0 0;color:var(--mute);font-size:13px"><b>Ranking integrity:</b> Registration payment does not buy rank or ranking points. Only verified entries marked Published appear publicly.</p></div>'+
     '<div class="f"><select id="t100Edition"><option value="">All editions</option>'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select><span id="t100Count" style="align-self:center;color:var(--mute)"></span></div>'+
     '<div class="rows" id="t100Rows"></div>'+
     '<section class="box hide" id="t100Editor" style="margin-top:18px"><h2 id="t100FormTitle" style="font:600 27px var(--serif);margin:0">Add Pageant Winner</h2>'+
@@ -618,7 +618,7 @@ async function top100Manager() {
     '<div><label>Quarterly Edition *</label><select id="t100Quarter">'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select></div>'+
     '<div><label>Rank (1–100) *</label><input id="t100Rank" type="number" min="1" max="100"></div></div>'+
     '<label>Winner Photo URL or uploads path</label><input id="t100Photo" placeholder="uploads/winner-photo.jpg or https://…">'+
-    '<label>Profile / Achievement Summary</label><textarea id="t100Bio" rows="3"></textarea>'+
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px">'+'<div><label>City</label><input id="t100City"></div><div><label>State</label><input id="t100State"></div><div><label>Country</label><input id="t100Country" value="India"></div><div><label>Profession</label><input id="t100Profession"></div></div>'+'<label>Instagram Profile URL</label><input id="t100Instagram" placeholder="https://www.instagram.com/">'+'<label>Other Pageant Titles</label><textarea id="t100OtherTitles" rows="2"></textarea>'+'<label>Short Introduction (100–150 words)</label><textarea id="t100Bio" rows="3"></textarea>'+'<label>Pageant Journey</label><textarea id="t100Journey" rows="3"></textarea>'+'<label>Major / Professional Achievements</label><textarea id="t100Achievements" rows="3"></textarea>'+
     '<label>Publication Status</label><select id="t100Status"><option value="draft">Draft — keep private</option><option value="published">Published — show publicly</option></select>'+
     '<p class="cover-note">Before publishing, verify the pageant title, organisation, winning year and proof/certificate or official announcement. Photo must be uploaded to Media first or use a publicly accessible image URL.</p>'+
     '<button class="btn" id="t100Save">Save Winner</button> <button class="btn g" id="t100Cancel">Cancel</button></section>';
@@ -635,7 +635,7 @@ async function top100Manager() {
     if(!name||!title)throw new Error('Enter winner name and winning title.');
     if(!Number.isInteger(rank)||rank<1||rank>100)throw new Error('Rank must be between 1 and 100.');
     if(top100Items.some((x,i)=>i!==top100Edit&&x.quarter===quarter&&Number(x.rank)===rank))throw new Error('This rank is already assigned in the selected quarter.');
-    const entry={id:top100Edit<0?'winner-'+Date.now():top100Items[top100Edit].id,rank,name,title,organization:$('#t100Org').value.trim(),year:Number($('#t100Year').value)||null,quarter,photo:$('#t100Photo').value.trim(),bio:$('#t100Bio').value.trim(),status:$('#t100Status').value};
+    const entry={id:top100Edit<0?'winner-'+Date.now():top100Items[top100Edit].id,rank,name,title,organization:$('#t100Org').value.trim(),year:Number($('#t100Year').value)||null,quarter,photo:$('#t100Photo').value.trim(),city:$('#t100City').value.trim(),state:$('#t100State').value.trim(),country:$('#t100Country').value.trim(),profession:$('#t100Profession').value.trim(),instagram:$('#t100Instagram').value.trim(),otherTitles:$('#t100OtherTitles').value.trim(),bio:$('#t100Bio').value.trim(),journey:$('#t100Journey').value.trim(),achievements:$('#t100Achievements').value.trim(),status:$('#t100Status').value};
     if(top100Edit<0)top100Items.push(entry);else top100Items[top100Edit]=entry;
     await saveTop100();$('#t100Editor').classList.add('hide');renderTop100();toast('Ranking entry saved.');
   },'Saving…');
