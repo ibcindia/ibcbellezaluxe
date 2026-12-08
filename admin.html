@@ -584,6 +584,12 @@ async function saveTop100() {
   const result = await queue(() => putRetry(TOP100_PATH, body, 'Could not save Top 100 ranking'));
   top100Sha = result.content.sha;
 }
+function recalculateTop100Ranks(quarter) {
+  const ranked=top100Items.filter(x=>x.quarter===quarter&&x.status==='published')
+    .sort((a,b)=>(Number(b.articleLikes)||0)+(Number(b.instagramLikes)||0)+(Number(b.adminPoints)||0)-((Number(a.articleLikes)||0)+(Number(a.instagramLikes)||0)+(Number(a.adminPoints)||0)) || (Number(b.adminPoints)||0)-(Number(a.adminPoints)||0) || (Number(b.articleLikes)||0)-(Number(a.articleLikes)||0) || (Number(b.instagramLikes)||0)-(Number(a.instagramLikes)||0) || String(a.name||'').localeCompare(String(b.name||'')));
+  ranked.forEach((x,i)=>{x.totalScore=(Number(x.articleLikes)||0)+(Number(x.instagramLikes)||0)+(Number(x.adminPoints)||0);x.rank=i+1;});
+  top100Items.filter(x=>x.quarter===quarter&&x.status!=='published').forEach(x=>{x.rank=null;x.totalScore=(Number(x.articleLikes)||0)+(Number(x.instagramLikes)||0)+(Number(x.adminPoints)||0);});
+}
 function renderTop100() {
   const edition = $('#t100Edition')?.value || '';
   const list = top100Items.map((x,i)=>({...x,_i:i})).filter(x=>!edition||x.quarter===edition)
@@ -599,7 +605,7 @@ function openTop100Form(i=-1) {
   $('#t100Name').value=x.name||''; $('#t100Title').value=x.title||'';
   $('#t100Org').value=x.organization||''; $('#t100Year').value=x.year||new Date().getFullYear();
   $('#t100Quarter').value=x.quarter||$('#t100Edition').value||'Q1 2027';
-  $('#t100Rank').value=x.rank||''; $('#t100Photo').value=x.photo||'';
+  $('#t100ArticleLikes').value=Number(x.articleLikes)||0; $('#t100InstagramLikes').value=Number(x.instagramLikes)||0; $('#t100AdminPoints').value=Number(x.adminPoints)||0; $('#t100Photo').value=x.photo||'';
   $('#t100Bio').value=x.bio||''; $('#t100City').value=x.city||''; $('#t100State').value=x.state||''; $('#t100Country').value=x.country||''; $('#t100Profession').value=x.profession||''; $('#t100Instagram').value=x.instagram||''; $('#t100Journey').value=x.journey||''; $('#t100Achievements').value=x.achievements||''; $('#t100OtherTitles').value=x.otherTitles||''; $('#t100Status').value=x.status||'draft';
   $('#t100Editor').classList.remove('hide'); $('#t100Editor').scrollIntoView({behavior:'smooth'});
 }
@@ -608,15 +614,15 @@ async function top100Manager() {
   await loadTop100();
   $('#main').innerHTML =
     '<div class="hd"><div><h1>India’s Top 100</h1><small style="color:var(--mute)">WhatsApp registration review · Profile approval · Quarterly ranking</small></div><button class="btn" id="t100Add">+ Add Verified Profile</button></div>'+
-    '<div class="box" style="margin-bottom:14px"><b>WhatsApp Registration Workflow</b><p style="margin:6px 0 0;color:var(--mute);font-size:13px">1. Receive the contestant’s details and four photographs on WhatsApp. 2. Verify the title, organisation and winning year. 3. Add the profile here as Draft. 4. Confirm the contestant’s written publication consent. 5. Assign a quarterly rank and change status to Published only after approval. This panel does not import WhatsApp messages automatically.</p><p style="margin:8px 0 0;color:var(--mute);font-size:13px"><b>Ranking integrity:</b> Registration payment does not buy rank or ranking points. Only verified entries marked Published appear publicly.</p></div>'+
+    '<div class="box" style="margin-bottom:14px"><b>WhatsApp Registration & Automatic Ranking</b><p style="margin:6px 0 0;color:var(--mute);font-size:13px">Receive and verify contestant details on WhatsApp, add the profile as Draft, then enter Website Article Likes, Instagram Post Likes and Admin Points. Total Score is the sum of these three values. When a profile is Published, all published profiles in that quarterly edition are automatically ranked from highest to lowest score. Draft profiles do not affect public ranks.</p><p style="margin:8px 0 0;color:var(--mute);font-size:13px"><b>Tie-break order:</b> Higher Admin Points, then Article Likes, then Instagram Likes; if still tied, name alphabetically. Registration payment does not buy rank or ranking points.</p></div>'+
     '<div class="f"><select id="t100Edition"><option value="">All editions</option>'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select><span id="t100Count" style="align-self:center;color:var(--mute)"></span></div>'+
     '<div class="rows" id="t100Rows"></div>'+
     '<section class="box hide" id="t100Editor" style="margin-top:18px"><h2 id="t100FormTitle" style="font:600 27px var(--serif);margin:0">Add Pageant Winner</h2>'+
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+
     '<div><label>Winner Name *</label><input id="t100Name"></div><div><label>Winning Title *</label><input id="t100Title" placeholder="Mrs India, Miss Maharashtra…"></div>'+
     '<div><label>Pageant Organisation</label><input id="t100Org"></div><div><label>Winning Year</label><input id="t100Year" type="number" min="2000" max="2100"></div>'+
-    '<div><label>Quarterly Edition *</label><select id="t100Quarter">'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select></div>'+
-    '<div><label>Rank (1–100) *</label><input id="t100Rank" type="number" min="1" max="100"></div></div>'+
+    '<div><label>Quarterly Edition *</label><select id="t100Quarter">'+['Q1 2027','Q2 2027','Q3 2027','Q4 2027','Q1 2028','Q2 2028','Q3 2028','Q4 2028'].map(x=>'<option>'+x+'</option>').join('')+'</select></div></div>'+
+    '<div class="box" style="margin-top:12px"><b>Ranking Score Calculation</b><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><div><label>Website Article Likes</label><input id="t100ArticleLikes" type="number" min="0" step="1" value="0"></div><div><label>Instagram Post Likes</label><input id="t100InstagramLikes" type="number" min="0" step="1" value="0"></div><div><label>Admin Points</label><input id="t100AdminPoints" type="number" min="0" step="1" value="0"></div></div><p style="margin:10px 0 0;color:var(--mute);font-size:13px">Total Score = Article Likes + Instagram Post Likes + Admin Points. Rank is automatically recalculated within each quarterly edition.</p><div id="t100ScorePreview" style="font-weight:700;margin-top:8px">Total Score: 0 · Rank: Pending</div></div>'+
     '<label>Winner Photo</label><input id="t100Photo" placeholder="Upload a photo below or paste a public image URL"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn g" type="button" id="t100PhotoChoose">Upload Winner Photo</button><input id="t100PhotoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><small id="t100PhotoStatus" class="cover-note">Choose a JPG, PNG or WebP photo. It will be uploaded to the website.</small></div>'+
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px">'+'<div><label>City</label><input id="t100City"></div><div><label>State</label><input id="t100State"></div><div><label>Country</label><input id="t100Country" value="India"></div><div><label>Profession</label><input id="t100Profession"></div></div>'+'<label>Instagram Profile URL</label><input id="t100Instagram" placeholder="https://www.instagram.com/">'+'<label>Other Pageant Titles</label><textarea id="t100OtherTitles" rows="2"></textarea>'+'<label>Short Introduction (100–150 words)</label><textarea id="t100Bio" rows="3"></textarea>'+'<label>Pageant Journey</label><textarea id="t100Journey" rows="3"></textarea>'+'<label>Major / Professional Achievements</label><textarea id="t100Achievements" rows="3"></textarea>'+
     '<label>Publication Status</label><select id="t100Status"><option value="draft">Draft — keep private</option><option value="published">Published — show publicly</option></select>'+
@@ -637,17 +643,17 @@ async function top100Manager() {
   $('#t100Rows').onclick=e=>{
     const edit=e.target.closest('[data-t100-edit]'),del=e.target.closest('[data-t100-del]');
     if(edit)openTop100Form(Number(edit.dataset.t100Edit));
-    if(del){const i=Number(del.dataset.t100Del);if(confirm('Delete '+top100Items[i].name+' from the ranking data?'))run(del,async()=>{top100Items.splice(i,1);await saveTop100();renderTop100();toast('Winner deleted.');});}
+    if(del){const i=Number(del.dataset.t100Del);if(confirm('Delete '+top100Items[i].name+' from the ranking data?'))run(del,async()=>{const q=top100Items[i].quarter;top100Items.splice(i,1);recalculateTop100Ranks(q);await saveTop100();renderTop100();toast('Winner deleted. Ranks recalculated.');});}
   };
   $('#t100Cancel').onclick=()=>$('#t100Editor').classList.add('hide');
   $('#t100Save').onclick=e=>run(e.target,async()=>{
-    const name=$('#t100Name').value.trim(), title=$('#t100Title').value.trim(), rank=Number($('#t100Rank').value), quarter=$('#t100Quarter').value;
+    const name=$('#t100Name').value.trim(), title=$('#t100Title').value.trim(), quarter=$('#t100Quarter').value;
+    const articleLikes=Math.max(0,Math.floor(Number($('#t100ArticleLikes').value)||0)), instagramLikes=Math.max(0,Math.floor(Number($('#t100InstagramLikes').value)||0)), adminPoints=Math.max(0,Math.floor(Number($('#t100AdminPoints').value)||0));
     if(!name||!title)throw new Error('Enter winner name and winning title.');
-    if(!Number.isInteger(rank)||rank<1||rank>100)throw new Error('Rank must be between 1 and 100.');
-    if(top100Items.some((x,i)=>i!==top100Edit&&x.quarter===quarter&&Number(x.rank)===rank))throw new Error('This rank is already assigned in the selected quarter.');
-    const entry={id:top100Edit<0?'winner-'+Date.now():top100Items[top100Edit].id,rank,name,title,organization:$('#t100Org').value.trim(),year:Number($('#t100Year').value)||null,quarter,photo:$('#t100Photo').value.trim(),city:$('#t100City').value.trim(),state:$('#t100State').value.trim(),country:$('#t100Country').value.trim(),profession:$('#t100Profession').value.trim(),instagram:$('#t100Instagram').value.trim(),otherTitles:$('#t100OtherTitles').value.trim(),bio:$('#t100Bio').value.trim(),journey:$('#t100Journey').value.trim(),achievements:$('#t100Achievements').value.trim(),status:$('#t100Status').value};
+    const entry={id:top100Edit<0?'winner-'+Date.now():top100Items[top100Edit].id,rank:null,articleLikes,instagramLikes,adminPoints,totalScore:articleLikes+instagramLikes+adminPoints,name,title,organization:$('#t100Org').value.trim(),year:Number($('#t100Year').value)||null,quarter,photo:$('#t100Photo').value.trim(),city:$('#t100City').value.trim(),state:$('#t100State').value.trim(),country:$('#t100Country').value.trim(),profession:$('#t100Profession').value.trim(),instagram:$('#t100Instagram').value.trim(),otherTitles:$('#t100OtherTitles').value.trim(),bio:$('#t100Bio').value.trim(),journey:$('#t100Journey').value.trim(),achievements:$('#t100Achievements').value.trim(),status:$('#t100Status').value};
     if(top100Edit<0)top100Items.push(entry);else top100Items[top100Edit]=entry;
-    await saveTop100();$('#t100Editor').classList.add('hide');renderTop100();toast('Ranking entry saved.');
+    recalculateTop100Ranks(quarter);
+    await saveTop100();$('#t100Editor').classList.add('hide');renderTop100();toast('Profile saved. Quarterly ranks recalculated automatically.');
   },'Saving…');
   renderTop100();
 }
