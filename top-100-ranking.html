@@ -71,7 +71,7 @@
 <script>
 fetch('content/top-100-ranking.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(entries=>{
  if(!Array.isArray(entries)||!entries.length)return;
- const sorted=entries.filter(x=>x&&Number(x.rank)>0).sort((a,b)=>Number(a.rank)-Number(b.rank)).slice(0,100);
+ const sorted=entries.filter(x=>x&&x.status==='published'&&Number(x.rank)>0).sort((a,b)=>Number(a.rank)-Number(b.rank)).slice(0,100);
  if(!sorted.length)return;
  document.getElementById('rankingList').className='ranking-list';
  document.getElementById('rankingList').innerHTML='<div class="ranking-grid">'+sorted.map(x=>'<article class="rank-entry"><span>RANK #'+Number(x.rank)+'</span><h3>'+String(x.name||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</h3><p>'+String(x.title||'Beauty Pageant Winner').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p></article>').join('')+'</div>';
