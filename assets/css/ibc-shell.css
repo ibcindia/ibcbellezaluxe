@@ -1,5 +1,5 @@
 :root{--ibc-green:#102e29;--ibc-green2:#183d35;--ibc-gold:#c8a96b;--ibc-cream:#f7f3eb;--ibc-ink:#171a18}
-#ibc-site-header{position:relative;z-index:1000;background:var(--ibc-green);color:var(--ibc-cream);border-bottom:1px solid rgba(200,169,107,.55);font-family:Arial,sans-serif}
+#ibc-site-header{position:sticky;top:0;z-index:1000;background:var(--ibc-green);color:var(--ibc-cream);border-bottom:1px solid rgba(200,169,107,.55);font-family:Arial,sans-serif}
 #ibc-site-header .ibc-mast{max-width:1440px;margin:auto;padding:22px 24px 17px;text-align:center}
 #ibc-site-header .ibc-brand{display:inline-block;color:#f3e6c9;text-decoration:none;font-family:Georgia,serif;font-size:clamp(25px,4vw,39px);letter-spacing:.12em;font-weight:600}
 #ibc-site-header .ibc-brand span{color:var(--ibc-gold)}
