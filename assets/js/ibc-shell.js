@@ -3,6 +3,18 @@
  const current=document.currentScript;
  const root=current && current.dataset.root ? current.dataset.root : './';
  const url=(p)=>root+p;
+ // Declare site-wide favicon URLs from the domain root so nested pages resolve them correctly.
+ const faviconLinks=[
+  {rel:'icon',type:'image/svg+xml',href:'/favicon.svg'},
+  {rel:'icon',type:'image/png',sizes:'32x32',href:'/favicon-32.png'},
+  {rel:'apple-touch-icon',href:'/apple-touch-icon.png'}
+ ];
+ faviconLinks.forEach(config=>{
+  const selector=config.rel==='icon' ? 'link[rel="icon"][type="'+config.type+'"]' : 'link[rel="apple-touch-icon"]';
+  let link=document.head.querySelector(selector);
+  if(!link){link=document.createElement('link');link.rel=config.rel;document.head.appendChild(link);}
+  Object.keys(config).forEach(key=>{if(key!=='rel')link.setAttribute(key,config[key]);});
+ });
  const path=window.location.pathname.replace(/\\/g,'/');
  const isHome=path==='/' || /\/index\.html$/.test(path);
  const header=document.createElement('header');
