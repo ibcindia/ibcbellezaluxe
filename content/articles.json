@@ -72,9 +72,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "The Sig",
+    "category": "ature Story",
     "categories": [
-      "The Sig",
       "ature Story"
     ],
     "hashtags": [
@@ -487,13 +486,6 @@
     "category": "",
     "hashtags": [],
     "date": "2026-12-05T00:00:00.000Z"
-  },
-  {
-    "id": "cat-the-sig-vipqqrefcd3",
-    "type": "category",
-    "name": "The Sig",
-    "title": "The Sig",
-    "status": "published"
   },
   {
     "id": "cat-ature-story-913ohttfcd3",
