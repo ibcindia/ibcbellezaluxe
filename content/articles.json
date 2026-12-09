@@ -1,36 +1,5 @@
 [
   {
-    "id": "nab6ijx1t7v",
-    "slug": "testpageibc",
-    "type": "post",
-    "status": "published",
-    "section": "cover",
-    "category": "Fashio",
-    "categories": [
-      "Fashio"
-    ],
-    "hashtags": [],
-    "title": "Testpageibc",
-    "excerpt": "tfshsj j hj hj",
-    "readTime": "1 min read",
-    "image": "uploads/1796848235459-bik.jpg",
-    "body": "",
-    "showOn": [
-      "fashion"
-    ],
-    "menu": false,
-    "footer": true,
-    "listCat": "",
-    "format": "html",
-    "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:54:12.589Z",
-    "socialCovers": {
-      "portrait": "uploads/social-testpageibc-portrait-1796849657055.jpg",
-      "square": "uploads/social-testpageibc-square-1796849659607.jpg",
-      "story": "uploads/social-testpageibc-story-1796849662086.jpg"
-    }
-  },
-  {
     "id": "of15jy9am98",
     "slug": "adv-aditi-gandharva-from-legal-excellence-to-the-spotlight-of-national-recognition",
     "type": "post",
