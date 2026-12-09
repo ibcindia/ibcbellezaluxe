@@ -261,6 +261,34 @@ footer p{max-width:650px;margin:12px auto;color:#c4c5bc;font-size:12px}
 <link rel="icon" href="/favicon.svg?v=20261209" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261209" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261209" sizes="180x180">
+
+<style id="ibc-cover-carousel-style">
+.cover-carousel{position:relative;min-width:0;aspect-ratio:1.38/1;min-height:430px;background:#102c27;overflow:hidden;isolation:isolate}
+.cover-carousel-track{position:absolute;inset:0}
+.cover-slide{position:absolute;inset:0;display:flex;align-items:flex-end;overflow:hidden;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .75s ease,visibility .75s ease}
+.cover-slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.cover-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease;z-index:-2}
+.cover-slide.is-active>img{transform:scale(1.045)}
+.cover-slide:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:-1}
+.cover-slide-placeholder{position:absolute;inset:0;background:linear-gradient(135deg,#24483e,#0b211c);z-index:-2}
+.cover-slide-content{position:relative;z-index:1;padding:clamp(25px,3.5vw,46px);width:100%;max-width:850px}
+.cover-slide-content .eyebrow{color:#e5c992}
+.cover-slide-content h1{font:600 clamp(27px,3.5vw,47px)/1.08 var(--serif);color:#fff;margin:11px 0 17px;max-width:760px}
+.cover-slide-content .text-link{color:#fff}
+.cover-carousel-controls{position:absolute;z-index:4;right:20px;bottom:18px;display:flex;align-items:center;gap:10px}
+.cover-carousel-controls button{cursor:pointer}
+.cover-prev,.cover-next{width:34px;height:34px;border:1px solid rgba(230,210,171,.8);border-radius:50%;background:rgba(16,44,39,.72);color:#f6e9cc;font-size:24px;line-height:1}
+.cover-prev:hover,.cover-next:hover{background:#c6a56a;color:#102c27}
+.cover-dots{display:flex;align-items:center;gap:6px}
+.cover-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.48)}
+.cover-dot.is-active{width:20px;border-radius:8px;background:#d6b879}
+.cover-count{color:#f5ead3;font-size:9px;letter-spacing:.12em;margin-left:4px}
+.cover-count b{color:#e5c992}
+@media(max-width:900px){.cover-carousel{min-height:390px;aspect-ratio:1.7/1}}
+@media(max-width:600px){.cover-carousel{min-height:390px;aspect-ratio:auto}.cover-slide-content{padding:24px 20px 76px}.cover-slide-content h1{font-size:31px}.cover-carousel-controls{right:14px;bottom:14px;gap:7px}.cover-prev,.cover-next{width:31px;height:31px}.cover-dot{width:6px;height:6px}.cover-dot.is-active{width:17px}.cover-count{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.cover-slide,.cover-slide>img{transition:none}}
+</style>
+
 </head>
 <body id="top">
 
@@ -314,12 +342,17 @@ fetch('content/articles.json', {cache:'no-store'})
   let out = '';
 
   if (lead) {
+    const carouselPosts = sorted.slice(0,10);
     out += '<section class="hero"><div class="hero-grid">' +
-      '<a class="hero-feature" href="' + esc(href(lead)) + '">' +
-      (image(lead) ? '<img fetchpriority="high" decoding="async" src="' + image(lead) + '" alt="' + esc(lead.title) + '">' : '') +
-      '<div class="hero-content"><div class="eyebrow">' + esc(lead.category || 'The Cover Story') + '</div>' +
-      '<h1>' + esc(lead.title) + '</h1><p>' + esc(lead.excerpt || 'Discover the people, ideas and stories shaping the world of fashion, beauty and culture.') + '</p>' +
-      '<span class="text-link">Explore the story&nbsp; ↗</span></div></a>' +
+      '<div class="cover-carousel" aria-label="Latest stories carousel">' +
+      '<div class="cover-carousel-track">' + carouselPosts.map((a,i) =>
+        '<a class="cover-slide' + (i===0?' is-active':'') + '" href="' + esc(href(a)) + '" aria-hidden="' + (i===0?'false':'true') + '">' +
+        (image(a) ? '<img ' + (i===0?'fetchpriority="high"':'loading="lazy"') + ' decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div class="cover-slide-placeholder"></div>') +
+        '<div class="cover-slide-content"><span class="eyebrow">' + esc(a.category || 'Latest Story') + '</span><h1>' + esc(a.title) + '</h1>' +
+        '<span class="text-link">Explore the story&nbsp; ↗</span></div></a>').join('') + '</div>' +
+      '<div class="cover-carousel-controls"><button type="button" class="cover-prev" aria-label="Previous story">‹</button><div class="cover-dots" aria-label="Choose a story">' +
+      carouselPosts.map((a,i)=>'<button type="button" class="cover-dot' + (i===0?' is-active':'') + '" aria-label="Show story ' + (i+1) + '" aria-current="' + (i===0?'true':'false') + '"></button>').join('') +
+      '</div><button type="button" class="cover-next" aria-label="Next story">›</button><span class="cover-count"><b>01</b> / ' + String(carouselPosts.length).padStart(2,'0') + '</span></div></div>' +
       '<aside class="latest-panel"><div class="latest-head"><h2>Latest Stories</h2><span class="eyebrow">The Edit</span></div>' +
       (latest.length ? latest.map(a => '<a class="latest-item" href="' + esc(href(a)) + '">' +
         (image(a) ? '<img loading="lazy" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div></div>') +
@@ -353,7 +386,44 @@ fetch('content/articles.json', {cache:'no-store'})
     '<div class="feature-band-image"></div></section>';
 
   document.getElementById('root').innerHTML = out;
+
+  // Auto-rotating latest-post cover carousel with accessible manual controls.
+  const carousel = document.querySelector('.cover-carousel');
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll('.cover-slide')];
+    const dots = [...carousel.querySelectorAll('.cover-dot')];
+    const count = carousel.querySelector('.cover-count b');
+    let active = 0, timer = null;
+    const showSlide = (next) => {
+      active = (next + slides.length) % slides.length;
+      slides.forEach((slide,i) => {
+        slide.classList.toggle('is-active',i===active);
+        slide.setAttribute('aria-hidden',i===active?'false':'true');
+      });
+      dots.forEach((dot,i) => {
+        dot.classList.toggle('is-active',i===active);
+        dot.setAttribute('aria-current',i===active?'true':'false');
+      });
+      if(count) count.textContent = String(active+1).padStart(2,'0');
+    };
+    const stop = () => { if(timer){clearInterval(timer);timer=null;} };
+    const start = () => {
+      stop();
+      if(slides.length>1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden)
+        timer = setInterval(()=>showSlide(active+1),5000);
+    };
+    carousel.querySelector('.cover-prev').addEventListener('click',()=>{showSlide(active-1);start();});
+    carousel.querySelector('.cover-next').addEventListener('click',()=>{showSlide(active+1);start();});
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);start();}));
+    carousel.addEventListener('mouseenter',stop);
+    carousel.addEventListener('mouseleave',start);
+    carousel.addEventListener('focusin',stop);
+    carousel.addEventListener('focusout',start);
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+    start();
+  }
 })
+
 .catch(err => {
   document.getElementById('root').innerHTML =
     '<div class="empty"><strong>Stories could not be loaded.</strong><br>Please check that <code>content/articles.json</code> exists and contains valid JSON. Your homepage design is ready, but article data could not be displayed.</div>';
