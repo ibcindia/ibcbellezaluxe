@@ -25,7 +25,10 @@
 @keyframes irisOpen{from{--hole:0%}to{--hole:150%}}
 @media(prefers-reduced-motion:reduce){#shutter{animation-duration:.01ms}}
 @media(max-width:760px){.profile{padding:24px 16px 50px}.postcard{grid-template-columns:1fr;min-height:0;max-height:none;margin-bottom:42px}.postcard-copy{padding:28px 24px}.postcard-copy:after{display:none}.postcard-photo{height:min(105vw,480px);min-height:0;grid-row:1;padding:10px}.profile-head h1{font-size:38px}.profile-head p{font-size:14px}.photos{columns:2 145px;column-gap:7px}.photos img{margin-bottom:7px}.gallery-title{font-size:25px}}
-</style></head>
+</style><link rel="icon" href="/favicon.svg?v=20261209" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20261209" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261209" sizes="180x180">
+</head>
 <body><div id="shutter"></div><main class="profile"><section class="postcard"><div class="postcard-copy profile-head"><div class="kicker">IBC Reality Show · Contestant Profile</div><h1 id="name">Loading…</h1><div class="category" id="category"></div><p id="description"></p></div><div class="postcard-photo"><img id="heroPhoto" alt="Contestant portrait"><div class="postcard-stamp">IBC Belleza Luxé</div></div></section><h2 class="gallery-title" id="galleryTitle">Photo Gallery</h2><section id="photos" class="photos"></section></main><div id="lightbox" class="lightbox"><button class="close" aria-label="Close">×</button><img alt="Contestant photograph"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>
 (async function(){const sb=supabase.createClient('https://xjecjmmdapavymbwagsv.supabase.co','sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx');const slug=new URLSearchParams(location.search).get('slug');const photos=document.getElementById('photos');if(!slug){document.getElementById('name').textContent='Contestant not found';return}
