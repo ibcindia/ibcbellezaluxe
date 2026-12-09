@@ -17,16 +17,14 @@
     "image": "uploads/1796848235459-bik.jpg",
     "body": "",
     "showOn": [
-      "fashion",
-      "beauty",
-      "health"
+      "fashion"
     ],
     "menu": false,
     "footer": true,
     "listCat": "",
     "format": "html",
     "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:47:28.525Z",
+    "updatedAt": "2026-12-09T20:52:26.013Z",
     "socialCovers": {
       "portrait": "uploads/social-testpageibc-portrait-1796849254487.jpg",
       "square": "uploads/social-testpageibc-square-1796849256835.jpg",
