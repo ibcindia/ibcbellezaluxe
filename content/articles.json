@@ -5,10 +5,9 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Beauty",
+    "category": "Fashio",
     "categories": [
-      "Beauty",
-      "Health"
+      "Fashio"
     ],
     "hashtags": [],
     "title": "Testpageibc",
@@ -24,7 +23,7 @@
     "listCat": "",
     "format": "html",
     "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:52:26.013Z",
+    "updatedAt": "2026-12-09T20:54:12.589Z",
     "socialCovers": {
       "portrait": "uploads/social-testpageibc-portrait-1796849550784.jpg",
       "square": "uploads/social-testpageibc-square-1796849553115.jpg",
@@ -491,6 +490,13 @@
     "type": "category",
     "name": "Health",
     "title": "Health",
+    "status": "published"
+  },
+  {
+    "id": "cat-fashio-4obnkpbw19r",
+    "type": "category",
+    "name": "Fashio",
+    "title": "Fashio",
     "status": "published"
   }
 ]
