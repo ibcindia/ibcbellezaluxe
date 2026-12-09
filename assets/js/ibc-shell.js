@@ -3,6 +3,20 @@
  const current=document.currentScript;
  const root=current && current.dataset.root ? current.dataset.root : './';
  const url=(p)=>root+p;
+ // Google Analytics 4: public-site measurement only; keep admin/private routes excluded.
+ const isAdminRoute=/\\/(admin|dashboard)(\\.html)?$/.test(window.location.pathname);
+ if(!isAdminRoute && !document.querySelector('script[data-ibc-ga4="G-NC5Z09VDKJ"]')){
+  const ga=document.createElement('script');
+  ga.async=true;
+  ga.src='https://www.googletagmanager.com/gtag/js?id=G-NC5Z09VDKJ';
+  ga.dataset.ibcGa4='G-NC5Z09VDKJ';
+  document.head.appendChild(ga);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag=window.gtag||gtag;
+  window.gtag('js',new Date());
+  window.gtag('config','G-NC5Z09VDKJ',{anonymize_ip:true});
+ }
  // Declare site-wide favicon URLs from the domain root so nested pages resolve them correctly.
  const faviconLinks=[
   {rel:'icon',type:'image/svg+xml',href:'/favicon.svg'},
