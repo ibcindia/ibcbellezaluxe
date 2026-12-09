@@ -21,9 +21,9 @@
  }
  // Declare site-wide favicon URLs from the domain root so nested pages resolve them correctly.
  const faviconLinks=[
-  {rel:'icon',type:'image/svg+xml',href:'/favicon.svg'},
-  {rel:'icon',type:'image/png',sizes:'32x32',href:'/favicon-32.png'},
-  {rel:'apple-touch-icon',href:'/apple-touch-icon.png'}
+  {rel:'icon',type:'image/svg+xml',href:'/favicon.svg?v=20261210'},
+  {rel:'icon',type:'image/png',sizes:'32x32',href:'/favicon-32.png?v=20261210'},
+  {rel:'apple-touch-icon',href:'/apple-touch-icon.png?v=20261210'}
  ];
  faviconLinks.forEach(config=>{
   const selector=config.rel==='icon' ? 'link[rel="icon"][type="'+config.type+'"]' : 'link[rel="apple-touch-icon"]';
@@ -210,7 +210,8 @@
   navSlot.style.display='contents'; footerSlot.style.display='contents';
   const makeLink=item=>{
    const link=document.createElement('a'); link.textContent=item.title||'Untitled Page';
-   link.href=url('article.html?id='+encodeURIComponent(item.id)); return link;
+   const pageRoutes={fashion:'articles/fashion/',beauty:'articles/beauty/',health:'articles/health/','the-signature-story':'cover-story.html'};
+    link.href=url(pageRoutes[item.id] || ('article.html?id='+encodeURIComponent(item.id))); return link;
   };
   pages.filter(item=>item.menu===true).forEach(item=>navSlot.appendChild(makeLink(item)));
   pages.filter(item=>item.footer===true).forEach(item=>footerSlot.appendChild(makeLink(item)));
