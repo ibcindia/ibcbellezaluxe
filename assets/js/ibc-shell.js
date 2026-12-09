@@ -77,22 +77,21 @@
   #ibc-site-header .ibc-mast{transition:padding .22s ease}
   #ibc-site-header .ibc-brand{transition:font-size .22s ease,letter-spacing .22s ease}
   #ibc-site-header .ibc-tag{transition:opacity .18s ease,max-height .18s ease,margin .18s ease}
-  #ibc-site-header .ibc-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:rgba(200,169,107,.55) transparent}
-  #ibc-site-header .ibc-nav::-webkit-scrollbar{height:3px}
-  #ibc-site-header .ibc-nav::-webkit-scrollbar-thumb{background:rgba(200,169,107,.55)}
+  #ibc-site-header .ibc-nav{flex-wrap:wrap;justify-content:center;overflow:visible;white-space:normal}
+  #ibc-site-header .ibc-nav a{white-space:nowrap}
   #ibc-site-header.is-compact{box-shadow:0 5px 20px rgba(0,0,0,.22)}
   #ibc-site-header.is-compact .ibc-mast{padding:7px 18px 6px}
   #ibc-site-header.is-compact .ibc-brand{font-size:clamp(19px,2.5vw,27px);letter-spacing:.09em}
   #ibc-site-header.is-compact .ibc-tag{max-height:0;opacity:0;overflow:hidden;margin:0}
-  #ibc-site-header.is-compact .ibc-nav{padding:8px 14px;gap:clamp(14px,2vw,27px)}
+  #ibc-site-header.is-compact .ibc-nav{padding:7px 14px;gap:8px clamp(12px,1.6vw,22px)}
   #ibc-site-header.is-compact .ibc-nav a{font-size:10px;padding:3px 0}
   @media(max-width:640px){
    #ibc-site-header .ibc-mast{padding:13px 10px 10px}
    #ibc-site-header .ibc-tag{font-size:8px;letter-spacing:.14em}
-   #ibc-site-header .ibc-nav{justify-content:flex-start;gap:10px 17px;padding:10px 12px}
+   #ibc-site-header .ibc-nav{justify-content:center;flex-wrap:wrap;overflow:visible;white-space:normal;gap:9px 14px;padding:10px 12px}
    #ibc-site-header.is-compact .ibc-mast{padding:6px 10px 5px}
    #ibc-site-header.is-compact .ibc-brand{font-size:20px}
-   #ibc-site-header.is-compact .ibc-nav{padding:7px 10px;gap:10px 16px}
+   #ibc-site-header.is-compact .ibc-nav{justify-content:center;flex-wrap:wrap;overflow:visible;white-space:normal;padding:7px 10px;gap:7px 12px}
    #ibc-site-header.is-compact .ibc-nav a{font-size:9px}
   }
   @media(prefers-reduced-motion:reduce){
