@@ -453,10 +453,69 @@ const dl = () => '<datalist id="cl">' + categoryNames().map(c => '<option value=
 const categoryFields = () => '<div class="box"><b>Categories</b><label>Assign one or more categories</label><input id="catsInput" list="cl" value="' + esc((cur.categories || (cur.category ? [cur.category] : [])).join(', ')) + '" placeholder="Fashion, Beauty, Lifestyle"><small style="color:var(--mute)">Separate multiple categories with commas. New categories are added to Category Manager when saved.</small>' + dl() + '</div><div class="box"><b>Hashtags</b><label>Post/Page hashtags</label><textarea id="hashtagsInput" rows="3" placeholder="#Fashion #Beauty #Lifestyle">' + esc((cur.hashtags || []).join(' ')) + '</textarea><small style="color:var(--mute)">Separate hashtags with spaces or commas.</small></div>';
 const categoryManager = () => {
  const names=categoryNames();
- $('#main').innerHTML='<div class="hd"><div><h1>Category Manager</h1><small style="color:var(--mute)">Manage categories for Posts and Pages.</small></div><button class="btn" id="addCategory">Add Category</button></div><div class="rows">'+(names.length?names.map((name,i)=>'<div class="row"><div class="t"><b>'+esc(name)+'</b></div><button class="btn g s" data-rename-cat="'+i+'">Rename</button><button class="btn d s" data-delete-cat="'+i+'">Delete</button></div>').join(''):'<p class="em">No categories yet. Add your first category.</p>')+'</div>';
- $('#addCategory').onclick=()=>run(null,async()=>{const v=prompt('New category name:');if(!v||!v.trim())return;const name=v.trim();if(categoryNames().some(x=>x.toLowerCase()===name.toLowerCase()))throw Error('Category already exists.');await mutate(()=>ensureCategoryRecords([name]),'Admin: add category '+name);categoryManager();toast('Category added.');});
- $('#main').querySelectorAll('[data-rename-cat]').forEach(b=>b.onclick=()=>run(b,async()=>{const old=names[+b.dataset.renameCat],v=prompt('Rename category:',old);if(!v||!v.trim()||v.trim().toLowerCase()===old.toLowerCase())return;const name=v.trim();if(categoryNames().some(x=>x.toLowerCase()===name.toLowerCase()))throw Error('Category already exists.');await mutate(()=>{data.forEach(a=>{if(a.type==='category'&&String(a.name||a.title||'').toLowerCase()===old.toLowerCase()){a.name=name;a.title=name;}if(a.type!=='category'){if(Array.isArray(a.categories))a.categories=a.categories.map(x=>x.toLowerCase()===old.toLowerCase()?name:x);if(a.category&&a.category.toLowerCase()===old.toLowerCase())a.category=name;if(a.listCat&&a.listCat.toLowerCase()===old.toLowerCase())a.listCat=name;}});ensureCategoryRecords([name]);},'Admin: rename category '+old);categoryManager();toast('Category renamed.');}));
- $('#main').querySelectorAll('[data-delete-cat]').forEach(b=>b.onclick=()=>run(b,async()=>{const name=names[+b.dataset.deleteCat];if(!confirm('Delete '+name+' and remove it from Posts and Pages?'))return;await mutate(()=>{data=data.filter(a=>!(a.type==='category'&&String(a.name||a.title||'').toLowerCase()===name.toLowerCase()));data.forEach(a=>{if(a.type!=='category'){if(Array.isArray(a.categories))a.categories=a.categories.filter(x=>x.toLowerCase()!==name.toLowerCase());if(a.category&&a.category.toLowerCase()===name.toLowerCase())a.category=(a.categories||[])[0]||'';if(a.listCat&&a.listCat.toLowerCase()===name.toLowerCase())a.listCat='';}});},'Admin: delete category '+name);categoryManager();toast('Category deleted.');}));
+ const usage=name=>data.filter(a=>a.type!=='category'&&(
+   (Array.isArray(a.categories)&&a.categories.some(x=>String(x||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase()))||
+   String(a.category||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase()||
+   String(a.listCat||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase()
+ ));
+ const counts=Object.fromEntries(names.map(n=>[n.toLocaleLowerCase(),{posts:usage(n).filter(a=>(a.type||'post')==='post').length,pages:usage(n).filter(a=>a.type==='page').length}]));
+ const draw=()=>{
+   const term=$('#catSearch').value.trim().toLocaleLowerCase();
+   let shown=0;
+   $('#catRows').innerHTML=names.map((name,i)=>{
+     const c=counts[name.toLocaleLowerCase()]||{posts:0,pages:0};
+     const visible=name.toLocaleLowerCase().includes(term);
+     if(visible)shown++;
+     return '<div class="row'+(visible?'':' hide')+'" data-cat-row="'+i+'"><div class="t"><b>'+esc(name)+'</b><span>'+c.posts+' Posts · '+c.pages+' Pages</span></div><button class="btn g s" data-rename-cat="'+i+'">Rename</button><button class="btn d s" data-delete-cat="'+i+'">Delete</button></div>';
+   }).join('')||(names.length?'':'<p class="em">No categories yet. Add your first category.</p>');
+   $('#catCount').textContent=shown+' of '+names.length+' categories';
+ };
+ $('#main').innerHTML='<div class="hd"><div><h1>Category Manager</h1><small style="color:var(--mute)">Manage, search and safely rename or remove categories across Posts and Pages.</small></div><button class="btn" id="addCategory">Add Category</button></div><div class="f"><input id="catSearch" placeholder="Search categories"><span id="catCount" style="align-self:center;color:var(--mute)"></span></div><div class="rows" id="catRows"></div>';
+ draw();
+ $('#catSearch').oninput=draw;
+ $('#addCategory').onclick=()=>run(null,async()=>{
+   const v=prompt('New category name:');if(!v||!v.trim())return;
+   const name=v.trim().replace(/\s+/g,' ');
+   if(categoryNames().some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase()))throw Error('Category already exists.');
+   await mutate(()=>ensureCategoryRecords([name]),'Admin: add category '+name);
+   categoryManager();toast('Category added.');
+ });
+ $('#catRows').querySelectorAll('[data-rename-cat]').forEach(b=>b.onclick=()=>run(b,async()=>{
+   const old=names[+b.dataset.renameCat],v=prompt('Rename category:',old);if(!v||!v.trim())return;
+   const name=v.trim().replace(/\s+/g,' ');
+   if(name.toLocaleLowerCase()===old.toLocaleLowerCase())return;
+   if(categoryNames().some(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase()))throw Error('Category already exists.');
+   await mutate(()=>{
+     data.forEach(a=>{
+       if(a.type==='category'&&String(a.name||a.title||'').trim().toLocaleLowerCase()===old.toLocaleLowerCase()){a.name=name;a.title=name;}
+       if(a.type!=='category'){
+         if(Array.isArray(a.categories)){
+           const mapped=a.categories.map(x=>String(x||'').trim().toLocaleLowerCase()===old.toLocaleLowerCase()?name:x);
+           a.categories=mapped.filter((x,i,arr)=>arr.findIndex(y=>String(y||'').trim().toLocaleLowerCase()===String(x||'').trim().toLocaleLowerCase())===i);
+         }
+         if(String(a.category||'').trim().toLocaleLowerCase()===old.toLocaleLowerCase())a.category=name;
+         if(String(a.listCat||'').trim().toLocaleLowerCase()===old.toLocaleLowerCase())a.listCat=name;
+       }
+     });
+     ensureCategoryRecords([name]);
+   },'Admin: rename category '+old+' to '+name);
+   categoryManager();toast('Category renamed across Posts and Pages.');
+ }));
+ $('#catRows').querySelectorAll('[data-delete-cat]').forEach(b=>b.onclick=()=>run(b,async()=>{
+   const name=names[+b.dataset.deleteCat];
+   const c=counts[name.toLocaleLowerCase()]||{posts:0,pages:0};
+   if(!confirm('Delete "'+name+'" from Category Manager and remove it from '+c.posts+' Posts and '+c.pages+' Pages? Article text and images will remain unchanged.'))return;
+   await mutate(()=>{
+     data=data.filter(a=>!(a.type==='category'&&String(a.name||a.title||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase()));
+     data.forEach(a=>{
+       if(a.type==='category')return;
+       if(Array.isArray(a.categories))a.categories=a.categories.filter(x=>String(x||'').trim().toLocaleLowerCase()!==name.toLocaleLowerCase());
+       if(String(a.category||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase())a.category=(a.categories||[])[0]||'';
+       if(String(a.listCat||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase())a.listCat='';
+     });
+   },'Admin: delete category '+name+' and remove all references');
+   categoryManager();toast('Category deleted and removed from all references.');
+ }));
 };
 const ck = (on, cls, v, t) => '<label class="chk"><input type="checkbox" class="' + cls + '" value="' + esc(v) + '"' + (on ? ' checked' : '') + '> ' + esc(t) + '</label>';
 const pageBox = () => '<div class="box"><b>Page settings</b>' + ck(cur.menu, 'o', 'menu', 'Show in top menu') + ck(cur.footer !== false, 'o', 'footer', 'Show in footer') +
