@@ -125,6 +125,23 @@
  whatsapp.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.88 3 3.05 8.82 3.05 15.98c0 2.29.6 4.53 1.75 6.5L3 29l6.69-1.75a12.94 12.94 0 0 0 6.35 1.66h.01C23.2 28.91 29 23.09 29 15.94A12.9 12.9 0 0 0 16.04 3Zm.01 23.72h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.72 10.72 0 1 1 9.08 4.97Zm5.9-8.04c-.32-.16-1.88-.93-2.17-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg><span>WhatsApp Us</span>';
  document.body.appendChild(whatsapp);
 
+ // Site-wide floating back-to-top control.
+ const topStyle=document.createElement('style');
+ topStyle.id='ibc-back-to-top-style';
+ topStyle.textContent=".ibc-back-to-top{position:fixed;right:25px;bottom:88px;z-index:9998;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #d8bd83;border-radius:50%;background:#102e29;color:#f3dfb3;box-shadow:0 5px 18px rgba(0,0,0,.24);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,background .22s ease,visibility .22s ease}.ibc-back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}.ibc-back-to-top:hover{background:#c8a96b;color:#102e29;transform:translateY(-3px)}.ibc-back-to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ibc-back-to-top:focus-visible{outline:3px solid #d8b66a;outline-offset:4px}@media(max-width:600px){.ibc-back-to-top{right:17px;bottom:78px;width:44px;height:44px}}@media(prefers-reduced-motion:reduce){.ibc-back-to-top{transition:none}}";
+ document.head.appendChild(topStyle);
+ const backToTop=document.createElement('button');
+ backToTop.type='button';
+ backToTop.className='ibc-back-to-top';
+ backToTop.setAttribute('aria-label','Back to top');
+ backToTop.title='Back to top';
+ backToTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+ backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ document.body.appendChild(backToTop);
+ const updateBackToTop=()=>backToTop.classList.toggle('is-visible',window.scrollY>300);
+ updateBackToTop();
+ window.addEventListener('scroll',updateBackToTop,{passive:true});
+
  // Breadcrumb navigation is shared by every page using this shell.
  if(!isHome){
   const crumb=document.createElement('nav');
