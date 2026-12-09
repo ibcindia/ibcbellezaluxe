@@ -4,7 +4,9 @@
  const root=current && current.dataset.root ? current.dataset.root : './';
  const url=(p)=>root+p;
  // Google Analytics 4: public-site measurement only; keep admin/private routes excluded.
- const isAdminRoute=/\\/(admin|dashboard)(\\.html)?$/.test(window.location.pathname);
+ const routeParts=window.location.pathname.split('/').filter(Boolean);
+ const lastRoute=routeParts[routeParts.length-1]||'';
+ const isAdminRoute=['admin','admin.html','dashboard','dashboard.html'].includes(lastRoute);
  if(!isAdminRoute && !document.querySelector('script[data-ibc-ga4="G-NC5Z09VDKJ"]')){
   const ga=document.createElement('script');
   ga.async=true;
