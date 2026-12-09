@@ -210,7 +210,7 @@
   navSlot.style.display='contents'; footerSlot.style.display='contents';
   const makeLink=item=>{
    const link=document.createElement('a'); link.textContent=item.title||'Untitled Page';
-   link.href=url('articles/'+encodeURIComponent(item.slug || item.id)+'/'); return link;
+   link.href=url('article.html?id='+encodeURIComponent(item.id)); return link;
   };
   pages.filter(item=>item.menu===true).forEach(item=>navSlot.appendChild(makeLink(item)));
   pages.filter(item=>item.footer===true).forEach(item=>footerSlot.appendChild(makeLink(item)));
