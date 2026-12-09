@@ -172,6 +172,41 @@ input,select,textarea{border-color:#ddd8cc;border-radius:3px}
 
 
 
+
+<style>
+#ibc-assigned-stories{padding:72px 8%;background:#fbfaf7;color:#171916}
+#ibc-assigned-stories h2{font:500 clamp(34px,4vw,48px)/1.2 "Cormorant Garamond",Georgia,serif;text-align:center;color:#102c27}
+#ibc-assigned-stories .assigned-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;max-width:1180px;margin:32px auto 0}
+#ibc-assigned-stories .assigned-card{display:block;background:#fff;border:1px solid #e7e4dc;text-decoration:none;color:#171916}
+#ibc-assigned-stories .assigned-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#ibc-assigned-stories .assigned-copy{padding:18px}
+#ibc-assigned-stories .assigned-copy small{color:#9a7440;letter-spacing:.12em;text-transform:uppercase}
+#ibc-assigned-stories .assigned-copy h3{font:600 23px/1.25 "Cormorant Garamond",Georgia,serif;color:#102c27;margin:8px 0}
+#ibc-assigned-stories .assigned-copy p{font-size:13px;line-height:1.6;color:#74766f}
+#ibc-assigned-stories .assigned-empty{text-align:center;color:#74766f;padding:22px}
+</style>
+<section id="ibc-assigned-stories" aria-live="polite">
+ <h2>Latest Festival Stories</h2>
+ <div class="assigned-grid" id="ibc-festival-articles"><p class="assigned-empty">Loading stories…</p></div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('ibc-festival-articles');
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const image=v=>{if(!v)return '';try{return new URL(v,window.location.href).href}catch(e){return ''}};
+ fetch('content/articles.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Article data unavailable');return r.json()}).then(items=>{
+  if(!Array.isArray(items))throw new Error('Invalid article data');
+  const stories=items.filter(x=>x&&x.status==='published'&&x.type!=='page'&&Array.isArray(x.showOn)&&x.showOn.includes('short-film-festival-html'));
+  if(!stories.length){root.innerHTML='<p class="assigned-empty">New festival stories will be published here soon.</p>';return}
+  root.innerHTML=stories.map(x=>{
+   const href=x.link||(x.slug?'articles/'+encodeURIComponent(x.slug)+'/':'article.html?id='+encodeURIComponent(x.id));
+   const img=image(x.image);
+   return '<a class="assigned-card" href="'+esc(href)+'">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(x.title||'')+'">':'')+'<div class="assigned-copy"><small>'+esc(x.category||'Festival Stories')+'</small><h3>'+esc(x.title||'Untitled story')+'</h3>'+(x.excerpt?'<p>'+esc(x.excerpt)+'</p>':'')+'</div></a>';
+  }).join('');
+ }).catch(e=>{console.error('IBC Festival stories:',e);root.innerHTML='<p class="assigned-empty">Stories could not be loaded. Please refresh the page.</p>'});
+})();
+</script>
+
 <script src="assets/js/ibc-shell.js" data-root="" defer></script>
 </body>
 </html>
