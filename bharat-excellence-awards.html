@@ -18,6 +18,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/ibc-shell.css">
 <style>
+/* Page-level safeguard: keep the shared IBC header and all navigation tabs visible while this page scrolls. */
+#ibc-site-header{position:sticky!important;top:0!important;z-index:10000!important;width:100%;}
+#ibc-site-header .ibc-nav{overflow:visible!important;flex-wrap:wrap!important;white-space:normal!important;justify-content:center!important;}
+#ibc-site-header .ibc-nav a{white-space:nowrap!important;}
 :root{--be-green:#102e29;--be-green2:#183d35;--be-gold:#c8a96b;--be-cream:#f7f3eb;--be-ink:#20221e;--be-muted:#777970;--be-line:#e6e0d4;--be-paper:#fbfaf7;--be-serif:"Playfair Display",Georgia,serif;--be-sans:"DM Sans",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
