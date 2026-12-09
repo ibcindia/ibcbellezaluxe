@@ -15,17 +15,14 @@
     "body": "",
     "showOn": [
       "fashion",
-      "short-film-festival-html",
-      "beauty",
-      "health",
-      "the-signature-story"
+      "health"
     ],
     "menu": false,
     "footer": true,
     "listCat": "",
     "format": "html",
     "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:30:42.476Z",
+    "updatedAt": "2026-12-09T20:34:09.615Z",
     "socialCovers": {
       "portrait": "uploads/social-testpageibc-portrait-1796848247397.jpg",
       "square": "uploads/social-testpageibc-square-1796848249990.jpg",
