@@ -231,6 +231,13 @@ const staticArticle = a => {
   }).replace(/</g, "\\u003c");
   const body = (a.format === 'html' ? (a.body || '') : md(a.body || ''))
     .replace(/src="uploads\//g, 'src="' + publicBase() + 'uploads/');
+  const related = data.filter(p => p && p.type === 'post' && p.status === 'published' && p.slug && p.image && p.id !== a.id && p.slug !== a.slug)
+    .map(p => ({p, score: (p.category && a.category && p.category === a.category ? 4 : 0) + (p.section && a.section && p.section === a.section ? 2 : 0)}))
+    .sort((x,y) => y.score - x.score || String(y.p.date || '').localeCompare(String(x.p.date || '')))
+    .slice(0,3).map(x => x.p);
+  const relatedHtml = related.length ? '<section class="related-stories" aria-label="Related stories"><h2>RELATED STORIES</h2><div class="related-stories-list">' +
+    related.map(p => '<a class="related-story-card" href="' + esc(postUrl(p)) + '"><img src="' + esc(absoluteImage(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy" width="76" height="88"><span>' + esc(p.title) + '</span></a>').join('') +
+    '</div></section>' : '';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' | IBC BELLEZA LUXÉ</title><meta name="description" content="' + desc + '">' +
     '<link rel="canonical" href="' + url + '">' +
@@ -242,10 +249,19 @@ const staticArticle = a => {
     '<script type="application/ld+json">' + schema + '</scr' + 'ipt>' +
     '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">' +
     '<link rel="stylesheet" href="../../assets/css/ibc-shell.css">' +
-    '<style>*{box-sizing:border-box}body{margin:0;color:#17221e;background:#fbfaf7;font:16px/1.6 Instrument Sans,Arial,sans-serif}.art{max-width:900px;margin:38px auto;padding:0 24px}.art h1{font:600 clamp(34px,5vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:#173b32;margin:14px 0 22px}.art small{color:#8b754e;letter-spacing:.08em;text-transform:uppercase}.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;margin:18px 0 26px}.prose{font-size:18px;line-height:1.85;color:#252a26}.prose img{max-width:100%;height:auto}.prose h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:#173b32}.prose a{color:#806239}@media(max-width:600px){.art{margin:26px auto;padding:0 17px}.prose{font-size:16px}}</style>' +
+    '<style>*{box-sizing:border-box}body{margin:0;color:#17221e;background:#fbfaf7;font:16px/1.6 Instrument Sans,Arial,sans-serif}.art{max-width:900px;margin:38px auto;padding:0 24px}.art h1{font:600 clamp(34px,5vw,56px)/1.1 "Cormorant Garamond",Georgia,serif;color:#173b32;margin:14px 0 22px}.art small{color:#8b754e;letter-spacing:.08em;text-transform:uppercase}.hero{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;margin:18px 0 26px}.prose{font-size:18px;line-height:1.85;color:#252a26}.prose img{max-width:100%;height:auto}.prose h2{font:600 30px "Cormorant Garamond",Georgia,serif;color:#173b32}.prose a{color:#806239}@media(max-width:600px){.art{margin:26px auto;padding:0 17px}.prose{font-size:16px}}
+.related-stories{margin:34px 0 14px;padding:22px 0 8px;border-top:1px solid #d8cba9}
+.related-stories h2{margin:0 0 14px;font:600 19px "Instrument Sans",Arial,sans-serif;letter-spacing:.12em;color:#183d36}
+.related-stories-list{display:grid;grid-template-columns:1fr;gap:10px}
+.related-story-card{display:flex;align-items:center;gap:14px;min-width:0;padding:9px 12px;border:1px solid #e5dcc9;border-radius:8px;background:#fff;color:#80652f;text-decoration:none;font-weight:600;line-height:1.4;transition:border-color .2s,transform .2s}
+.related-story-card:hover{border-color:#b99a5d;transform:translateY(-1px)}
+.related-story-card img{display:block;flex:0 0 76px;width:76px;height:88px;object-fit:cover;border-radius:5px;background:#eee}
+.related-story-card span{min-width:0}
+@media(max-width:480px){.related-story-card{gap:11px;padding:8px}.related-story-card img{flex-basis:66px;width:66px;height:78px}.related-stories h2{font-size:17px}}
+</style>' +
     '</head><body>' +
     '<article class="art"><small>' + esc(a.category || '') + (a.readTime ? ' • ' + esc(a.readTime) : '') + '</small><h1>' + title + '</h1>' +
-    (image ? '<img class="hero" src="' + esc(image) + '" alt="' + title + '">' : '') + '<div class="prose">' + body + '</div></article>' +
+    (image ? '<img class="hero" src="' + esc(image) + '" alt="' + title + '">' : '') + '<div class="prose">' + body + '</div>' + relatedHtml + '</article>' +
     '<script>(function(){const endpoint="https://xjecjmmdapavymbwagsv.supabase.co/functions/v1/ibc-article-analytics";const key="sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx";const parts=location.pathname.split("/").filter(Boolean);const articleSlug=decodeURIComponent(parts[parts.length-1]||"");if(!articleSlug)return;let visitor=localStorage.getItem("ibcArticleVisitor");if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2))+Math.random().toString(36).slice(2);localStorage.setItem("ibcArticleVisitor",visitor)}const started=Date.now();let eventId=null;fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({action:"track",slug:articleSlug,visitorId:visitor,referrer:document.referrer}),keepalive:true}).then(r=>r.json()).then(x=>{if(x&&x.ok)eventId=x.eventId}).catch(()=>{});let sent=false;function sendDuration(){if(sent||!eventId)return;sent=true;const seconds=Math.min(86400,Math.floor((Date.now()-started)/1000));fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({action:"duration",eventId:eventId,visitorId:visitor,seconds:seconds}),keepalive:true}).catch(()=>{})}addEventListener("pagehide",sendDuration);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sendDuration()})})();</scr' + 'ipt>' +
     '<script src="../../assets/js/ibc-shell.js" data-root="../../" defer></scr' + 'ipt></body></html>';
 };
