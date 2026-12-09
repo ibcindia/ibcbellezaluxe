@@ -72,10 +72,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "ature Story",
-    "categories": [
-      "ature Story"
-    ],
+    "category": "",
+    "categories": [],
     "hashtags": [
       "#AditiGandharva #DGl amFa #hionIcon #Mr #India2026 #Fa #hionIcon #IndianFa #hion #IndianModel #Mr #India #WomenOfSub #tance #BeautyWithBrain #WomenEmpowerment #ModernIndianWoman #Fa #hionAndElegance #ModellingJourney #Raja #thanTalent #UdaipurDiarie #ProudRaja #thani #AdvocateByProfe #ion #BeautyWithPurpo #e #IBC BellezaLuxe #IBCBellezaLuxe Diva2026"
     ],
@@ -486,13 +484,6 @@
     "category": "",
     "hashtags": [],
     "date": "2026-12-05T00:00:00.000Z"
-  },
-  {
-    "id": "cat-ature-story-913ohttfcd3",
-    "type": "category",
-    "name": "ature Story",
-    "title": "ature Story",
-    "status": "published"
   },
   {
     "id": "cat-bharat-excelle-6mlorflam9d",
