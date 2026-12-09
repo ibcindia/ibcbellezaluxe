@@ -5,8 +5,12 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "",
-    "categories": [],
+    "category": "Fashio",
+    "categories": [
+      "Fashio",
+      "Beauty",
+      "Health"
+    ],
     "hashtags": [],
     "title": "Testpageibc",
     "excerpt": "tfshsj j hj hj",
@@ -15,6 +19,7 @@
     "body": "",
     "showOn": [
       "fashion",
+      "beauty",
       "health"
     ],
     "menu": false,
@@ -22,7 +27,7 @@
     "listCat": "",
     "format": "html",
     "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:34:09.615Z",
+    "updatedAt": "2026-12-09T20:35:35.970Z",
     "socialCovers": {
       "portrait": "uploads/social-testpageibc-portrait-1796848454306.jpg",
       "square": "uploads/social-testpageibc-square-1796848457362.jpg",
@@ -509,6 +514,27 @@
     "type": "category",
     "name": "ce Awards 2026",
     "title": "ce Awards 2026",
+    "status": "published"
+  },
+  {
+    "id": "cat-fashio-52l4gvb83ok",
+    "type": "category",
+    "name": "Fashio",
+    "title": "Fashio",
+    "status": "published"
+  },
+  {
+    "id": "cat-beauty-xqphb2u83ol",
+    "type": "category",
+    "name": "Beauty",
+    "title": "Beauty",
+    "status": "published"
+  },
+  {
+    "id": "cat-health-x0zib4j83ol",
+    "type": "category",
+    "name": "Health",
+    "title": "Health",
     "status": "published"
   }
 ]
