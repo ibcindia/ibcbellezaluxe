@@ -407,32 +407,42 @@ a{color:inherit;text-decoration:none}
 
    if(isPage){
 
-    const pageIdNormalized = normalize(current.id);
-    const pageTitleNormalized = normalize(current.title);
+    const pageKeys = new Set([
+     current.id,
+     current.slug,
+     current.title
+    ].map(normalize).filter(Boolean));
+
+    const pageCategories = new Set([
+     current.title,
+     current.listCat
+    ].map(normalize).filter(Boolean));
 
     /*
-     * Category matching:
-     * Fashion page -> Fashion articles
-     * Beauty page  -> Beauty articles
-     * Health page  -> Health articles
-     *
-     * Also supports Admin "Show On" selections.
+     * Show articles assigned through the Admin "Also show on pages"
+     * checkboxes. Match stable page ID first, with slug/title aliases
+     * for older records. Also retain automatic category listing.
+     * Multiple selected pages are supported independently.
      */
 
     const assigned = posts.filter(post => {
-
      const targets = Array.isArray(post.showOn)
       ? post.showOn.map(normalize)
       : [];
 
-     const postCategory = normalize(post.category);
+     const selectedForPage = targets.some(target =>
+      pageKeys.has(target)
+     );
 
-     const selectedForPage =
-      targets.includes(pageIdNormalized);
+     const postCategories = [
+      ...(Array.isArray(post.categories) ? post.categories : []),
+      post.category,
+      post.listCat
+     ].map(normalize).filter(Boolean);
 
-     const matchingCategory =
-      postCategory !== "" &&
-      postCategory === pageTitleNormalized;
+     const matchingCategory = postCategories.some(category =>
+      pageCategories.has(category)
+     );
 
      return selectedForPage || matchingCategory;
     });
