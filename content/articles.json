@@ -25,7 +25,12 @@
     "listCat": "",
     "format": "html",
     "date": "2026-12-09T20:30:42.476Z",
-    "updatedAt": "2026-12-09T20:30:42.476Z"
+    "updatedAt": "2026-12-09T20:30:42.476Z",
+    "socialCovers": {
+      "portrait": "uploads/social-testpageibc-portrait-1796848247397.jpg",
+      "square": "uploads/social-testpageibc-square-1796848249990.jpg",
+      "story": "uploads/social-testpageibc-story-1796848252409.jpg"
+    }
   },
   {
     "id": "of15jy9am98",
