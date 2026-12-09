@@ -40,7 +40,28 @@
  </div>
  <p class="ibc-copy">© 2026 International Broadcasting Corporation. All Rights Reserved.</p>`;
  document.body.insertBefore(header,document.body.firstChild);
+
  document.body.appendChild(footer);
+
+ // Floating WhatsApp contact button shared across the website.
+ const waStyle=document.createElement('style');
+ waStyle.textContent=`
+  .ibc-whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#168b54;color:#fff!important;text-decoration:none!important;font:600 14px/1.2 Arial,sans-serif;letter-spacing:.1px;box-shadow:0 5px 22px rgba(0,0,0,.22);transition:transform .2s ease,background .2s ease}
+  .ibc-whatsapp-float:hover{background:#117a49;transform:translateY(-2px)}
+  .ibc-whatsapp-float svg{width:23px;height:23px;flex:0 0 23px;fill:currentColor}
+  .ibc-whatsapp-float:focus-visible{outline:3px solid #d8b66a;outline-offset:4px}
+  @media(max-width:600px){.ibc-whatsapp-float{right:15px;bottom:15px;padding:13px;border-radius:50%;width:52px;height:52px;justify-content:center}.ibc-whatsapp-float span{display:none}}
+  @media(prefers-reduced-motion:reduce){.ibc-whatsapp-float{transition:none}}
+ `;
+ document.head.appendChild(waStyle);
+ const whatsapp=document.createElement('a');
+ whatsapp.className='ibc-whatsapp-float';
+ whatsapp.href='https://wa.me/918976027371?text=Hello%20IBC%20Belleza%20Lux%C3%A9';
+ whatsapp.target='_blank';
+ whatsapp.rel='noopener noreferrer';
+ whatsapp.setAttribute('aria-label','Chat with IBC Belleza Luxé on WhatsApp');
+ whatsapp.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.88 3 3.05 8.82 3.05 15.98c0 2.29.6 4.53 1.75 6.5L3 29l6.69-1.75a12.94 12.94 0 0 0 6.35 1.66h.01C23.2 28.91 29 23.09 29 15.94A12.9 12.9 0 0 0 16.04 3Zm.01 23.72h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.72 10.72 0 1 1 9.08 4.97Zm5.9-8.04c-.32-.16-1.88-.93-2.17-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg><span>WhatsApp Us</span>';
+ document.body.appendChild(whatsapp);
 
  // Breadcrumb navigation is shared by every page using this shell.
  if(!isHome){
