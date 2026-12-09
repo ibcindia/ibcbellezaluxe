@@ -20,6 +20,7 @@
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
   <a href="${url('ibc-belleza-luxe-diva-2026.html')}">IBC Reality Show</a>
+  <a href="${url('bharat-excellence-awards.html')}">Bharat Excellence Awards</a>
   <a href="${url('models.html')}">Models</a>
   <a href="${url('top-100-ranking.html')}">India’s Top 100</a>
   <span class="ibc-dynamic-nav"></span>
@@ -34,6 +35,7 @@
   <a href="${url('index.html')}#c-beauty-pageant">Beauty Pageant</a>
   <a href="${url('short-film-festival.html')}">Short Film Festival</a>
   <a href="${url('film-application.html')}">Film Application</a>
+  <a href="${url('bharat-excellence-awards.html')}">Bharat Excellence Awards</a>
   <a href="${url('index.html')}#contact">Contact</a><span class="ibc-dynamic-footer"></span>
  </div>
  <p class="ibc-copy">© 2026 International Broadcasting Corporation. All Rights Reserved.</p>`;
