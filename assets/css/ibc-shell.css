@@ -5,20 +5,20 @@
 #ibc-site-header .ibc-brand span{color:var(--ibc-gold)}
 #ibc-site-header .ibc-tag{margin:7px 0 0;color:#d8c9a8;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
 #ibc-site-header .ibc-nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.5vw,34px);flex-wrap:wrap;padding:13px 18px;border-top:1px solid rgba(200,169,107,.25);background:#0b241f}
-#ibc-site-header .ibc-nav a{color:#f5efe3;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+#ibc-site-header .ibc-nav a{color:#f5efe3;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
 #ibc-site-header .ibc-nav a:hover,#ibc-site-header .ibc-nav a:focus{color:var(--ibc-gold);border-color:var(--ibc-gold)}
 #ibc-site-footer{margin-top:70px;padding:42px 22px 24px;background:var(--ibc-green);color:#eee6d6;text-align:center;border-top:2px solid var(--ibc-gold);font-family:Arial,sans-serif}
 #ibc-site-footer .ibc-footbrand{font:600 25px Georgia,serif;letter-spacing:.12em;color:#f3e6c9;text-decoration:none}
 #ibc-site-footer .ibc-footbrand span{color:var(--ibc-gold)}
 #ibc-site-footer p{color:#d4c9b5;font-size:12px;line-height:1.7;margin:12px auto;max-width:620px}
 #ibc-site-footer .ibc-footlinks{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;margin:22px auto}
-#ibc-site-footer a{color:#f3e6c9;text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#ibc-site-footer a{color:#f3e6c9;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 #ibc-site-footer a:hover{color:var(--ibc-gold)}
 #ibc-site-footer .ibc-copy{padding-top:15px;border-top:1px solid rgba(200,169,107,.25);font-size:12px;line-height:1.6;letter-spacing:.08em}
 /* Shared breadcrumb navigation */
 .ibc-breadcrumb{max-width:1440px;margin:0 auto;padding:13px 30px;background:#fbfaf7;border-bottom:1px solid #e7e4dc;font-family:Arial,sans-serif}
 .ibc-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.ibc-breadcrumb li{display:inline-flex;align-items:center;gap:8px;color:#77766f;font-size:11px;line-height:1.5}
+.ibc-breadcrumb li{display:inline-flex;align-items:center;gap:8px;color:#77766f;font-size:12px;line-height:1.5}
 .ibc-breadcrumb li+li:before{content:"›";color:#b89a65;font-size:16px;line-height:1}
 .ibc-breadcrumb a{color:#76572d;text-decoration:none}
 .ibc-breadcrumb a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -27,7 +27,7 @@
 
 /* IBC Reality Show multi-level navigation */
 #ibc-site-header .ibc-nav-dropdown{position:relative;display:inline-flex;align-items:center}
-#ibc-site-header .ibc-nav-trigger{appearance:none;border:0;background:transparent;color:#f5efe3;font:700 11px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;cursor:pointer}
+#ibc-site-header .ibc-nav-trigger{appearance:none;border:0;background:transparent;color:#f5efe3;font:700 12px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;cursor:pointer}
 #ibc-site-header .ibc-nav-trigger:hover,#ibc-site-header .ibc-nav-trigger:focus{color:var(--ibc-gold)}
 #ibc-site-header .ibc-dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#0b241f;border:1px solid rgba(200,169,107,.45);box-shadow:0 12px 28px rgba(0,0,0,.22);padding:7px 0;z-index:1200}
 #ibc-site-header .ibc-nav-dropdown:hover>.ibc-dropdown-menu,#ibc-site-header .ibc-nav-dropdown:focus-within>.ibc-dropdown-menu,#ibc-site-header .ibc-nav-dropdown.is-open>.ibc-dropdown-menu{display:block}
@@ -43,7 +43,7 @@
 
 /* IBC Reality Show navigation link and separate submenu toggle */
 #ibc-site-header .ibc-nav-dropdown{gap:6px}
-#ibc-site-header .ibc-nav .ibc-nav-trigger{display:inline-block;color:#f5efe3;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
+#ibc-site-header .ibc-nav .ibc-nav-trigger{display:inline-block;color:#f5efe3;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid transparent}
 #ibc-site-header .ibc-nav .ibc-nav-trigger:hover,#ibc-site-header .ibc-nav .ibc-nav-trigger:focus{color:var(--ibc-gold);border-color:var(--ibc-gold)}
 #ibc-site-header .ibc-nav-toggle{appearance:none;border:1px solid rgba(200,169,107,.5);border-radius:3px;background:transparent;color:var(--ibc-gold);font:700 13px Arial,sans-serif;padding:3px 7px;cursor:pointer}
 #ibc-site-header .ibc-nav-toggle:hover,#ibc-site-header .ibc-nav-toggle:focus{background:rgba(200,169,107,.12)}
