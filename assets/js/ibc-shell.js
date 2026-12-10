@@ -219,7 +219,7 @@
        if(post.image){
         const image=document.createElement('img');
         image.src=new URL(post.image,window.location.origin).href;
-        image.alt=post.title||'Related story';
+        image.alt=[post.title,post.category,'IBC Belleza Luxé'].filter(Boolean).join(' — ')||'Related story';
         image.loading='lazy';
         image.decoding='async';
         link.appendChild(image);
