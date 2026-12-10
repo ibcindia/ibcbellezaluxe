@@ -14,7 +14,7 @@
 #ibc-site-footer .ibc-footlinks{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;margin:22px auto}
 #ibc-site-footer a{color:#f3e6c9;text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 #ibc-site-footer a:hover{color:var(--ibc-gold)}
-#ibc-site-footer .ibc-copy{padding-top:15px;border-top:1px solid rgba(200,169,107,.25);font-size:10px;letter-spacing:.08em}
+#ibc-site-footer .ibc-copy{padding-top:15px;border-top:1px solid rgba(200,169,107,.25);font-size:12px;line-height:1.6;letter-spacing:.08em}
 /* Shared breadcrumb navigation */
 .ibc-breadcrumb{max-width:1440px;margin:0 auto;padding:13px 30px;background:#fbfaf7;border-bottom:1px solid #e7e4dc;font-family:Arial,sans-serif}
 .ibc-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
