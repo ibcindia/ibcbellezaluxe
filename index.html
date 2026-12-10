@@ -332,7 +332,8 @@ const href = a => a.link || (a.type === 'page' || !a.slug
   : 'articles/' + encodeURIComponent(a.slug) + '/');
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'stories';
 const image = a => a.image ? esc(a.image) : '';
-const imageAlt = a => { const title = String(a.title || 'Editorial image').trim(); return esc(title.length > 80 ? title.slice(0, 77).trimEnd() + '…' : title); };
+// Images sit inside links that already contain the same visible story title; keep their ALT empty to avoid repeating the link name to screen readers.
+ const imageAlt = () => '';
 const story = a => '<a class="story" href="' + esc(href(a)) + '">' +
   '<div class="story-image-wrap">' + (image(a) ? '<img class="story-image" loading="lazy" decoding="async" src="' + image(a) + '" alt="' + imageAlt(a) + '">' : '<div class="story-image"></div>') + '</div>' +
   '<small>' + esc(a.category || 'Latest') + (a.readTime ? ' · ' + esc(a.readTime) : '') + '</small>' +
