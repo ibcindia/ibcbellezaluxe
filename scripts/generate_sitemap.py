@@ -16,7 +16,7 @@ ET.register_namespace("", NS)
 # These are admin or parameter-driven templates, not standalone indexable pages.
 EXCLUDED_ROOT_PAGES = {
     "admin.html", "admin-models.html", "admin-contestant-gallery.html",
-    "article.html", "contestant.html", "jury.html", "model-profile.html",
+    "article.html", "contestant.html", "jury.html", "model-profile.html", "index.html",
 }
 CATEGORY_SLUGS = {"beauty", "fashion", "health"}
 
