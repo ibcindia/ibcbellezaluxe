@@ -332,8 +332,9 @@ const href = a => a.link || (a.type === 'page' || !a.slug
   : 'articles/' + encodeURIComponent(a.slug) + '/');
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'stories';
 const image = a => a.image ? esc(a.image) : '';
+const imageAlt = a => esc([a.title, a.category, 'IBC Belleza Luxé'].filter(Boolean).join(' — '));
 const story = a => '<a class="story" href="' + esc(href(a)) + '">' +
-  '<div class="story-image-wrap">' + (image(a) ? '<img class="story-image" loading="lazy" decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div class="story-image"></div>') + '</div>' +
+  '<div class="story-image-wrap">' + (image(a) ? '<img class="story-image" loading="lazy" decoding="async" src="' + image(a) + '" alt="' + imageAlt(a) + '">' : '<div class="story-image"></div>') + '</div>' +
   '<small>' + esc(a.category || 'Latest') + (a.readTime ? ' · ' + esc(a.readTime) : '') + '</small>' +
   '<h3>' + esc(a.title) + '</h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') + '</a>';
 
@@ -356,7 +357,7 @@ fetch('content/articles.json', {cache:'no-store'})
       '<div class="cover-carousel" aria-label="Latest stories carousel">' +
       '<div class="cover-carousel-track">' + carouselPosts.map((a,i) =>
         '<a class="cover-slide' + (i===0?' is-active':'') + '" href="' + esc(href(a)) + '" aria-hidden="' + (i===0?'false':'true') + '">' +
-        (image(a) ? '<img ' + (i===0?'fetchpriority="high"':'loading="lazy"') + ' decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div class="cover-slide-placeholder"></div>') +
+        (image(a) ? '<img ' + (i===0?'fetchpriority="high"':'loading="lazy"') + ' decoding="async" src="' + image(a) + '" alt="' + imageAlt(a) + '">' : '<div class="cover-slide-placeholder"></div>') +
         '<div class="cover-slide-content"><span class="eyebrow">' + esc(a.category || 'Latest Story') + '</span><h1>' + esc(a.title) + '</h1>' +
         '<span class="text-link">Explore the story&nbsp; ↗</span></div></a>').join('') + '</div>' +
       '<div class="cover-carousel-controls"><button type="button" class="cover-prev" aria-label="Previous story">‹</button><div class="cover-dots" aria-label="Choose a story">' +
@@ -364,7 +365,7 @@ fetch('content/articles.json', {cache:'no-store'})
       '</div><button type="button" class="cover-next" aria-label="Next story">›</button><span class="cover-count"><b>01</b> / ' + String(carouselPosts.length).padStart(2,'0') + '</span></div></div>' +
       '<aside class="latest-panel"><div class="latest-head"><h2>Latest Stories</h2><span class="eyebrow">The Edit</span></div>' +
       (latest.length ? latest.map(a => '<a class="latest-item" href="' + esc(href(a)) + '">' +
-        (image(a) ? '<img loading="lazy" decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div></div>') +
+        (image(a) ? '<img loading="lazy" decoding="async" src="' + image(a) + '" alt="' + imageAlt(a) + '">' : '<div></div>') +
         '<div><small>' + esc(a.category || 'Latest') + '</small><h3>' + esc(a.title) + '</h3>' +
         (a.readTime ? '<p>' + esc(a.readTime) + '</p>' : '') + '</div></a>').join('') :
         '<p class="empty">More stories coming soon.</p>') +
