@@ -189,6 +189,59 @@
      else add(category,url('index.html')+'#c-'+category.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),false);
     }
     add(item.title||'Untitled',null,true);
+
+    // Add crawlable, category-relevant internal links beneath every published article.
+    if(item.type!=='page'){
+     const currentSlug=item.slug || parts[parts.length-1];
+     const currentCategory=String(item.category||'').trim().toLowerCase();
+     const related=published.filter(post=>post && post.type==='post' && post.slug!==currentSlug && post.status==='published')
+      .filter(post=>{
+       const categories=[...(Array.isArray(post.categories)?post.categories:[]),post.category].map(value=>String(value||'').trim().toLowerCase()).filter(Boolean);
+       return currentCategory && categories.includes(currentCategory);
+      }).slice(0,3);
+     const fallback=related.length?related:published.filter(post=>post && post.type==='post' && post.slug!==currentSlug && post.status==='published').slice(0,3);
+     const article=document.querySelector('article');
+     if(article && fallback.length && !document.querySelector('.ibc-related-stories')){
+      const section=document.createElement('section');
+      section.className='ibc-related-stories';
+      section.setAttribute('aria-labelledby','ibc-related-heading');
+      const heading=document.createElement('h2');
+      heading.id='ibc-related-heading';
+      heading.textContent='Related Stories';
+      section.appendChild(heading);
+      const grid=document.createElement('div');
+      grid.className='ibc-related-grid';
+      fallback.forEach(post=>{
+       if(!post.slug) return;
+       const link=document.createElement('a');
+       link.className='ibc-related-card';
+       link.href='/articles/'+encodeURIComponent(post.slug)+'/';
+       if(post.image){
+        const image=document.createElement('img');
+        image.src=new URL(post.image,window.location.origin).href;
+        image.alt=post.title||'Related story';
+        image.loading='lazy';
+        image.decoding='async';
+        link.appendChild(image);
+       }
+       const copy=document.createElement('span');
+       const categoryLabel=document.createElement('small');
+       categoryLabel.textContent=post.category||'IBC Belleza Luxé';
+       const title=document.createElement('strong');
+       title.textContent=post.title||'Read story';
+       copy.append(categoryLabel,title);
+       link.appendChild(copy);
+       grid.appendChild(link);
+      });
+      if(grid.children.length){
+       section.appendChild(grid);
+       const style=document.createElement('style');
+       style.textContent='.ibc-related-stories{max-width:900px;margin:38px auto 48px;padding:24px;border-top:1px solid #e7e4dc}.ibc-related-stories h2{font:600 27px/1.2 "Playfair Display",Georgia,serif;color:#173b32;margin:0 0 18px}.ibc-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ibc-related-card{display:flex;gap:11px;align-items:center;min-width:0;color:#17221e;text-decoration:none}.ibc-related-card img{width:96px;height:72px;object-fit:cover;flex:0 0 96px;background:#e9e6df}.ibc-related-card span{display:flex;flex-direction:column;gap:5px;min-width:0}.ibc-related-card small{font:700 9px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#987443}.ibc-related-card strong{font:600 15px/1.25 "Playfair Display",Georgia,serif}.ibc-related-card:hover strong{text-decoration:underline;text-decoration-color:#c6a56a;text-underline-offset:3px}@media(max-width:650px){.ibc-related-stories{padding:20px 16px;margin:28px auto 38px}.ibc-related-grid{grid-template-columns:1fr;gap:13px}.ibc-related-card img{width:88px;height:66px;flex-basis:88px}.ibc-related-card strong{font-size:14px}}';
+       document.head.appendChild(style);
+       article.insertAdjacentElement('afterend',section);
+      }
+     }
+    }
    }else{
     add(staticTitle||'Current Page',null,true);
    }
