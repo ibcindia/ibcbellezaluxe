@@ -65,3 +65,10 @@ img,video,iframe{max-width:100%}
  #ibc-site-header .ibc-nav{box-sizing:border-box}
  .ibc-breadcrumb{box-sizing:border-box}
 }
+
+
+/* Task 12: consistent visible keyboard focus across shared site controls */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+ outline:3px solid #e2bd72;
+ outline-offset:3px;
+}
