@@ -33,7 +33,7 @@ try{
 const {data,error}=await sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug,image_url,display_order,created_at').order('display_order').order('created_at',{ascending:false});
 if(error)throw error;
 const groups=new Map();(data||[]).forEach(x=>{if(!groups.has(x.contestant_slug))groups.set(x.contestant_slug,x)});
-grid.innerHTML=[...groups.values()].map(x=>'<a class="tile" href="contestant.html?slug='+encodeURIComponent(x.contestant_slug)+'" aria-label="Open contestant photo gallery"><img loading="lazy" src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="Contestant portrait"></a>').join('');
+grid.innerHTML=[...groups.values()].map(x=>'<a class="tile" href="contestant.html?slug='+encodeURIComponent(x.contestant_slug)+'" aria-label="View photos of '+String(x.contestant_name||'contestant').replace(/[&<>"']/g,'')+'"><img loading="lazy" src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="'+String(x.contestant_name||'Contestant').replace(/[&<>"']/g,'')+' — '+String(x.category||'IBC Diva contestant').replace(/[&<>"']/g,'')+' portrait"></a>').join('');
 grid.querySelectorAll('.tile').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();shutter.classList.add('active');setTimeout(()=>location.href=a.href,800)}));
 if(!groups.size)grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:70px 10px;color:#777">Contestant photographs will appear here soon.</p>';
 }catch(e){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:70px 10px">Gallery is temporarily unavailable. Please refresh the page.</p>';console.error(e)}
