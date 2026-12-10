@@ -4,6 +4,15 @@
 </style><link rel="icon" href="/favicon.svg?v=20261209" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261209" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261209" sizes="180x180">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NC5Z09VDKJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NC5Z09VDKJ');
+</script>
 </head><body><section class="hero"><div class="kicker">IBC Belleza Luxé · The Model Edit</div><h1>FASHION & MODEL NEWS</h1></section><main class="wrap" id="content">Loading IBC story…</main><script src="assets/js/ibc-shell.js" data-root="./"></script><script>
 (async()=>{const root=document.getElementById('content'),q=new URLSearchParams(location.search),id=q.get('model'),slug=q.get('story');const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const toSlug=s=>String(s||'story').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');try{const data=await fetch('content/models.json',{cache:'no-store'}).then(r=>r.json());const m=data.find(x=>x.id===id);const n=m&&(m.news||[]).find(x=>toSlug(x.title)===slug);if(!m||!n)throw Error('Story not found');document.title=n.title+' | IBC Belleza Luxé';const summary=String(n.text||'').replace(/\s+/g,' ').trim();root.innerHTML='<article class="article"><div class="meta">IBC EDITORIAL · '+esc(n.date||'')+' · '+esc(m.name)+'</div><h2>'+esc(n.title)+'</h2><p>'+esc(summary&&summary!==n.title?summary:'IBC Belleza Luxé brings you this model-industry update as part of its ongoing coverage of international fashion, runway developments and emerging talent.')+'</p><div class="rule"></div><p>IBC Belleza Luxé continues to follow the model’s work, fashion appearances and industry developments. This story is presented as an IBC editorial news entry, with source attribution retained for reference.</p><div class="source">Reference: '+esc(n.source||'Public fashion-industry coverage')+' · This IBC page is an editorial summary, not a reproduction of the original publisher’s article.</div><a class="back" href="model-profile.html?id='+encodeURIComponent(m.id)+'">← BACK TO '+esc(m.name.toUpperCase())+'</a><br><a class="back" href="models.html">← ALL MODELS</a></article>';}catch(e){root.textContent='This IBC story is not available right now.';}})();
 </script></body></html>
