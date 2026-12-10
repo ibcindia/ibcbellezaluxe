@@ -84,15 +84,15 @@
   #ibc-site-header.is-compact .ibc-brand{font-size:clamp(19px,2.5vw,27px);letter-spacing:.09em}
   #ibc-site-header.is-compact .ibc-tag{max-height:0;opacity:0;overflow:hidden;margin:0}
   #ibc-site-header.is-compact .ibc-nav{padding:7px 14px;gap:8px clamp(12px,1.6vw,22px)}
-  #ibc-site-header.is-compact .ibc-nav a{font-size:10px;padding:3px 0}
+  #ibc-site-header.is-compact .ibc-nav a{font-size:12px;padding:3px 0}
   @media(max-width:640px){
    #ibc-site-header .ibc-mast{padding:13px 10px 10px}
-   #ibc-site-header .ibc-tag{font-size:10px;line-height:1.5;letter-spacing:.14em}
+   #ibc-site-header .ibc-tag{font-size:12px;line-height:1.5;letter-spacing:.14em}
    #ibc-site-header .ibc-nav{justify-content:center;flex-wrap:wrap;overflow:visible;white-space:normal;gap:9px 14px;padding:10px 12px}
    #ibc-site-header.is-compact .ibc-mast{padding:6px 10px 5px}
    #ibc-site-header.is-compact .ibc-brand{font-size:20px}
    #ibc-site-header.is-compact .ibc-nav{justify-content:center;flex-wrap:wrap;overflow:visible;white-space:normal;padding:7px 10px;gap:7px 12px}
-   #ibc-site-header.is-compact .ibc-nav a{font-size:9px}
+   #ibc-site-header.is-compact .ibc-nav a{font-size:12px}
   }
   @media(prefers-reduced-motion:reduce){
    #ibc-site-header,#ibc-site-header .ibc-mast,#ibc-site-header .ibc-brand,#ibc-site-header .ibc-tag{transition:none}
@@ -236,7 +236,7 @@
       if(grid.children.length){
        section.appendChild(grid);
        const style=document.createElement('style');
-       style.textContent='.ibc-related-stories{max-width:900px;margin:38px auto 48px;padding:24px;border-top:1px solid #e7e4dc}.ibc-related-stories h2{font:600 27px/1.2 "Playfair Display",Georgia,serif;color:#173b32;margin:0 0 18px}.ibc-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ibc-related-card{display:flex;gap:11px;align-items:center;min-width:0;color:#17221e;text-decoration:none}.ibc-related-card img{width:96px;height:72px;object-fit:cover;flex:0 0 96px;background:#e9e6df}.ibc-related-card span{display:flex;flex-direction:column;gap:5px;min-width:0}.ibc-related-card small{font:700 9px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#987443}.ibc-related-card strong{font:600 15px/1.25 "Playfair Display",Georgia,serif}.ibc-related-card:hover strong{text-decoration:underline;text-decoration-color:#c6a56a;text-underline-offset:3px}@media(max-width:650px){.ibc-related-stories{padding:20px 16px;margin:28px auto 38px}.ibc-related-grid{grid-template-columns:1fr;gap:13px}.ibc-related-card img{width:88px;height:66px;flex-basis:88px}.ibc-related-card strong{font-size:14px}}';
+       style.textContent='.ibc-related-stories{max-width:900px;margin:38px auto 48px;padding:24px;border-top:1px solid #e7e4dc}.ibc-related-stories h2{font:600 27px/1.2 "Playfair Display",Georgia,serif;color:#173b32;margin:0 0 18px}.ibc-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ibc-related-card{display:flex;gap:11px;align-items:center;min-width:0;color:#17221e;text-decoration:none}.ibc-related-card img{width:96px;height:72px;object-fit:cover;flex:0 0 96px;background:#e9e6df}.ibc-related-card span{display:flex;flex-direction:column;gap:5px;min-width:0}.ibc-related-card small{font:700 12px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#987443}.ibc-related-card strong{font:600 15px/1.25 "Playfair Display",Georgia,serif}.ibc-related-card:hover strong{text-decoration:underline;text-decoration-color:#c6a56a;text-underline-offset:3px}@media(max-width:650px){.ibc-related-stories{padding:20px 16px;margin:28px auto 38px}.ibc-related-grid{grid-template-columns:1fr;gap:13px}.ibc-related-card img{width:88px;height:66px;flex-basis:88px}.ibc-related-card strong{font-size:14px}}';
        document.head.appendChild(style);
        article.insertAdjacentElement('afterend',section);
       }
