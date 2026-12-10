@@ -76,7 +76,7 @@
   #ibc-site-header{position:sticky;top:0;z-index:10000;transition:box-shadow .22s ease}
   #ibc-site-header .ibc-mast{transition:padding .22s ease}
   #ibc-site-header .ibc-brand{transition:font-size .22s ease,letter-spacing .22s ease}
-  #ibc-site-header .ibc-tag{transition:opacity .18s ease,max-height .18s ease,margin .18s ease}
+  #ibc-site-header .ibc-tag{font-size:12px;line-height:1.5;transition:opacity .18s ease,max-height .18s ease,margin .18s ease}
   #ibc-site-header .ibc-nav{flex-wrap:wrap;justify-content:center;overflow:visible;white-space:normal}
   #ibc-site-header .ibc-nav a{white-space:nowrap}
   #ibc-site-header.is-compact{box-shadow:0 5px 20px rgba(0,0,0,.22)}
@@ -87,7 +87,7 @@
   #ibc-site-header.is-compact .ibc-nav a{font-size:10px;padding:3px 0}
   @media(max-width:640px){
    #ibc-site-header .ibc-mast{padding:13px 10px 10px}
-   #ibc-site-header .ibc-tag{font-size:8px;letter-spacing:.14em}
+   #ibc-site-header .ibc-tag{font-size:10px;line-height:1.5;letter-spacing:.14em}
    #ibc-site-header .ibc-nav{justify-content:center;flex-wrap:wrap;overflow:visible;white-space:normal;gap:9px 14px;padding:10px 12px}
    #ibc-site-header.is-compact .ibc-mast{padding:6px 10px 5px}
    #ibc-site-header.is-compact .ibc-brand{font-size:20px}
