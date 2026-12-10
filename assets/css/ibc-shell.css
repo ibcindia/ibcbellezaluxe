@@ -51,3 +51,17 @@
  #ibc-site-header .ibc-nav .ibc-nav-trigger{font-size:9px}
  #ibc-site-header .ibc-nav-toggle{font-size:12px;padding:3px 6px}
 }
+
+/* Task 11: shared mobile viewport and overflow safeguards */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+#ibc-site-header .ibc-nav{min-width:0;max-width:100%}
+#ibc-site-header .ibc-nav a{overflow-wrap:anywhere}
+.ibc-breadcrumb{min-width:0;max-width:100%}
+.ibc-breadcrumb li{min-width:0;overflow-wrap:anywhere}
+#ibc-site-footer .ibc-footlinks{max-width:100%}
+@media(max-width:640px){
+ #ibc-site-header,#ibc-site-footer{width:100%;max-width:100%}
+ #ibc-site-header .ibc-nav{box-sizing:border-box}
+ .ibc-breadcrumb{box-sizing:border-box}
+}
