@@ -49,7 +49,7 @@
 <meta name="theme-color" content="#102c27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap&display=swap" rel="stylesheet">
 <style>
 :root{
  --green:#102c27;--green2:#1b4038;--gold:#c6a56a;--rose:#b77c79;
@@ -335,7 +335,7 @@ const href = a => a.link || (a.type === 'page' || !a.slug
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'stories';
 const image = a => a.image ? esc(a.image) : '';
 const story = a => '<a class="story" href="' + esc(href(a)) + '">' +
-  '<div class="story-image-wrap">' + (image(a) ? '<img class="story-image" loading="lazy" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div class="story-image"></div>') + '</div>' +
+  '<div class="story-image-wrap">' + (image(a) ? '<img class="story-image" loading="lazy" decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div class="story-image"></div>') + '</div>' +
   '<small>' + esc(a.category || 'Latest') + (a.readTime ? ' · ' + esc(a.readTime) : '') + '</small>' +
   '<h3>' + esc(a.title) + '</h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') + '</a>';
 
@@ -366,7 +366,7 @@ fetch('content/articles.json', {cache:'no-store'})
       '</div><button type="button" class="cover-next" aria-label="Next story">›</button><span class="cover-count"><b>01</b> / ' + String(carouselPosts.length).padStart(2,'0') + '</span></div></div>' +
       '<aside class="latest-panel"><div class="latest-head"><h2>Latest Stories</h2><span class="eyebrow">The Edit</span></div>' +
       (latest.length ? latest.map(a => '<a class="latest-item" href="' + esc(href(a)) + '">' +
-        (image(a) ? '<img loading="lazy" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div></div>') +
+        (image(a) ? '<img loading="lazy" decoding="async" src="' + image(a) + '" alt="' + esc(a.title) + '">' : '<div></div>') +
         '<div><small>' + esc(a.category || 'Latest') + '</small><h3>' + esc(a.title) + '</h3>' +
         (a.readTime ? '<p>' + esc(a.readTime) + '</p>' : '') + '</div></a>').join('') :
         '<p class="empty">More stories coming soon.</p>') +
