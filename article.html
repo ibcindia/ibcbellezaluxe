@@ -369,6 +369,53 @@ a{color:inherit;text-decoration:none}
 
    const isPage = current.type === "page";
 
+   // Add structured data for published editorial articles.
+   const existingSchema = document.getElementById("ibc-article-schema");
+   if(existingSchema) existingSchema.remove();
+
+   if(!isPage){
+    const articleSchema = {
+     "@context":"https://schema.org",
+     "@type":"Article",
+     "headline":current.title || "",
+     "description":description,
+     "url":window.location.href,
+     "mainEntityOfPage":{
+      "@type":"WebPage",
+      "@id":window.location.href
+     },
+     "publisher":{
+      "@type":"Organization",
+      "name":"International Broadcasting Corporation",
+      "url":"https://www.ibcbellezaluxe.in/"
+     },
+     "author":{
+      "@type":"Organization",
+      "name":"International Broadcasting Corporation"
+     },
+     "inLanguage":"en-IN"
+    };
+
+    if(hero) articleSchema.image = [hero];
+    if(current.category) articleSchema.articleSection = current.category;
+
+    const publishedDate = current.date ? new Date(current.date) : null;
+    if(publishedDate && !Number.isNaN(publishedDate.getTime())){
+     articleSchema.datePublished = publishedDate.toISOString();
+    }
+
+    const modifiedDate = current.updatedAt ? new Date(current.updatedAt) : null;
+    if(modifiedDate && !Number.isNaN(modifiedDate.getTime())){
+     articleSchema.dateModified = modifiedDate.toISOString();
+    }
+
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.id = "ibc-article-schema";
+    schemaScript.textContent = JSON.stringify(articleSchema);
+    document.head.appendChild(schemaScript);
+   }
+
    let output = '<article class="art">';
 
    if(!isPage){
