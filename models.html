@@ -50,7 +50,7 @@ const $=s=>document.querySelector(s);let all=[],main='models',sub='models';
 const titles={models:['IBC Models','Meet the contestants who have participated in IBC Belleza Luxé Diva.'],ranking:['IBC Ranking','An official leaderboard featuring only contestants ranked by IBC.']};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=()=>main==='ranking'?all.filter(x=>x.group==='ibc'&&x.rank):all.filter(x=>x.group==='ibc');
-function setMain(v){main=v;sub=v==='ranking'?'ranking':'models';document.querySelectorAll('[data-main]').forEach(b=>b.classList.toggle('active',b.dataset.main===v));$('#sectionTitle').textContent=titles[v][0];$('#sectionDesc').textContent=titles[v][1];render();}
+function setMain(v){main=v;sub=v==='ranking'?'ranking':'models';document.querySelectorAll('[data-main]').forEach(b=>{const selected=b.dataset.main===v;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});$('#sectionTitle').textContent=titles[v][0];$('#sectionDesc').textContent=titles[v][1];render();}
 function card(x,showRank){return '<article class="model-card">'+(x.photo?'<img loading="lazy" src="'+esc(x.photo)+'" alt="'+esc(x.name)+'">':'<div class="model-placeholder">'+esc(x.name.split(' ').map(y=>y[0]).join(''))+'</div>')+(x.photoCredit?'<div class="photo-credit">Photo: <a href="'+esc(x.photoCredit.source)+'" target="_blank" rel="noopener">'+esc(x.photoCredit.author)+'</a> · <a href="'+esc(x.photoCredit.licenseUrl)+'" target="_blank" rel="noopener">'+esc(x.photoCredit.license)+'</a></div>':'')+'<div class="card-copy"><small>'+esc(x.country||'IBC Belleza Luxé Diva Contestant')+'</small><h3><a href="model-profile.html?id='+encodeURIComponent(x.id)+'" style="color:inherit;text-decoration:none">'+esc(x.name)+'</a></h3><p>'+esc(x.bio||'')+'</p><p><a class="internal-link" href="model-profile.html?id='+encodeURIComponent(x.id)+'">VIEW IBC PROFILE →</a></p>'+(showRank&&x.rank?'<span class="rank">RANK #'+esc(x.rank)+'</span>':'')+'</div></article>';}
 function render(){
  const participants=all.filter(x=>x.group==='ibc'&&x.type!=='news');
@@ -71,8 +71,8 @@ function render(){
   $('#newsList').innerHTML=news.length?news.map(n=>'<article class="news"><small>'+esc(n.date||'IBC Editorial')+' · '+esc(n.name)+' · '+esc(n.source||'IBC Editorial')+'</small><h3><a href="model-news.html?model='+encodeURIComponent(n.modelId)+'&story='+encodeURIComponent(n.slug)+'">'+esc(n.title)+'</a></h3><p>'+esc(n.text)+'</p></article>').join(''):'<div class="empty">IBC contestant news and editorial features will appear here.</div>';
  }
  if(sub==='gallery'){
-  const imgs=participants.flatMap(x=>[...(x.gallery||[]),...(x.photo?[x.photo]:[])]);
-  $('#galleryGrid').innerHTML=imgs.length?imgs.map(src=>'<img loading="lazy" src="'+esc(src)+'" alt="IBC model gallery">').join(''):'<div class="empty">Contestant photo galleries will be added here.</div>';
+  const imgs=participants.flatMap(x=>[...(x.gallery||[]).map((src,i)=>({src,name:x.name,index:i+1})),...(x.photo?[{src:x.photo,name:x.name,index:0}]:[])]);
+  $('#galleryGrid').innerHTML=imgs.length?imgs.map(item=>'<img loading="lazy" src="'+esc(item.src)+'" alt="'+esc((item.name||'IBC model')+' — IBC model gallery photo'+(item.index?' '+item.index:''))+'">').join(''):'<div class="empty">Contestant photo galleries will be added here.</div>';
  }
 }$('#subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;sub=b.dataset.sub;render();});
 document.querySelector('.main-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-main]');if(b)setMain(b.dataset.main);});
