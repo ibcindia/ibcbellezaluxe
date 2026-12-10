@@ -252,7 +252,7 @@ a{color:inherit;text-decoration:none}
      <img
       loading="lazy"
       src="${esc(image)}"
-      alt="${esc(item.title || "")}"
+      alt="${esc([item.title,item.category,"IBC Belleza Luxé"].filter(Boolean).join(" — "))}"
      >
     ` : ""}
 
@@ -436,7 +436,9 @@ a{color:inherit;text-decoration:none}
      <img
       class="hero"
       src="${esc(hero)}"
-      alt="${esc(current.title || "")}"
+      alt="${esc([current.title,current.category,"IBC Belleza Luxé"].filter(Boolean).join(" — "))}"
+      decoding="async"
+      fetchpriority="high"
      >
     `;
    }
@@ -533,6 +535,15 @@ a{color:inherit;text-decoration:none}
    }
 
    root.innerHTML = output;
+
+   // Give embedded editorial images a useful fallback description and defer them.
+   root.querySelectorAll(".prose img").forEach((image,index)=>{
+    if(!image.getAttribute("alt") || !image.getAttribute("alt").trim()){
+     image.setAttribute("alt",[current.title,current.category,"article image "+(index+1),"IBC Belleza Luxé"].filter(Boolean).join(" — "));
+    }
+    image.loading="lazy";
+    image.decoding="async";
+   });
 
   })
 
