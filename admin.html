@@ -964,7 +964,7 @@ async function enterAdmin(session) {
   if (cfg.repo && cfg.token) {
     try { await start(); } catch (er) { gate(er.message); }
   } else {
-    gate();
+    gate('Administrator verified successfully. Connect your GitHub repository and access token to load the admin dashboard.');
   }
 }
 window.__ibcMainAuthHandlerReady = true;
