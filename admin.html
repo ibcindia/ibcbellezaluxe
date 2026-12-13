@@ -156,9 +156,40 @@ input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px
   <form id="authForm">
     <label>Administrator email</label>
     <input id="authEmail" type="email" value="ibcindiaceo@gmail.com" readonly>
-    <button class="btn" id="sendMagicLink">Send secure sign-in link</button>
+    <button class="btn" id="sendMagicLink" type="submit">Send secure sign-in link</button>
   </form>
-  <p id="authMsg" style="font-size:13px;color:var(--mute)" aria-live="polite"></p>
+  <p id="authMsg" style="font-size:13px;color:var(--mute)" aria-live="polite">Administrator sign-in is ready.</p>
+  <script>
+  // Early fallback: keeps the login button responsive even if the main admin script fails.
+  window.ibcAdminMagicLinkFallback = async function(event) {
+    if (event) event.preventDefault();
+    const btn = document.getElementById('sendMagicLink');
+    const msg = document.getElementById('authMsg');
+    if (!btn || btn.disabled) return false;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    msg.style.color = 'var(--mute)';
+    msg.textContent = 'Checking secure sign-in service…';
+    try {
+      if (!window.supabase || !window.supabase.createClient) throw new Error('The Supabase sign-in library did not load. Please refresh the page or check the network/CDN connection.');
+      const client = window.supabase.createClient('https://xjecjmmdapavymbwagsv.supabase.co', 'sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx');
+      msg.textContent = 'Requesting a secure sign-in email for ibcindiaceo@gmail.com…';
+      const result = await client.auth.signInWithOtp({email:'ibcindiaceo@gmail.com', options:{shouldCreateUser:false,emailRedirectTo:'https://www.ibcbellezaluxe.in/admin.html'}});
+      if (result.error) throw result.error;
+      msg.textContent = 'Sign-in email requested. Check Inbox, Spam and Promotions.';
+      msg.style.color = 'var(--good, #26734d)';
+    } catch (err) {
+      msg.style.color = 'var(--bad, #b42318)';
+      msg.textContent = 'Login request failed: ' + (err && err.message ? err.message : String(err));
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send secure sign-in link';
+    }
+    return false;
+  };
+  document.getElementById('authForm').addEventListener('submit', function(event) {
+    // The main admin script installs its own handler when it loads successfully.
+    if (!window.__ibcMainAuthHandlerReady) window.ibcAdminMagicLinkFallback(event);
+  });
+  </script>
 </div>
 <div id="gate" class="gate hide">
   <h1>IBC Belleza Luxé</h1>
@@ -936,6 +967,7 @@ async function enterAdmin(session) {
     gate();
   }
 }
+window.__ibcMainAuthHandlerReady = true;
 $('#authForm').onsubmit = async e => {
   e.preventDefault();
   const btn = $('#sendMagicLink');
