@@ -936,21 +936,40 @@ async function enterAdmin(session) {
     gate();
   }
 }
-$('#authForm').onsubmit = e => {
+$('#authForm').onsubmit = async e => {
   e.preventDefault();
-  run($('#sendMagicLink'), async () => {
-    $('#authMsg').textContent = 'Sending secure sign-in link…';
+  const btn = $('#sendMagicLink');
+  const msg = $('#authMsg');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  msg.style.color = 'var(--mute)';
+  msg.textContent = 'Requesting a secure sign-in link for ' + ADMIN_EMAIL + '…';
+  try {
     const { error } = await sbClient.auth.signInWithOtp({
       email: ADMIN_EMAIL,
       options: {
-        shouldCreateUser: true,
-        emailRedirectTo: location.origin + location.pathname
+        shouldCreateUser: false,
+        emailRedirectTo: 'https://www.ibcbellezaluxe.in/admin.html'
       }
     });
     if (error) throw error;
-    $('#authMsg').textContent = 'Sign-in link sent to ' + ADMIN_EMAIL + '. Open the email and click the link in this same browser.';
+    msg.textContent = 'Sign-in email requested successfully. Check Inbox, Spam and Promotions for ' + ADMIN_EMAIL + '. Use the newest link and open it in this browser.';
     toast('Check your email for the secure sign-in link.');
-  }, 'Sending…');
+  } catch (error) {
+    const detail = error && error.message ? error.message : 'Unknown authentication error';
+    const lower = detail.toLowerCase();
+    let hint = '';
+    if (lower.includes('rate') || lower.includes('too many')) hint = ' Please wait before requesting another link; the email rate limit may have been reached.';
+    else if (lower.includes('redirect')) hint = ' The redirect URL may need to be added in Supabase Authentication → URL Configuration.';
+    else if (lower.includes('user not found') || lower.includes('not found')) hint = ' Confirm that this administrator email already exists in Supabase Authentication → Users.';
+    msg.style.color = 'var(--bad)';
+    msg.textContent = 'Could not send the sign-in link: ' + detail + '.' + hint;
+    toast('Login link could not be sent. See the message below the form.', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send secure sign-in link';
+  }
 };
 sbClient.auth.onAuthStateChange((event, session) => {
   if (event === 'SIGNED_IN' && session) Promise.resolve().then(() => enterAdmin(session));
