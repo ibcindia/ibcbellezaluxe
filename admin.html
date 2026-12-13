@@ -222,7 +222,7 @@ const SUPABASE_URL = 'https://xjecjmmdapavymbwagsv.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx';
 const ANALYTICS_ENDPOINT = SUPABASE_URL + '/functions/v1/ibc-article-analytics';
 const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'implicit' }
 });
 const ADMIN_EMAIL = 'ibcindiaceo@gmail.com';
 let authEntered = false;
@@ -1017,7 +1017,12 @@ async function initAdminAuth() {
   const accessToken = hash.get('access_token');
   const refreshToken = hash.get('refresh_token');
   if (accessToken && refreshToken) {
-    const { data: restored, error: restoreError } = await sbClient.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+    $('#authMsg').textContent = 'Magic Link received. Verifying administrator session…';
+    let restored, restoreError;
+    try {
+      const result = await sbClient.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+      restored = result.data; restoreError = result.error;
+    } catch (err) { restoreError = err; }
     if (restoreError) {
       history.replaceState(null, document.title, window.location.pathname + window.location.search);
       return showAuthGate('The sign-in link could not be completed. Request a new Magic Link and open the newest email.');
@@ -1027,7 +1032,8 @@ async function initAdminAuth() {
   }
   const { data, error } = await sbClient.auth.getSession();
   if (error) return showAuthGate('Could not verify your sign-in. Please reload and try again.');
-  if (data.session) await enterAdmin(data.session);
+  if (data.session) { await enterAdmin(data.session); return; }
+  showAuthGate('No active administrator session was found. Please request a NEW Magic Link and open it in the same browser.');
 }
 /* ---- connect ---- */
 async function start() {
