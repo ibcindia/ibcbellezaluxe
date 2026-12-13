@@ -222,7 +222,7 @@ const SUPABASE_URL = 'https://xjecjmmdapavymbwagsv.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx';
 const ANALYTICS_ENDPOINT = SUPABASE_URL + '/functions/v1/ibc-article-analytics';
 const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
 });
 const ADMIN_EMAIL = 'ibcindiaceo@gmail.com';
 let authEntered = false;
@@ -1004,7 +1004,7 @@ $('#authForm').onsubmit = async e => {
   }
 };
 sbClient.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session) Promise.resolve().then(() => enterAdmin(session));
+  if (session && session.user) Promise.resolve().then(() => enterAdmin(session));
   if (event === 'SIGNED_OUT') {
     authEntered = false;
     showAuthGate('You have been signed out.');
@@ -1012,6 +1012,19 @@ sbClient.auth.onAuthStateChange((event, session) => {
 });
 async function initAdminAuth() {
   showAuthGate();
+  // Fallback for email links that return an implicit-flow token in the URL hash.
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const accessToken = hash.get('access_token');
+  const refreshToken = hash.get('refresh_token');
+  if (accessToken && refreshToken) {
+    const { data: restored, error: restoreError } = await sbClient.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+    if (restoreError) {
+      history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      return showAuthGate('The sign-in link could not be completed. Request a new Magic Link and open the newest email.');
+    }
+    history.replaceState(null, document.title, window.location.pathname + window.location.search);
+    if (restored.session) { await enterAdmin(restored.session); return; }
+  }
   const { data, error } = await sbClient.auth.getSession();
   if (error) return showAuthGate('Could not verify your sign-in. Please reload and try again.');
   if (data.session) await enterAdmin(data.session);
