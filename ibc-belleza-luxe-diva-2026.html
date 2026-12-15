@@ -23,6 +23,29 @@ body{margin:0;background:#fbfaf7;color:#171a18;font-family:Arial,sans-serif}
 .reality-actions a:nth-child(2):hover,.reality-actions a:nth-child(3):hover{background:#c8a96b;color:#102e29}\n.reality-actions a.gallery-cta{flex-basis:100%;max-width:270px;background:transparent;color:#e4cb91;border-color:rgba(212,184,121,.75)}\n.reality-actions a.gallery-cta:hover{background:#c8a96b;color:#102e29}
 .reality-note{max-width:1180px;margin:0 auto;padding:34px 26px 55px;text-align:center;color:#77766f;font-size:12px;letter-spacing:.06em}
 @media(max-width:650px){.reality-hero{min-height:620px}.reality-hero:before{background-position:58% center;background-image:linear-gradient(90deg,rgba(5,22,18,.88),rgba(5,22,18,.45)),url("uploads/1794844560898-diva-article-image.jpg")}.reality-content{padding:70px 28px}.reality-content h1{font-size:48px}.reality-actions{display:grid;grid-template-columns:1fr}.reality-actions a{width:100%}}
+
+.choreo-showcase{background:#f6f2e9;padding:64px 22px 70px;border-top:1px solid #d9c69b;border-bottom:1px solid #d9c69b}
+.choreo-showcase-head{text-align:center;margin:0 auto 30px;max-width:700px}
+.choreo-showcase-head span{font-size:10px;letter-spacing:.24em;font-weight:700;color:#9a7a43}
+.choreo-showcase-head h2{font:600 clamp(32px,4.6vw,48px)/1.05 Georgia,serif;color:#17372f;margin:13px 0}
+.choreo-showcase-head p{font-size:14px;line-height:1.7;color:#77736a;margin:0}
+.choreo-carousel{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px}
+.choreo-track-window{overflow:hidden;flex:1}
+.choreo-track{display:flex;transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.choreo-slide{flex:0 0 33.3333%;padding:0 10px;min-width:0}
+.choreo-slide img{display:block;width:100%;height:390px;object-fit:cover;object-position:center top;background:#17372f;border:1px solid #c8a96b;box-shadow:0 12px 28px rgba(20,35,28,.12)}
+.choreo-caption{text-align:center;background:#102e29;color:#fff;padding:16px 8px;font:600 25px/1.1 Georgia,serif;border-bottom:2px solid #c8a96b}
+.choreo-arrow{flex:0 0 42px;width:42px;height:42px;border:1px solid #c8a96b;background:#102e29;color:#f5e6c2;border-radius:50%;cursor:pointer;font-size:17px}
+.choreo-arrow:hover{background:#c8a96b;color:#102e29}
+.choreo-dots{display:flex;justify-content:center;gap:9px;margin:23px 0 0}
+.choreo-dot{width:8px;height:8px;border:0;border-radius:50%;background:#c9c1b1;padding:0;cursor:pointer}
+.choreo-dot[aria-current="true"]{background:#a17e43;transform:scale(1.35)}
+.choreo-more{text-align:center;margin-top:25px}
+.choreo-more a{display:inline-block;color:#17372f;text-decoration:none;border:1px solid #b9975c;padding:13px 22px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.choreo-more a:hover{background:#c8a96b}
+@media(max-width:800px){.choreo-slide{flex-basis:50%}.choreo-slide img{height:340px}}
+@media(max-width:540px){.choreo-showcase{padding:48px 12px 54px}.choreo-carousel{gap:5px}.choreo-slide{flex-basis:100%;padding:0 5px}.choreo-slide img{height:auto;aspect-ratio:3/4}.choreo-arrow{flex-basis:32px;width:32px;height:32px;font-size:13px}.choreo-caption{font-size:23px}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"IBC Belleza Luxé Diva 2026 | OTT Beauty Pageant Reality Show","description":"Discover IBC Belleza Luxé Diva 2026, an OTT reality show celebrating beauty, confidence, talent and pageant journeys through a multi-episode entertainment format.","url":"https://www.ibcbellezaluxe.in/ibc-belleza-luxe-diva-2026.html","isPartOf":{"@type":"WebSite","name":"IBC Belleza Luxé","url":"https://www.ibcbellezaluxe.in/"},"publisher":{"@type":"Organization","name":"International Broadcasting Corporation"}}</script><link rel="icon" href="/favicon.svg?v=20261209" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261209" type="image/png" sizes="32x32">
@@ -53,8 +76,46 @@ body{margin:0;background:#fbfaf7;color:#171a18;font-family:Arial,sans-serif}
   </div>
  </div>
 </section>
+
+<section class="choreo-showcase" aria-label="Official choreographers photo carousel">
+ <div class="choreo-showcase-head">
+  <span>IBC BELLEZA LUXÉ DIVA 2026</span>
+  <h2>Meet Our Official Choreographers</h2>
+  <p>The creative team shaping runway movement, stage presence and performance.</p>
+ </div>
+ <div class="choreo-carousel" id="choreoCarousel">
+  <button class="choreo-arrow prev" type="button" aria-label="Previous choreographer">&#10094;</button>
+  <div class="choreo-track-window"><div class="choreo-track">
+   <article class="choreo-slide"><img src="assets/images/Anushka%20Wankhede.png" alt="Anushka Wankhede" loading="lazy"><div class="choreo-caption">Anushka Wankhede</div></article>
+   <article class="choreo-slide"><img src="assets/images/Shalini%20Dhumal.png" alt="Shalini Dhumal" loading="lazy"><div class="choreo-caption">Shalini Dhumal</div></article>
+   <article class="choreo-slide"><img src="assets/images/Lakshman%20Kadam.png" alt="Lakshman Kadam" loading="lazy"><div class="choreo-caption">Lakshman Kadam</div></article>
+   <article class="choreo-slide"><img src="assets/images/Amruta%20Gautam.png" alt="Amruta Gautam" loading="lazy"><div class="choreo-caption">Amruta Gautam</div></article>
+  </div></div>
+  <button class="choreo-arrow next" type="button" aria-label="Next choreographer">&#10095;</button>
+ </div>
+ <div class="choreo-dots" aria-label="Choose choreographer slide"></div>
+ <div class="choreo-more"><a href="choreographers.html">View All Choreographers</a></div>
+</section>
+
 <div class="reality-note">A premium reality entertainment platform by International Broadcasting Corporation.</div>
 </main>
+
+<script>
+(function(){
+ const root=document.getElementById('choreoCarousel');if(!root)return;
+ const track=root.querySelector('.choreo-track'),slides=Array.from(track.children),dots=document.querySelector('.choreo-dots');
+ const prev=root.querySelector('.prev'),next=root.querySelector('.next');let index=0,timer;
+ function perView(){return window.innerWidth<=540?1:window.innerWidth<=800?2:3}
+ function maxIndex(){return Math.max(0,slides.length-perView())}
+ function render(){index=Math.min(index,maxIndex());const width=slides[0].getBoundingClientRect().width;track.style.transform='translateX('+(-index*width)+'px)';dots.innerHTML='';for(let i=0;i<=maxIndex();i++){const b=document.createElement('button');b.className='choreo-dot';b.type='button';b.setAttribute('aria-label','Show choreographer slide '+(i+1));b.setAttribute('aria-current',i===index?'true':'false');b.addEventListener('click',()=>{index=i;render();restart()});dots.appendChild(b)}}
+ function move(n){index=index+n;if(index>maxIndex())index=0;if(index<0)index=maxIndex();render()}
+ function restart(){clearInterval(timer);timer=setInterval(()=>move(1),4500)}
+ prev.addEventListener('click',()=>{move(-1);restart()});next.addEventListener('click',()=>{move(1);restart()});
+ window.addEventListener('resize',render);root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',restart);
+ render();restart();
+})();
+</script>
+
 <script src="assets/js/ibc-shell.js" data-root="" defer></script>
 </body>
 </html>
