@@ -3,11 +3,12 @@
     "id": "2dxgzbzkwam",
     "slug": "anshi-singh-the-new-face-of-ambition-elegance-dreams",
     "type": "post",
-    "status": "draft",
+    "status": "published",
     "section": "cover",
     "category": "Beauty",
     "categories": [
-      "Beauty"
+      "Beauty",
+      "Fashio"
     ],
     "hashtags": [
       "#An #hiSingh #An #hiSinghOfficial #IBCBellezaLuxeDiva2026 #BellezaLuxeDiva #IBCBelleza #LuxeDiva2026 #OfficialConte #tant #BeautyPageant #OTTRealityShow #PageantQueen #Ri #ingDiva #A #piringActre #SupermodelInTheMaking #RunwayDream #Fa #hionIcon #MumbaiGirl #MadhyaPrade #hToMumbai #ModelLife #GlamourAndGrace #BeautyWithConfidence #DivaInTheMaking #VogueStyle #Fa #hionAndBeauty #DreamBig #Mi #IndiaVibe #PageantJourney #Fa #hionModel #ExplorePage #TrendingReel #In #taFa #hion"
@@ -26,7 +27,7 @@
     "listCat": "",
     "format": "html",
     "date": "2026-12-20T18:57:57.119Z",
-    "updatedAt": "2026-12-20T19:57:34.700Z",
+    "updatedAt": "2026-12-20T19:58:18.167Z",
     "socialCovers": {
       "portrait": "uploads/social-anshi-singh-the-new-face-of-ambition-elegance-dreams-portrait-1797796624441.jpg",
       "square": "uploads/social-anshi-singh-the-new-face-of-ambition-elegance-dreams-square-1797796626713.jpg",
@@ -821,6 +822,13 @@
     "type": "category",
     "name": "Health",
     "title": "Health",
+    "status": "published"
+  },
+  {
+    "id": "cat-fashio-80zf5ilqibd",
+    "type": "category",
+    "name": "Fashio",
+    "title": "Fashio",
     "status": "published"
   }
 ]
