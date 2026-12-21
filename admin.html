@@ -840,39 +840,69 @@ function renderVoting() {
       (contestants.length ? '<div class="rows">' + contestants.map(person => {
         const count = counts[person.id] || {public:0,admin:0,total:0};
         const photo = person.image_url ? '<img src="' + esc(person.image_url) + '" alt="' + esc(person.contestant_name) + '">' : '<i></i>';
-        return '<div class="row" data-contestant="' + esc(person.id) + '" style="cursor:default;flex-wrap:wrap">' + photo +
-          '<div class="t"><b>' + esc(person.contestant_name) + '</b><span>Public: ' + fmt(count.public) + ' · Admin: ' + fmt(count.admin) + '</span></div>' +
+        return '<div class="row" data-contestant="' + esc(person.id) + '" data-category="' + esc(category) + '" style="cursor:default;flex-wrap:wrap">' + photo +
+          '<div class="t"><b>' + esc(person.contestant_name) + '</b><span>Public: ' + fmt(count.public) + ' · Current Admin: ' + fmt(count.admin) + '</span></div>' +
           '<strong style="min-width:78px;text-align:right">' + fmt(count.total) + ' votes</strong>' +
-          '<div style="display:flex;gap:6px;align-items:center;min-width:160px"><input aria-label="Votes to add for ' + esc(person.contestant_name) + '" data-amount type="number" min="1" max="1000" step="1" value="1" style="width:76px"><button class="btn s" data-add-votes data-category="' + category + '">Add votes</button></div>' +
+          '<label style="display:flex;gap:7px;align-items:center;margin:0;min-width:160px">Add votes <input aria-label="Additional votes for ' + esc(person.contestant_name) + '" data-amount type="number" min="0" max="1000" step="1" value="0" style="width:88px"></label>' +
           '</div>';
       }).join('') + '</div>' : '<p class="em">No contestants registered in this category.</p>') +
     '</section>';
   }).join('');
   $('#main').innerHTML =
-    '<div class="hd"><div><h1>Diva 2026 · Voting</h1><small style="color:var(--mute)">All contestants · Category-wise results and admin vote controls</small></div><button class="btn g" id="refreshVoting">Refresh results</button></div>' +
+    '<div class="hd"><div><h1>Diva 2026 · Voting</h1><small style="color:var(--mute)">Enter vote additions for all contestants, then save once.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="saveAllVoting">Save All Votes / Update All</button><button class="btn g" id="refreshVoting">Refresh results</button></div></div>' +
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">' +
       statCard('Public votes', fmt(totalPublic), 'Votes cast through the gallery') +
       statCard('Admin-added votes', fmt(totalAdmin), 'Votes added from this panel') +
       statCard('Combined votes', fmt(totalPublic + totalAdmin), 'Public total shown on contestant gallery') +
       statCard('Contestants', fmt(all.length), 'Across Miss, Miss+ and Mrs') +
     '</div>' +
-    '<div class="box" style="margin-bottom:14px"><b>How totals work</b><p style="margin:5px 0 0;color:var(--mute);font-size:13px">All contestants are listed below, grouped by category. Admin-added votes are tracked separately and included in the combined Gallery count. Official final ranks remain under IBC control.</p></div>' +
-    categorySections;
+    '<div class="box" style="margin-bottom:14px"><b>How to update</b><p style="margin:5px 0 0;color:var(--mute);font-size:13px">Enter only the additional votes you want to add. Leave 0 for contestants whose votes should not change. After entering all values, click Save All Votes / Update All once. Existing public and admin votes will be preserved.</p></div>' +
+    categorySections +
+    '<div style="display:flex;justify-content:flex-end;margin:8px 0 22px"><button class="btn" id="saveAllVotingBottom">Save All Votes / Update All</button></div>';
   $('#refreshVoting').onclick = e => run(e.target, loadVoting, 'Refreshing…');
-  $('#main').querySelectorAll('[data-add-votes]').forEach(b => {
-    b.onclick = () => {
-      const row = b.closest('[data-contestant]');
-      const amount = Number(row.querySelector('[data-amount]').value);
-      const category = b.dataset.category;
-      if (!Number.isInteger(amount) || amount < 1 || amount > 1000) return toast('Enter a whole number from 1 to 1,000.', true);
-      if (!confirm('Add ' + amount + ' admin vote(s) to this contestant? This will immediately increase the public Gallery total.')) return;
-      run(b, async () => {
-        const result = await votingRequest({action:'admin_add_votes',contestant_id:row.dataset.contestant,category,amount}, 'POST');
-        toast(result.message || 'Votes added successfully.');
+
+  const saveAll = button => run(button, async () => {
+    const rows = [...$('#main').querySelectorAll('[data-contestant]')];
+    const pending = rows.map(row => ({
+      row,
+      amount: Number(row.querySelector('[data-amount]').value),
+      category: row.dataset.category,
+      contestant_id: row.dataset.contestant,
+      name: row.querySelector('.t b').textContent
+    })).filter(item => item.amount > 0);
+
+    const invalid = rows.find(row => {
+      const input = row.querySelector('[data-amount]');
+      const value = Number(input.value);
+      return !Number.isInteger(value) || value < 0 || value > 1000;
+    });
+    if (invalid) throw new Error('Enter a whole number from 0 to 1,000 for every contestant.');
+    if (!pending.length) throw new Error('No vote additions entered. Enter votes for at least one contestant.');
+    const totalToAdd = pending.reduce((sum,item) => sum + item.amount, 0);
+    if (!confirm('Save additional votes for ' + pending.length + ' contestant(s)? Total votes to add: ' + fmt(totalToAdd) + '. Existing votes will be preserved.')) return;
+
+    let saved = 0;
+    for (const item of pending) {
+      try {
+        const result = await votingRequest({
+          action:'admin_add_votes',
+          contestant_id:item.contestant_id,
+          category:item.category,
+          amount:item.amount
+        }, 'POST');
+        saved++;
+        item.row.querySelector('[data-amount]').value = '0';
+      } catch (error) {
         await loadVoting();
-      }, 'Adding…');
-    };
-  });
+        throw new Error(saved + ' contestant(s) updated successfully. Could not update ' + item.name + ': ' + (error.message || 'Unknown error') + '. Refresh the results and check remaining entries before retrying.');
+      }
+    }
+    await loadVoting();
+    toast('Successfully added ' + fmt(totalToAdd) + ' votes across ' + saved + ' contestant(s). Gallery totals updated.');
+  }, 'Saving all votes…');
+
+  $('#saveAllVoting').onclick = e => saveAll(e.currentTarget);
+  $('#saveAllVotingBottom').onclick = e => saveAll(e.currentTarget);
 }
 
 /* ---- private article analytics ---- */
