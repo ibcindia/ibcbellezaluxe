@@ -209,7 +209,7 @@ input[type=checkbox]{width:auto;margin-right:6px}.chk{font-weight:400;margin:6px
 <div id="app" class="hide">
   <header class="bar"><span class="brand">IBC Belleza Luxé <small>Admin</small></span><span><small id="conn"></small><button class="btn g s" id="out">Sign out</button></span></header>
   <div class="shell">
-    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><a href="admin-contestant-gallery.html">Contestant Gallery</a><a href="admin-models.html">Models & Ranking</a><button data-v="category">Categories</button><button data-v="tag">Tags</button><button data-v="top100">India’s Top 100</button><button data-v="analytics">Article Analytics</button><a href="index.html" target="_blank">View site ↗</a></aside>
+    <aside id="nav"><button data-v="post">Posts</button><button data-v="page">Pages</button><button data-v="media">Media</button><a href="admin-contestant-gallery.html">Contestant Gallery</a><a href="admin-models.html">Models & Ranking</a><button data-v="category">Categories</button><button data-v="tag">Tags</button><button data-v="top100">India’s Top 100</button><button data-v="analytics">Article Analytics</button><button data-v="voting">Diva Voting</button><a href="index.html" target="_blank">View site ↗</a></aside>
     <main id="main"></main>
   </div>
 </div>
@@ -434,6 +434,7 @@ function show(v) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'top100') { return run(null, top100Manager); }
   if (v === 'analytics') { return run(null, loadAnalytics); }
+  if (v === 'voting') { return run(null, loadVoting); }
   if (v === 'category') { return categoryManager(); }
   if (v === 'tag') { return tagManager(); }
   if (v === 'media') { $('#main').innerHTML = ''; return run(null, () => media($('#main'))); }
@@ -794,6 +795,86 @@ async function top100Manager() {
     await saveTop100();$('#t100Editor').classList.add('hide');renderTop100();toast('Profile saved. Quarterly ranks recalculated automatically.');
   },'Saving…');
   renderTop100();
+}
+
+/* ---- Diva 2026 voting administration ---- */
+const VOTING_ENDPOINT = SUPABASE_URL + '/functions/v1/diva-2026-vote';
+let votingCategory = 'Miss';
+let votingSummary = null;
+async function votingRequest(payload, method) {
+  const { data: sessionData } = await sbClient.auth.getSession();
+  const session = sessionData && sessionData.session;
+  if (!session) throw new Error('Your admin session has expired. Sign in again.');
+  const isGet = method === 'GET';
+  const response = await fetch(VOTING_ENDPOINT + (isGet ? '?admin=1' : ''), {
+    method: isGet ? 'GET' : 'POST',
+    headers: {
+      'apikey': SUPABASE_PUBLISHABLE_KEY,
+      'Authorization': 'Bearer ' + session.access_token,
+      ...(isGet ? {} : {'Content-Type':'application/json'})
+    },
+    ...(isGet ? {} : {body:JSON.stringify(payload)}),
+    cache:'no-store'
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || 'Could not load voting data.');
+  return result;
+}
+async function loadVoting() {
+  $('#main').innerHTML = '<p class="em">Loading private voting results…</p>';
+  votingSummary = await votingRequest(null, 'GET');
+  renderVoting();
+}
+function renderVoting() {
+  const all = votingSummary.contestants || [];
+  const counts = votingSummary.counts || {};
+  const totalPublic = Object.values(counts).reduce((n,x) => n + Number(x.public || 0), 0);
+  const totalAdmin = Object.values(counts).reduce((n,x) => n + Number(x.admin || 0), 0);
+  const filtered = all.filter(x => x.category === votingCategory);
+  const fmt = n => Number(n || 0).toLocaleString('en-IN');
+  $('#main').innerHTML =
+    '<div class="hd"><div><h1>Diva 2026 · Voting</h1><small style="color:var(--mute)">Private administrator controls · Public and Admin-added votes</small></div><button class="btn g" id="refreshVoting">Refresh results</button></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">' +
+      statCard('Public votes', fmt(totalPublic), 'Votes cast through the gallery') +
+      statCard('Admin-added votes', fmt(totalAdmin), 'Votes added from this panel') +
+      statCard('Combined votes', fmt(totalPublic + totalAdmin), 'Public total shown on contestant gallery') +
+      statCard('Contestants', fmt(all.length), 'All listed categories') +
+    '</div>' +
+    '<div class="seg" id="votingCategories" style="display:flex;gap:0;flex-wrap:wrap;margin-bottom:14px">' +
+      ['Miss','Miss+','Mrs'].map(cat => '<button data-cat="' + cat + '"' + (cat === votingCategory ? ' class="on"' : '') + '>' + cat + '</button>').join('') +
+    '</div>' +
+    '<div class="box" style="margin-bottom:14px"><b>How totals work</b><p style="margin:5px 0 0;color:var(--mute);font-size:13px">Admin-added votes are recorded separately for audit, but are included in the combined public Gallery count. Official final ranks remain under IBC control.</p></div>' +
+    '<div class="rows" id="votingRows">' +
+      (filtered.length ? filtered.map(person => {
+        const count = counts[person.id] || {public:0,admin:0,total:0};
+        const photo = person.image_url ? '<img src="' + esc(person.image_url) + '" alt="">' : '<i></i>';
+        return '<div class="row" data-contestant="' + esc(person.id) + '" style="cursor:default;flex-wrap:wrap">' + photo +
+          '<div class="t"><b>' + esc(person.contestant_name) + '</b><span>' + esc(person.category) + ' · Public: ' + fmt(count.public) + ' · Admin: ' + fmt(count.admin) + '</span></div>' +
+          '<strong style="min-width:78px;text-align:right">' + fmt(count.total) + ' votes</strong>' +
+          '<div style="display:flex;gap:6px;align-items:center;min-width:160px"><input aria-label="Votes to add for ' + esc(person.contestant_name) + '" data-amount type="number" min="1" max="1000" step="1" value="1" style="width:76px"><button class="btn s" data-add-votes>Add votes</button></div>' +
+          '</div>';
+      }).join('') : '<p class="em">No contestants found in this category.</p>') +
+    '</div>';
+  $('#refreshVoting').onclick = e => run(e.target, loadVoting, 'Refreshing…');
+  $('#votingCategories').onclick = e => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    votingCategory = b.dataset.cat;
+    renderVoting();
+  };
+  $('#votingRows').onclick = e => {
+    const b = e.target.closest('[data-add-votes]');
+    if (!b) return;
+    const row = b.closest('[data-contestant]');
+    const amount = Number(row.querySelector('[data-amount]').value);
+    if (!Number.isInteger(amount) || amount < 1 || amount > 1000) return toast('Enter a whole number from 1 to 1,000.', true);
+    if (!confirm('Add ' + amount + ' admin vote(s) to this contestant? This will immediately increase the public Gallery total.')) return;
+    run(b, async () => {
+      const result = await votingRequest({action:'admin_add_votes',contestant_id:row.dataset.contestant,category:votingCategory,amount}, 'POST');
+      toast(result.message || 'Votes added successfully.');
+      await loadVoting();
+    }, 'Adding…');
+  };
 }
 
 /* ---- private article analytics ---- */
