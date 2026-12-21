@@ -830,51 +830,49 @@ function renderVoting() {
   const counts = votingSummary.counts || {};
   const totalPublic = Object.values(counts).reduce((n,x) => n + Number(x.public || 0), 0);
   const totalAdmin = Object.values(counts).reduce((n,x) => n + Number(x.admin || 0), 0);
-  const filtered = all.filter(x => x.category === votingCategory);
   const fmt = n => Number(n || 0).toLocaleString('en-IN');
+  const categories = ['Miss','Miss+','Mrs'];
+  const categorySections = categories.map(category => {
+    const contestants = all.filter(x => x.category === category);
+    return '<section class="box" style="margin-bottom:18px">' +
+      '<div class="hd" style="margin-bottom:12px"><div><h2 style="margin:0">' + esc(category) + '</h2><small style="color:var(--mute)">' + contestants.length + ' contestants</small></div><b>' +
+        fmt(contestants.reduce((n,p) => n + Number((counts[p.id] || {}).total || 0),0)) + ' total votes</b></div>' +
+      (contestants.length ? '<div class="rows">' + contestants.map(person => {
+        const count = counts[person.id] || {public:0,admin:0,total:0};
+        const photo = person.image_url ? '<img src="' + esc(person.image_url) + '" alt="' + esc(person.contestant_name) + '">' : '<i></i>';
+        return '<div class="row" data-contestant="' + esc(person.id) + '" style="cursor:default;flex-wrap:wrap">' + photo +
+          '<div class="t"><b>' + esc(person.contestant_name) + '</b><span>Public: ' + fmt(count.public) + ' · Admin: ' + fmt(count.admin) + '</span></div>' +
+          '<strong style="min-width:78px;text-align:right">' + fmt(count.total) + ' votes</strong>' +
+          '<div style="display:flex;gap:6px;align-items:center;min-width:160px"><input aria-label="Votes to add for ' + esc(person.contestant_name) + '" data-amount type="number" min="1" max="1000" step="1" value="1" style="width:76px"><button class="btn s" data-add-votes data-category="' + category + '">Add votes</button></div>' +
+          '</div>';
+      }).join('') + '</div>' : '<p class="em">No contestants registered in this category.</p>') +
+    '</section>';
+  }).join('');
   $('#main').innerHTML =
-    '<div class="hd"><div><h1>Diva 2026 · Voting</h1><small style="color:var(--mute)">Private administrator controls · Public and Admin-added votes</small></div><button class="btn g" id="refreshVoting">Refresh results</button></div>' +
+    '<div class="hd"><div><h1>Diva 2026 · Voting</h1><small style="color:var(--mute)">All contestants · Category-wise results and admin vote controls</small></div><button class="btn g" id="refreshVoting">Refresh results</button></div>' +
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">' +
       statCard('Public votes', fmt(totalPublic), 'Votes cast through the gallery') +
       statCard('Admin-added votes', fmt(totalAdmin), 'Votes added from this panel') +
       statCard('Combined votes', fmt(totalPublic + totalAdmin), 'Public total shown on contestant gallery') +
-      statCard('Contestants', fmt(all.length), 'All listed categories') +
+      statCard('Contestants', fmt(all.length), 'Across Miss, Miss+ and Mrs') +
     '</div>' +
-    '<div class="seg" id="votingCategories" style="display:flex;gap:0;flex-wrap:wrap;margin-bottom:14px">' +
-      ['Miss','Miss+','Mrs'].map(cat => '<button data-cat="' + cat + '"' + (cat === votingCategory ? ' class="on"' : '') + '>' + cat + '</button>').join('') +
-    '</div>' +
-    '<div class="box" style="margin-bottom:14px"><b>How totals work</b><p style="margin:5px 0 0;color:var(--mute);font-size:13px">Admin-added votes are recorded separately for audit, but are included in the combined public Gallery count. Official final ranks remain under IBC control.</p></div>' +
-    '<div class="rows" id="votingRows">' +
-      (filtered.length ? filtered.map(person => {
-        const count = counts[person.id] || {public:0,admin:0,total:0};
-        const photo = person.image_url ? '<img src="' + esc(person.image_url) + '" alt="">' : '<i></i>';
-        return '<div class="row" data-contestant="' + esc(person.id) + '" style="cursor:default;flex-wrap:wrap">' + photo +
-          '<div class="t"><b>' + esc(person.contestant_name) + '</b><span>' + esc(person.category) + ' · Public: ' + fmt(count.public) + ' · Admin: ' + fmt(count.admin) + '</span></div>' +
-          '<strong style="min-width:78px;text-align:right">' + fmt(count.total) + ' votes</strong>' +
-          '<div style="display:flex;gap:6px;align-items:center;min-width:160px"><input aria-label="Votes to add for ' + esc(person.contestant_name) + '" data-amount type="number" min="1" max="1000" step="1" value="1" style="width:76px"><button class="btn s" data-add-votes>Add votes</button></div>' +
-          '</div>';
-      }).join('') : '<p class="em">No contestants found in this category.</p>') +
-    '</div>';
+    '<div class="box" style="margin-bottom:14px"><b>How totals work</b><p style="margin:5px 0 0;color:var(--mute);font-size:13px">All contestants are listed below, grouped by category. Admin-added votes are tracked separately and included in the combined Gallery count. Official final ranks remain under IBC control.</p></div>' +
+    categorySections;
   $('#refreshVoting').onclick = e => run(e.target, loadVoting, 'Refreshing…');
-  $('#votingCategories').onclick = e => {
-    const b = e.target.closest('[data-cat]');
-    if (!b) return;
-    votingCategory = b.dataset.cat;
-    renderVoting();
-  };
-  $('#votingRows').onclick = e => {
-    const b = e.target.closest('[data-add-votes]');
-    if (!b) return;
-    const row = b.closest('[data-contestant]');
-    const amount = Number(row.querySelector('[data-amount]').value);
-    if (!Number.isInteger(amount) || amount < 1 || amount > 1000) return toast('Enter a whole number from 1 to 1,000.', true);
-    if (!confirm('Add ' + amount + ' admin vote(s) to this contestant? This will immediately increase the public Gallery total.')) return;
-    run(b, async () => {
-      const result = await votingRequest({action:'admin_add_votes',contestant_id:row.dataset.contestant,category:votingCategory,amount}, 'POST');
-      toast(result.message || 'Votes added successfully.');
-      await loadVoting();
-    }, 'Adding…');
-  };
+  $('#main').querySelectorAll('[data-add-votes]').forEach(b => {
+    b.onclick = () => {
+      const row = b.closest('[data-contestant]');
+      const amount = Number(row.querySelector('[data-amount]').value);
+      const category = b.dataset.category;
+      if (!Number.isInteger(amount) || amount < 1 || amount > 1000) return toast('Enter a whole number from 1 to 1,000.', true);
+      if (!confirm('Add ' + amount + ' admin vote(s) to this contestant? This will immediately increase the public Gallery total.')) return;
+      run(b, async () => {
+        const result = await votingRequest({action:'admin_add_votes',contestant_id:row.dataset.contestant,category,amount}, 'POST');
+        toast(result.message || 'Votes added successfully.');
+        await loadVoting();
+      }, 'Adding…');
+    };
+  });
 }
 
 /* ---- private article analytics ---- */
