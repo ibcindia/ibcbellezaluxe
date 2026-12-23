@@ -674,8 +674,7 @@
     },
     "updatedAt": "2026-12-21T09:56:01.406Z",
     "categories": [
-      "Beauty Pagea",
-      "t"
+      "Beauty Pagea"
     ],
     "hashtags": []
   },
@@ -945,13 +944,6 @@
     "type": "category",
     "name": "Beauty Pagea",
     "title": "Beauty Pagea",
-    "status": "published"
-  },
-  {
-    "id": "cat-t-lzq5uddklyo",
-    "type": "category",
-    "name": "t",
-    "title": "t",
     "status": "published"
   }
 ]
