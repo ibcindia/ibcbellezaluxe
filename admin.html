@@ -489,8 +489,12 @@ const tagManager = () => {
   $('#main').querySelectorAll('[data-delete-tag]').forEach(b=>b.onclick=()=>run(b,async()=>{const name=names[+b.dataset.deleteTag];if(!confirm('Delete #'+name+' and remove it from all Posts and Pages? Article text and images will remain unchanged.'))return;await mutate(()=>{data=data.filter(a=>!(a.type==='tag'&&String(a.name||a.title||'').toLocaleLowerCase()===name.toLocaleLowerCase()));data.forEach(a=>{if(a.type!=='category'&&a.type!=='tag'&&a.hashtags)a.hashtags=articleTagValues(a).filter(t=>t.toLocaleLowerCase()!==name.toLocaleLowerCase()).map(t=>'#'+t);});},'Admin: delete tag #'+name);tagManager();toast('Tag deleted from all Posts and Pages.');}));
 };
 
-const dl = () => '<datalist id="cl">' + categoryNames().map(c => '<option value="' + esc(c) + '">').join('') + '</datalist>';
-const categoryFields = () => '<div class="box"><b>Categories</b><label>Assign one or more categories</label><input id="catsInput" list="cl" value="' + esc((cur.categories || (cur.category ? [cur.category] : [])).join(', ')) + '" placeholder="Fashion, Beauty, Lifestyle"><small style="color:var(--mute)">Separate multiple categories with commas. New categories are added to Category Manager when saved.</small>' + dl() + '</div><div class="box"><b>Hashtags</b><label>Post/Page hashtags</label><textarea id="hashtagsInput" rows="3" placeholder="#Fashion #Beauty #Lifestyle">' + esc((cur.hashtags || []).join(' ')) + '</textarea><small style="color:var(--mute)">Separate hashtags with spaces or commas.</small></div>';
+const categoryFields = () => {
+  const selected = cur.categories || (cur.category ? [cur.category] : []);
+  const names = categoryNames();
+  const choices = names.map(name => '<label class="chk" style="display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0;border-bottom:1px solid var(--line)"><input type="checkbox" class="catChoice" value="' + esc(name) + '"' + (selected.some(x => String(x).toLocaleLowerCase() === name.toLocaleLowerCase()) ? ' checked' : '') + '> ' + esc(name) + '</label>').join('');
+  return '<div class="box"><b>Categories</b><label>Choose one or multiple categories</label><details id="categoryDropdown" style="position:relative"><summary style="cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);list-style-position:inside"><span id="categorySelectionLabel">' + (selected.length ? esc(selected.length + ' categories selected') : 'Select categories') + '</span></summary><div style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fff;margin-top:5px;padding:5px">' + (choices || '<p class="em" style="padding:8px">No categories available. Add one below.</p>') + '</div></details><small style="color:var(--mute)">Open the dropdown and tick every category that applies. You can select more than one.</small><label>Add new category (optional)</label><input id="newCategoryInput" placeholder="Enter a new category name"><small style="color:var(--mute)">New categories will be added to Category Manager when you save.</small></div><div class="box"><b>Hashtags</b><label>Post/Page hashtags</label><textarea id="hashtagsInput" rows="3" placeholder="#Fashion #Beauty #Lifestyle">' + esc((cur.hashtags || []).join(' ')) + '</textarea><small style="color:var(--mute)">Separate hashtags with spaces or commas.</small></div>';
+};
 const categoryManager = () => {
  const names=categoryNames();
  const usage=name=>data.filter(a=>a.type!=='category'&&(
@@ -688,7 +692,10 @@ async function save(status) {
     if (status === 'published' && !a.image) throw new Error('Add a featured image before publishing.');
   }
   const o = k => document.querySelector('.o[value="' + k + '"]').checked;
-  a.categories = parseCategories($('#catsInput').value); a.category = a.categories[0] || ''; a.hashtags = parseHashtags($('#hashtagsInput').value);
+  const selectedCategories = [...document.querySelectorAll('.catChoice:checked')].map(x => x.value);
+  const addedCategories = parseCategories($('#newCategoryInput')?.value || '');
+  a.categories = [...selectedCategories, ...addedCategories].filter((name, index, all) => all.findIndex(x => x.toLocaleLowerCase() === name.toLocaleLowerCase()) === index);
+  a.category = a.categories[0] || ''; a.hashtags = parseHashtags($('#hashtagsInput').value);
   if (page) Object.assign(a, { menu: o('menu'), footer: o('footer'), listCat: $('#lc').value.trim() }); else a.showOn = [...document.querySelectorAll('.sp:checked')].map(x => x.value);
   const generatedHtml = status === 'published' ? staticArticle(a) : null;
   if (generatedHtml) validateStaticArticleHtml(generatedHtml, a);
