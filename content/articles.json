@@ -654,7 +654,7 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Beauty Pagea",
+    "category": "",
     "title": "THE REINVENTION OF MAMTA SANJAY ULVEKAR",
     "excerpt": "At 37, Mamta Sanjay Ulvekar is redefining ambition, confidence and womanhood. From a successful career in the IT industry to exploring her creative passions as a junior artist, voice artist and performer, her journey is a celebration of courage and reinvention. Now stepping into the spotlight as a Mrs. India contestant at IBC Belleza Luxé Diva 2026, she proves that dreams have no age limit—and that every new beginning has its own beauty.",
     "readTime": "9 min read",
@@ -675,9 +675,7 @@
       "story": "uploads/social-the-reinvention-of-mamta-sanjay-ulvekar-story-1797846971328.jpg"
     },
     "updatedAt": "2026-12-21T09:56:01.406Z",
-    "categories": [
-      "Beauty Pagea"
-    ],
+    "categories": [],
     "hashtags": []
   },
   {
@@ -939,13 +937,6 @@
     "type": "category",
     "name": "Health",
     "title": "Health",
-    "status": "published"
-  },
-  {
-    "id": "cat-beauty-pagea-bh2faueklyn",
-    "type": "category",
-    "name": "Beauty Pagea",
-    "title": "Beauty Pagea",
     "status": "published"
   },
   {
