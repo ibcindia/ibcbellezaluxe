@@ -1,0 +1,24 @@
+/* IBC Belleza Luxé — editorial article preview */
+#ibc-article-promo{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:22px;background:rgba(5,18,15,.78);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#ibc-article-promo.is-open{opacity:1;visibility:visible}
+#ibc-article-promo .ibc-promo-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);width:min(1040px,100%);max-height:min(720px,calc(100vh - 44px));overflow:auto;background:#fbfaf7;border:1px solid #c6a56a;box-shadow:0 24px 80px rgba(0,0,0,.38);transform:translateY(12px) scale(.985);transition:transform .28s ease}
+#ibc-article-promo.is-open .ibc-promo-panel{transform:translateY(0) scale(1)}
+#ibc-article-promo .ibc-promo-visual{position:relative;min-height:440px;background:#102c27;overflow:hidden}
+#ibc-article-promo .ibc-promo-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ibc-article-promo .ibc-promo-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.36))}
+#ibc-article-promo .ibc-promo-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,54px);color:#171916}
+#ibc-article-promo .ibc-promo-kicker{margin:0 0 13px;color:#76572d;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#ibc-article-promo .ibc-promo-title{margin:0 0 17px;color:#102c27;font:600 clamp(25px,3vw,36px)/1.13 "Playfair Display",Georgia,serif}
+#ibc-article-promo .ibc-promo-excerpt{margin:0 0 20px;color:#62645d;font:14px/1.7 "DM Sans",Arial,sans-serif}
+#ibc-article-promo .ibc-promo-highlights{margin:0 0 27px;padding:0;list-style:none}
+#ibc-article-promo .ibc-promo-highlights li{position:relative;margin:0;padding:10px 0 10px 20px;border-top:1px solid #e7e4dc;color:#343830;font:13px/1.55 "DM Sans",Arial,sans-serif}
+#ibc-article-promo .ibc-promo-highlights li:before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;background:#c6a56a;transform:rotate(45deg)}
+#ibc-article-promo .ibc-promo-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#ibc-article-promo .ibc-promo-read{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;background:#102c27;color:#f7f0e2;border:1px solid #c6a56a;text-decoration:none;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
+#ibc-article-promo .ibc-promo-read:hover{background:#c6a56a;color:#102c27}
+#ibc-article-promo .ibc-promo-close{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(198,165,106,.8);border-radius:50%;background:rgba(16,44,39,.92);color:#f7f0e2;font-size:24px;line-height:1;cursor:pointer}
+#ibc-article-promo .ibc-promo-close:hover{background:#c6a56a;color:#102c27}
+#ibc-article-promo :focus-visible{outline:3px solid #c6a56a;outline-offset:3px}
+body.ibc-promo-lock{overflow:hidden}
+@media(max-width:700px){#ibc-article-promo{padding:12px}#ibc-article-promo .ibc-promo-panel{grid-template-columns:1fr;max-height:calc(100vh - 24px)}#ibc-article-promo .ibc-promo-visual{min-height:0;height:32vh;max-height:260px}#ibc-article-promo .ibc-promo-copy{padding:24px 22px 28px}#ibc-article-promo .ibc-promo-title{font-size:26px;margin-bottom:12px}#ibc-article-promo .ibc-promo-excerpt{font-size:13px;margin-bottom:13px}#ibc-article-promo .ibc-promo-highlights{margin-bottom:19px}#ibc-article-promo .ibc-promo-highlights li{padding:8px 0 8px 18px}#ibc-article-promo .ibc-promo-close{top:10px;right:10px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){#ibc-article-promo,#ibc-article-promo .ibc-promo-panel,#ibc-article-promo .ibc-promo-read{transition:none}}
