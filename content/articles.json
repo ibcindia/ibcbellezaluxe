@@ -5,9 +5,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Fashio",
+    "category": "Beauty",
     "categories": [
-      "Fashio",
       "Beauty"
     ],
     "hashtags": [
@@ -40,9 +39,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Fashio",
+    "category": "Beauty",
     "categories": [
-      "Fashio",
       "Beauty"
     ],
     "hashtags": [
@@ -84,9 +82,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Fashio",
+    "category": "Beauty",
     "categories": [
-      "Fashio",
       "Beauty"
     ],
     "hashtags": [
@@ -121,8 +118,7 @@
     "section": "cover",
     "category": "Beauty",
     "categories": [
-      "Beauty",
-      "Fashio"
+      "Beauty"
     ],
     "hashtags": [
       "#An #hiSingh #An #hiSinghOfficial #IBCBellezaLuxeDiva2026 #BellezaLuxeDiva #IBCBelleza #LuxeDiva2026 #OfficialConte #tant #BeautyPageant #OTTRealityShow #PageantQueen #Ri #ingDiva #A #piringActre #SupermodelInTheMaking #RunwayDream #Fa #hionIcon #MumbaiGirl #MadhyaPrade #hToMumbai #ModelLife #GlamourAndGrace #BeautyWithConfidence #DivaInTheMaking #VogueStyle #Fa #hionAndBeauty #DreamBig #Mi #IndiaVibe #PageantJourney #Fa #hionModel #ExplorePage #TrendingReel #In #taFa #hion"
@@ -942,13 +938,6 @@
     "type": "category",
     "name": "Health",
     "title": "Health",
-    "status": "published"
-  },
-  {
-    "id": "cat-fashio-80zf5ilqibd",
-    "type": "category",
-    "name": "Fashio",
-    "title": "Fashio",
     "status": "published"
   },
   {
