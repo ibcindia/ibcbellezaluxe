@@ -7,7 +7,8 @@
     "section": "cover",
     "category": "Beauty",
     "categories": [
-      "Beauty"
+      "Beauty",
+      "Fashio"
     ],
     "hashtags": [
       "#JyotiGautam #IBCBellezaLuxe #IBCBellezaLuxeDiva2026 #Diva2026 #IBCDiva #BeautyWithCreativity #BeautyEntrepreneur #SalonOwner #Fa #hionEntrepreneur #OutfitRentalBu #ine #MehndiArti #t #RangoliArti #t #Profe #ionalArti #t #WomenEntrepreneur #WomenInBu #IndianBeauty #BeautyPageant #PageantConte #tant #OTTRealityShow #WomenInFa #hion #CreativeWomen #PuneTalent #Conte #tantSpotlight #InternationalBroadca #tingCorporation"
@@ -26,7 +27,7 @@
     "listCat": "",
     "format": "html",
     "date": "2026-12-23T15:05:44.017Z",
-    "updatedAt": "2026-12-23T15:11:46.090Z",
+    "updatedAt": "2026-12-23T15:12:47.401Z",
     "socialCovers": {
       "portrait": "uploads/social-jyoti-gautam-a-young-entrepreneur-redefining-beauty-creativity-and-the-art-of-self-made-success-portrait-1798038710314.jpg",
       "square": "uploads/social-jyoti-gautam-a-young-entrepreneur-redefining-beauty-creativity-and-the-art-of-self-made-success-square-1798038712056.jpg",
@@ -944,6 +945,13 @@
     "type": "category",
     "name": "Beauty Pagea",
     "title": "Beauty Pagea",
+    "status": "published"
+  },
+  {
+    "id": "cat-fashio-631eknuuw4r",
+    "type": "category",
+    "name": "Fashio",
+    "title": "Fashio",
     "status": "published"
   }
 ]
