@@ -354,7 +354,7 @@
    backdrop.className='ibc-promo-backdrop';
    backdrop.innerHTML='<section class="ibc-promo-dialog" role="dialog" aria-modal="true" aria-labelledby="ibc-promo-title"><div class="ibc-promo-topline"></div><button class="ibc-promo-close" type="button" aria-label="Close article preview">×</button><div class="ibc-promo-grid"><div class="ibc-promo-visual"></div><div class="ibc-promo-copy"><p class="ibc-promo-kicker"></p><h2 class="ibc-promo-title" id="ibc-promo-title"></h2><p class="ibc-promo-excerpt"></p><ul class="ibc-promo-points"></ul><a class="ibc-promo-read">Read More <span aria-hidden="true">↗</span></a></div></div></section>';
    const visual=backdrop.querySelector('.ibc-promo-visual');
-   const imagePath=item.image?new URL(item.image,window.location.href).href:'';
+   const imagePath=item.image?new URL(/^(?:[a-z]+:)?\\/\\//i.test(item.image)||item.image.startsWith('/')?item.image:url(item.image),window.location.href).href:'';
    if(imagePath){const img=document.createElement('img');img.src=imagePath;img.alt=item.title||'Article featured image';img.loading='eager';visual.appendChild(img)}
    else{const fallback=document.createElement('div');fallback.className='ibc-promo-no-image';fallback.textContent='IBC BELLEZA LUXÉ';visual.appendChild(fallback)}
    backdrop.querySelector('.ibc-promo-kicker').textContent=[item.category||'The Luxé Edit',item.readTime].filter(Boolean).join(' · ');
