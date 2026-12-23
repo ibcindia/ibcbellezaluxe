@@ -586,6 +586,12 @@ function edit(a) {
   const pv = () => { const v = $('#im').value.trim(), i = $('#pv'); i.src = imgSrc(v); i.classList.toggle('hide', !v); };
   if (!page) { pv(); $('#im').oninput = pv; $('#ch').onclick = () => { $('#dlg').showModal(); run(null, () => media($('#dbody'), p => { $('#im').value = p; pv(); dirty = true; $('#dlg').close(); })); }; wireCoverTools(); }
   $('#main').oninput = () => dirty = true;
+  const updateCategorySelectionLabel = () => {
+    const count = document.querySelectorAll('.catChoice:checked').length;
+    const label = $('#categorySelectionLabel');
+    if (label) label.textContent = count ? count + ' categories selected' : 'Select categories';
+  };
+  document.querySelectorAll('.catChoice').forEach(choice => choice.addEventListener('change', updateCategorySelectionLabel));
   if (!page) {
     let slugManuallyEdited = !!cur.slug;
     $('#slug').addEventListener('input', () => { slugManuallyEdited = true; });
