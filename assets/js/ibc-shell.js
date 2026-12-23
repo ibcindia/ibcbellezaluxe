@@ -269,4 +269,123 @@
   pages.filter(item=>item.menu===true).forEach(item=>navSlot.appendChild(makeLink(item)));
   pages.filter(item=>item.footer===true).forEach(item=>footerSlot.appendChild(makeLink(item)));
  }).catch(error=>console.warn('IBC dynamic navigation could not load:',error));
+ // Editorial article preview: open a branded promo before navigating to the full story.
+ (function(){
+  const style=document.createElement('style');
+  style.id='ibc-article-promo-style';
+  style.textContent=`
+   .ibc-promo-backdrop{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:24px;background:rgba(5,15,12,.78);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+   .ibc-promo-backdrop.is-open{opacity:1;visibility:visible}
+   .ibc-promo-dialog{position:relative;width:min(980px,100%);max-height:min(88vh,760px);overflow:auto;background:#fbfaf7;color:#171916;border:1px solid rgba(198,165,106,.7);box-shadow:0 28px 90px rgba(0,0,0,.42);transform:translateY(18px) scale(.985);transition:transform .3s ease}
+   .ibc-promo-backdrop.is-open .ibc-promo-dialog{transform:translateY(0) scale(1)}
+   .ibc-promo-topline{height:5px;background:linear-gradient(90deg,#102c27,#c6a56a,#b77c79,#102c27)}
+   .ibc-promo-close{position:absolute;top:15px;right:15px;z-index:2;width:39px;height:39px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(16,44,39,.88);color:#fff;font-size:23px;line-height:1;cursor:pointer}
+   .ibc-promo-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);min-height:430px}
+   .ibc-promo-visual{position:relative;min-height:430px;background:#e8e4db}
+   .ibc-promo-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+   .ibc-promo-no-image{position:absolute;inset:0;display:grid;place-items:center;padding:30px;background:linear-gradient(145deg,#183b33,#0b211c);color:#e9d6ae;font:600 27px/1.2 Georgia,serif;text-align:center}
+   .ibc-promo-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,48px)}
+   .ibc-promo-kicker{margin:0 0 12px;color:#876637;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+   .ibc-promo-title{margin:0 0 14px;color:#102c27;font:600 clamp(27px,3.3vw,39px)/1.12 'Playfair Display',Georgia,serif}
+   .ibc-promo-excerpt{margin:0 0 18px;color:#66685f;font:14px/1.7 'DM Sans',Arial,sans-serif}
+   .ibc-promo-points{list-style:none;margin:0 0 25px;padding:0;display:grid;gap:12px}
+   .ibc-promo-points li{position:relative;padding:0 0 0 19px;color:#343a34;font:14px/1.55 'DM Sans',Arial,sans-serif}
+   .ibc-promo-points li:before{content:'';position:absolute;left:0;top:.58em;width:7px;height:7px;background:#c6a56a;transform:rotate(45deg)}
+   .ibc-promo-read{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:13px 21px;background:#102c27;color:#f8f1e5!important;border:1px solid #c6a56a;text-decoration:none!important;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;transition:background .2s ease,color .2s ease}
+   .ibc-promo-read:hover{background:#c6a56a;color:#102c27!important}
+   .ibc-promo-read span{font-size:17px;line-height:10px}
+   @media(max-width:700px){.ibc-promo-backdrop{padding:12px}.ibc-promo-dialog{max-height:92vh}.ibc-promo-grid{grid-template-columns:1fr}.ibc-promo-visual{min-height:0;aspect-ratio:16/9}.ibc-promo-copy{padding:25px 23px 28px}.ibc-promo-title{font-size:29px}.ibc-promo-excerpt{font-size:13px}.ibc-promo-points{gap:9px}.ibc-promo-points li{font-size:13px}}
+   @media(prefers-reduced-motion:reduce){.ibc-promo-backdrop,.ibc-promo-dialog,.ibc-promo-read{transition:none}}
+  `;
+  document.head.appendChild(style);
+  let articlesPromise=null,activeBackdrop=null,lastFocused=null;
+  const loadArticles=()=>{
+   if(!articlesPromise) articlesPromise=fetch(url('content/articles.json'),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Article data unavailable');return response.json()}).then(data=>Array.isArray(data)?data:[]);
+   return articlesPromise;
+  };
+  const resolveArticle=(anchor,items)=>{
+   const href=anchor.getAttribute('href')||'';
+   if(!href||href.startsWith('#'))return null;
+   let parsed;
+   try{parsed=new URL(href,window.location.href)}catch(e){return null}
+   if(parsed.origin!==window.location.origin)return null;
+   const id=parsed.searchParams.get('id');
+   if(id){const found=items.find(item=>String(item.id)===String(id));return found&&found.type!=='page'?found:null}
+   const parts=parsed.pathname.split('/').filter(Boolean);
+   if(parts[0]==='articles'&&parts.length>=2){
+    let slug=parts[1];
+    try{slug=decodeURIComponent(slug)}catch(e){}
+    const found=items.find(item=>item.slug===slug);
+    return found&&found.type!=='page'?found:null;
+   }
+   const found=items.find(item=>item.type!=='page'&&(item.link===href||item.link===parsed.pathname));
+   return found||null;
+  };
+  const textFromHtml=value=>{
+   const doc=new DOMParser().parseFromString(String(value||''),'text/html');
+   return (doc.body.textContent||'').replace(/\\s+/g,' ').trim();
+  };
+  const highlightPoints=item=>{
+   const doc=new DOMParser().parseFromString(String(item.body||''),'text/html');
+   let candidates=[...doc.querySelectorAll('h2,h3,h4,li')].map(node=>node.textContent.trim()).filter(Boolean);
+   if(candidates.length<2)candidates=[...doc.querySelectorAll('strong,b')].map(node=>node.textContent.trim()).filter(text=>text.length>18&&text.length<180);
+   const unique=[];
+   candidates.forEach(value=>{if(!unique.some(old=>old.toLowerCase()===value.toLowerCase())&&unique.length<5)unique.push(value)});
+   if(unique.length<3&&item.excerpt){
+    const sentences=String(item.excerpt).split(/(?<=[.!?])\\s+/).map(value=>value.trim()).filter(value=>value.length>35);
+    sentences.forEach(value=>{if(unique.length<4&&!unique.includes(value))unique.push(value)});
+   }
+   if(!unique.length&&item.excerpt)unique.push(item.excerpt);
+   return unique.slice(0,5);
+  };
+  const closePromo=()=>{
+   if(!activeBackdrop)return;
+   const backdrop=activeBackdrop;activeBackdrop=null;
+   document.removeEventListener('keydown',onKeydown);
+   backdrop.classList.remove('is-open');
+   document.body.style.overflow='';
+   setTimeout(()=>backdrop.remove(),320);
+   if(lastFocused&&lastFocused.isConnected)lastFocused.focus();
+  };
+  const onKeydown=event=>{if(event.key==='Escape')closePromo()};
+  const openPromo=(item,href)=>{
+   closePromo();lastFocused=document.activeElement;
+   const backdrop=document.createElement('div');
+   backdrop.className='ibc-promo-backdrop';
+   backdrop.innerHTML='<section class="ibc-promo-dialog" role="dialog" aria-modal="true" aria-labelledby="ibc-promo-title"><div class="ibc-promo-topline"></div><button class="ibc-promo-close" type="button" aria-label="Close article preview">×</button><div class="ibc-promo-grid"><div class="ibc-promo-visual"></div><div class="ibc-promo-copy"><p class="ibc-promo-kicker"></p><h2 class="ibc-promo-title" id="ibc-promo-title"></h2><p class="ibc-promo-excerpt"></p><ul class="ibc-promo-points"></ul><a class="ibc-promo-read">Read More <span aria-hidden="true">↗</span></a></div></div></section>';
+   const visual=backdrop.querySelector('.ibc-promo-visual');
+   const imagePath=item.image?new URL(item.image,window.location.href).href:'';
+   if(imagePath){const img=document.createElement('img');img.src=imagePath;img.alt=item.title||'Article featured image';img.loading='eager';visual.appendChild(img)}
+   else{const fallback=document.createElement('div');fallback.className='ibc-promo-no-image';fallback.textContent='IBC BELLEZA LUXÉ';visual.appendChild(fallback)}
+   backdrop.querySelector('.ibc-promo-kicker').textContent=[item.category||'The Luxé Edit',item.readTime].filter(Boolean).join(' · ');
+   backdrop.querySelector('.ibc-promo-title').textContent=item.title||'Untitled story';
+   backdrop.querySelector('.ibc-promo-excerpt').textContent=item.excerpt||textFromHtml(item.body).slice(0,230);
+   const list=backdrop.querySelector('.ibc-promo-points');
+   highlightPoints(item).forEach(point=>{const li=document.createElement('li');li.textContent=point;list.appendChild(li)});
+   if(!list.children.length)list.remove();
+   const read=backdrop.querySelector('.ibc-promo-read');read.href=href;read.addEventListener('click',closePromo);
+   backdrop.querySelector('.ibc-promo-close').addEventListener('click',closePromo);
+   backdrop.addEventListener('click',event=>{if(event.target===backdrop)closePromo()});
+   document.body.appendChild(backdrop);activeBackdrop=backdrop;
+   document.body.style.overflow='hidden';document.addEventListener('keydown',onKeydown);
+   requestAnimationFrame(()=>{backdrop.classList.add('is-open');backdrop.querySelector('.ibc-promo-close').focus()});
+  };
+  document.addEventListener('click',async event=>{
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const anchor=event.target.closest&&event.target.closest('a[href]');
+   if(!anchor||anchor.target==='_blank'||anchor.hasAttribute('download'))return;
+   let parsed;try{parsed=new URL(anchor.href,window.location.href)}catch(e){return}
+   if(parsed.origin!==window.location.origin)return;
+   const isArticle=parsed.searchParams.has('id')||parsed.pathname.split('/').filter(Boolean)[0]==='articles';
+   if(!isArticle)return;
+   try{
+    const items=await loadArticles();
+    const item=resolveArticle(anchor,items);
+    if(!item)return;
+    event.preventDefault();
+    openPromo(item,anchor.href);
+   }catch(error){console.warn('IBC article preview could not load:',error)}
+  });
+ })();
+
 })();
