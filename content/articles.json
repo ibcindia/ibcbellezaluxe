@@ -5,10 +5,8 @@
     "type": "post",
     "status": "published",
     "section": "cover",
-    "category": "Fashio",
-    "categories": [
-      "Fashio"
-    ],
+    "category": "",
+    "categories": [],
     "hashtags": [
       "#JyotiGautam #IBCBellezaLuxe #IBCBellezaLuxeDiva2026 #Diva2026 #IBCDiva #BeautyWithCreativity #BeautyEntrepreneur #SalonOwner #Fa #hionEntrepreneur #OutfitRentalBu #ine #MehndiArti #t #RangoliArti #t #Profe #ionalArti #t #WomenEntrepreneur #WomenInBu #IndianBeauty #BeautyPageant #PageantConte #tant #OTTRealityShow #WomenInFa #hion #CreativeWomen #PuneTalent #Conte #tantSpotlight #InternationalBroadca #tingCorporation"
     ],
@@ -944,13 +942,6 @@
     "type": "category",
     "name": "Beauty Pagea",
     "title": "Beauty Pagea",
-    "status": "published"
-  },
-  {
-    "id": "cat-fashio-631eknuuw4r",
-    "type": "category",
-    "name": "Fashio",
-    "title": "Fashio",
     "status": "published"
   }
 ]
