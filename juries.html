@@ -14,7 +14,7 @@
 .directory-head{text-align:center;margin:8px auto 36px}
 .kicker{color:#a2824a;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
 .directory-head h1{font:600 clamp(42px,6vw,68px)/1 "Cormorant Garamond",Georgia,serif;color:#173b31;margin:14px 0}
-.directory-head p{font-size:13px;line-height:1.8;color:#73766e;margin:0}
+.directory-head p{font-size:13px;line-height:1.8;color:#73766e;margin:0}.team-progress{max-width:520px;margin:22px auto 0;text-align:left}.team-progress-meta{display:flex;justify-content:space-between;margin-bottom:7px;color:#66736b;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.team-progress-meta strong{color:#17372f;font-variant-numeric:tabular-nums}.team-progress-track{height:8px;background:#e7e2d7;border-radius:20px;overflow:hidden}.team-progress-track span{display:block;height:100%;background:linear-gradient(90deg,#9b7a43,#c8a96b);border-radius:20px;transition:width .4s}
 .jury-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .jury-tile{display:block;position:relative;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(145deg,#173b31,#091e1a);text-decoration:none;color:#fff;isolation:isolate}
 .jury-tile:before{content:"";position:absolute;inset:12px;border:1px solid #c7a66c88;z-index:2;pointer-events:none}
@@ -40,7 +40,7 @@
 </head>
 <body>
 <main class="directory">
-<header class="directory-head"><div class="kicker">IBC Belleza Luxé Diva 2026</div><h1>Jury Directory</h1><p>Meet the people behind the perspective.</p></header>
+<header class="directory-head"><div class="kicker">IBC Belleza Luxé Diva 2026</div><h1>Jury Directory</h1><p>Meet the people behind the perspective.</p><div class="team-progress" aria-label="Jury team progress"><div class="team-progress-meta"><span>Jury Strength</span><strong id="juryProgressCount">3 / 4</strong></div><div class="team-progress-track"><span id="juryProgressFill" style="width:75%"></span></div></div></header>
 <section class="jury-grid" aria-label="Jury members">
 <a class="jury-tile" href="jury.html?slug=neel-singh" aria-label="View Neel Singh's jury profile"><img src="assets/images/neel-singh.webp" alt="Neel Singh" loading="eager"><div class="jury-name"><strong>Neel Singh</strong><span>Celebrity Jury &amp; Mentor</span></div></a>
 <a class="jury-tile" href="mohit-jaimani-aggarwal.html" aria-label="Mohit Jaimani Aggarwal — Celebrity Jury"><img src="assets/images/Mohit Jaimani Aggarwal.png" alt="Mohit Jaimani Aggarwal" loading="lazy"><div class="jury-name"><strong>Mohit Jaimani Aggarwal</strong><span>Celebrity Jury · Grooming &amp; Transformation Mentor</span></div></a>
@@ -50,5 +50,5 @@
 </section></main>
 <div id="shutter" aria-hidden="true"></div>
 <script>document.querySelectorAll(".jury-tile").forEach(function(card){card.addEventListener("click",function(e){e.preventDefault();var shutter=document.getElementById("shutter");shutter.classList.add("active");var target=card.href;window.setTimeout(function(){window.location.href=target},800)})});</script>
-<script src="assets/js/ibc-shell.js" data-root="" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>(async function(){try{const sb=supabase.createClient("https://xjecjmmdapavymbwagsv.supabase.co","sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx");const {count,error}=await sb.from("diva_team_members").select("id",{count:"exact",head:true}).eq("member_type","jury").eq("active",true);if(error)throw error;const n=Number(count||0);document.getElementById("juryProgressCount").textContent=n+" / 4";document.getElementById("juryProgressFill").style.width=Math.min(100,n/4*100)+"%"}catch(e){console.warn("Jury progress unavailable",e)}})();</script><script src="assets/js/ibc-shell.js" data-root="" defer></script>
 </body></html>
