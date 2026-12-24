@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IBC Belleza Luxé — Referral & Contribution Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#102c27;--green2:#1b4038;--gold:#c6a56a;--paper:#f7f5ef;--ink:#18221e;--muted:#73766e;--line:#e5e0d6;--red:#9b3932}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Instrument Sans",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--green);color:#f6edda;padding:17px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font:700 25px "Cormorant Garamond",serif;letter-spacing:.04em}.top a{color:#e4c98e;text-decoration:none}.wrap{max-width:1200px;margin:28px auto;padding:0 18px 70px}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}h1{font:700 38px/1.1 "Cormorant Garamond",serif;color:var(--green);margin:0}h2{font:700 27px "Cormorant Garamond",serif;color:var(--green);margin:0 0 12px}.muted,.note{color:var(--muted);font-size:12px}.panel{background:#fff;border:1px solid var(--line);padding:20px;margin:16px 0;border-radius:5px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);padding:16px}.stat b{display:block;font:700 30px "Cormorant Garamond",serif;color:var(--green)}.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin:10px 0}.field label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 5px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9d4c9;padding:10px;background:#fff;border-radius:3px;color:var(--ink)}textarea{resize:vertical}.btn{border:1px solid var(--green);background:var(--green);color:white;padding:10px 15px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.btn.gold{background:var(--gold);border-color:var(--gold);color:#102c27}.btn.ghost{background:#fff;color:var(--green)}.btn.red{background:#fff;color:var(--red);border-color:#d8b5b1}.btn:disabled{opacity:.55;cursor:wait}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#fff;border:1px solid var(--line);padding:10px 14px;color:var(--green)}.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}.tab{display:none}.tab.active{display:block}.tablewrap{overflow:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:650px;background:#fff}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}th{background:#f3f0e8;color:#526057;text-transform:uppercase;letter-spacing:.07em;font-size:10px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 8px;background:#f0e9d9;color:#735a2d;border-radius:30px;font-size:10px}.radio-list{display:flex;gap:10px;flex-wrap:wrap}.radio-list label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:9px 12px;margin:0;background:#fff;font-size:12px}.radio-list input{width:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hide{display:none!important}.status{padding:10px 0;color:var(--green);font-size:12px;min-height:20px}.bar{height:9px;background:#e9e4d9;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9e7b42,#c6a56a);width:0;transition:width .3s}.rank{font-weight:700;color:#8b6b35}.score{font-variant-numeric:tabular-nums;font-weight:700}.small-actions{display:flex;gap:6px;flex-wrap:wrap}.small-actions button{padding:6px 9px;font-size:10px}.login{max-width:450px;margin:10vh auto}.login input{width:100%;padding:11px;border:1px solid var(--line)}.hint{background:#f7f3e9;border-left:3px solid var(--gold);padding:11px 13px;font-size:12px;color:#5c625a}.recommend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:160px;overflow:auto;border:1px solid var(--line);padding:10px}.recommend-list label{display:flex;align-items:center;gap:7px;font-size:12px}.recommend-list input{width:auto}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.two{grid-template-columns:1fr}.wrap{padding-left:12px;padding-right:12px}.panel{padding:15px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">IBC BELLEZA LUXÉ <span style="color:var(--gold)">/ ADMIN</span></div><div><a href="admin-contestant-gallery.html">← Gallery Upload Manager</a> &nbsp;·&nbsp; <a href="admin.html">Main Admin</a> <button class="btn ghost" id="signOut" style="margin-left:10px">Sign Out</button></div></header>
+<main class="wrap">
+<section id="login" class="panel login"><h1>Referral & Contribution Manager</h1><p class="muted">Sign in with the authorised IBC administrator email.</p><button class="btn gold" id="loginBtn">Send secure login link</button><div class="status" id="loginStatus"></div></section>
+<section id="app" class="hide">
+<div class="head"><div><h1>Referral & Contribution Management</h1><p class="muted">Contestant attribution · Team recommendations · Contribution ranking</p></div><button class="btn ghost" id="reload">Refresh Data</button></div>
+<div class="stats"><div class="stat"><b id="contestantCount">0</b><span>Contestants</span></div><div class="stat"><b id="juryCount">0 / 4</b><span>Jury positions</span></div><div class="stat"><b id="choreoCount">0 / 12</b><span>Choreographers</span></div><div class="stat"><b id="referralCount">0</b><span>Referral links</span></div></div>
+<div class="tabs"><button class="active" data-tab="contestants">Contestant Referrals & Editing</button><button data-tab="contributions">Contribution Register</button><button data-tab="team">Team Directory</button><button data-tab="ranking">IBC Rankings</button></div>
+<section class="tab active" id="tab-contestants">
+<div class="panel"><h2>Edit Contestant & Set Refer By</h2><p class="note">Select an existing contestant to edit the profile and record their direct referrer. You can also record additional recommendations.</p>
+<div class="field"><label>Select Contestant</label><select id="contestantSelect"><option value="">Choose contestant…</option></select></div>
+<div id="contestantEditor" class="hide">
+<div class="grid2"><div class="field"><label>Contestant Name</label><input id="cName" maxlength="120"></div><div class="field"><label>Category</label><select id="cCategory"><option>Miss</option><option>Miss+</option><option>Mrs</option><option>Other</option></select></div></div>
+<div class="field"><label>Short Description</label><textarea id="cDescription" rows="3" maxlength="700"></textarea></div>
+<div class="field"><label>Refer By — Select one</label><div class="radio-list" id="referRadios">
+<label><input type="radio" name="referType" value="team_ibc"> Team IBC</label>
+<label><input type="radio" name="referType" value="supreme_jury"> Supreme Jury</label>
+<label><input type="radio" name="referType" value="jury"> Jury</label>
+<label><input type="radio" name="referType" value="choreographer"> Choreographer</label>
+</div></div>
+<div class="field"><label>Referred By Name</label><select id="referName" disabled><option value="">Select Refer By type first</option></select></div>
+<div class="field"><label>Additional Recommended By (optional)</label><div id="recommendBy" class="recommend-list"></div><p class="note">Select every other person who recommended or supported this contestant. These are stored separately from the direct “Refer By” entry.</p></div>
+<button class="btn gold" id="saveContestant">Save Contestant & Referral Details</button><span class="status" id="contestantStatus"></span>
+</div></div>
+<div class="panel"><h2>Current Contestant Referral Summary</h2><div class="tablewrap"><table><thead><tr><th>Contestant</th><th>Category</th><th>Direct Refer By</th><th>Additional Recommendations</th><th>Action</th></tr></thead><tbody id="contestantRows"></tbody></table></div></div>
+</section>
+<section class="tab" id="tab-contributions">
+<div class="panel"><h2>Record a Team Contribution</h2><p class="note">Use this register when Supreme Jury recommends a Jury member, Choreographer or Contestant; a Jury member recommends a Choreographer or Contestant; or a Choreographer recommends a Contestant.</p>
+<div class="two"><div>
+<div class="field"><label>Recommended By — Source Type</label><select id="sourceType"><option value="supreme_jury">Supreme Jury</option><option value="jury">Jury</option><option value="choreographer">Choreographer</option><option value="team_ibc">Team IBC</option></select></div>
+<div class="field"><label>Source Name</label><select id="sourceMember"></select></div>
+</div><div>
+<div class="field"><label>Recommended Person / Contestant Type</label><select id="targetType"><option value="contestant">Contestant</option><option value="jury">Jury</option><option value="choreographer">Choreographer</option></select></div>
+<div class="field"><label>Recommended Person / Contestant</label><select id="targetItem"></select></div>
+</div></div>
+<div class="field"><label>Notes (optional)</label><textarea id="linkNotes" rows="2" placeholder="Add context about this recommendation or contribution"></textarea></div>
+<button class="btn gold" id="saveLink">Save Contribution Record</button><span class="status" id="linkStatus"></span>
+</div>
+<div class="panel"><h2>Recent Contribution Records</h2><div class="tablewrap"><table><thead><tr><th>Recommended By</th><th>Contribution</th><th>Relationship</th><th>Date</th><th>Action</th></tr></thead><tbody id="linkRows"></tbody></table></div></div>
+</section>
+<section class="tab" id="tab-team">
+<div class="panel"><h2>Add / Edit Team Member</h2><p class="note">Add future choreographers or update Jury and Supreme Jury directory entries. New choreographers appear in the referral dropdown and the public Choreography Team list.</p>
+<input type="hidden" id="memberId">
+<div class="grid2"><div class="field"><label>Team Role</label><select id="memberType"><option value="choreographer">Choreographer</option><option value="jury">Jury</option><option value="supreme_jury">Supreme Jury</option></select></div><div class="field"><label>Full Name</label><input id="memberName" maxlength="120" placeholder="Enter full name"></div>
+<div class="field"><label>Photo URL (optional)</label><input id="memberPhoto" placeholder="https://… or assets/images/name.png"></div><div class="field"><label>Manual Contribution Score (0–100)</label><input id="memberScore" type="number" min="0" max="100" step="1" value="0"></div></div>
+<div class="field"><label>Performance / Coordination Notes</label><textarea id="memberNotes" rows="2" placeholder="Record work quality, coordination, reliability and support"></textarea></div>
+<button class="btn gold" id="saveMember">Save Team Member</button> <button class="btn ghost" id="cancelMember">Clear</button><span class="status" id="memberStatus"></span>
+</div>
+<div class="panel"><h2>Current Team Directory</h2><div class="tablewrap"><table><thead><tr><th>Role</th><th>Name</th><th>Status</th><th>Manual Score</th><th>Action</th></tr></thead><tbody id="memberRows"></tbody></table></div></div>
+</section>
+<section class="tab" id="tab-ranking">
+<div class="panel"><h2>IBC Contribution Ranking</h2><p class="hint">Ranking is calculated separately for Supreme Jury, Jury and Choreographers. The score uses recorded direct contestant referrals (40%), additional contestant recommendations (20%), Jury / Choreographer recruitment (20%) and the administrator’s documented performance score (20%). As new records are added, ranks recalculate automatically.</p>
+<div id="rankingTables"></div><p class="note">This ranking is evidence-based only to the extent that referral and performance records have been entered. No unrecorded work is assumed.</p></div>
+</section>
+<div class="status" id="globalStatus"></div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+const URL='https://xjecjmmdapavymbwagsv.supabase.co',KEY='sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx',ADMIN='ibcindiaceo@gmail.com';
+const sb=supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let contestants=[],members=[],links=[],selectedContestant=null;
+const typeLabel=t=>({team_ibc:'Team IBC',supreme_jury:'Supreme Jury',jury:'Jury',choreographer:'Choreographer'}[t]||t);
+const roleLabel=t=>({supreme_jury:'Supreme Jury',jury:'Jury',choreographer:'Choreographer'}[t]||t);
+function say(id,msg){$(id).textContent=msg}
+function setTab(name){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name))}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+async function auth(){const {data}=await sb.auth.getSession();const ok=data.session&&String(data.session.user.email||'').toLowerCase()===ADMIN;$('login').classList.toggle('hide',!!ok);$('app').classList.toggle('hide',!ok);if(ok)await loadAll()}
+$('loginBtn').onclick=async()=>{say('loginStatus','Sending secure sign-in link…');const {error}=await sb.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:location.href}});say('loginStatus',error?error.message:'Sign-in link sent. Open it in this browser, then refresh this page.')};
+sb.auth.onAuthStateChange(()=>setTimeout(auth,0));
+$('signOut').onclick=async()=>{await sb.auth.signOut();auth()};
+$('reload').onclick=loadAll;
+async function loadAll(){
+say('globalStatus','Loading IBC referral records…');
+const [c,m,l]=await Promise.all([
+sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug,short_description,created_at').order('created_at',{ascending:false}),
+sb.from('diva_team_members').select('*').order('member_type').order('display_order').order('full_name'),
+sb.from('diva_referral_links').select('*').order('created_at',{ascending:false})
+]);
+for(const x of [c,m,l])if(x.error){say('globalStatus',x.error.message);return}
+contestants=c.data||[];members=m.data||[];links=l.data||[];
+renderAll();say('globalStatus','Data refreshed successfully.');
+}
+function getMember(id){return members.find(m=>m.id===id)}
+function memberName(id){return getMember(id)?.full_name||'Unknown / archived member'}
+function directLink(cid){return links.find(x=>x.target_type==='contestant'&&x.target_contestant_id===cid&&x.relationship_kind==='direct')}
+function recommendedLinks(cid){return links.filter(x=>x.target_type==='contestant'&&x.target_contestant_id===cid&&x.relationship_kind==='recommended')}
+function sourceText(x){return x.source_type==='team_ibc'?'Team IBC':(x.source_label||memberName(x.source_member_id))}
+function fillMemberSelect(sel,type,includeTeam=false){
+const options=members.filter(m=>m.active&&(!type||m.member_type===type)).map(m=>'<option value="'+m.id+'">'+esc(m.full_name)+'</option>').join('');
+sel.innerHTML=(includeTeam?'<option value="team_ibc">Team IBC</option>':'')+options;
+}
+function renderAll(){
+$('contestantCount').textContent=contestants.length;$('juryCount').textContent=members.filter(m=>m.active&&m.member_type==='jury').length+' / 4';$('choreoCount').textContent=members.filter(m=>m.active&&m.member_type==='choreographer').length+' / 12';$('referralCount').textContent=links.length;
+$('contestantSelect').innerHTML='<option value="">Choose contestant…</option>'+contestants.map(c=>'<option value="'+c.id+'">'+esc(c.contestant_name)+' · '+esc(c.category)+'</option>').join('');
+$('contestantRows').innerHTML=contestants.map(c=>{const d=directLink(c.id),r=recommendedLinks(c.id);return '<tr><td>'+esc(c.contestant_name)+'</td><td>'+esc(c.category)+'</td><td>'+esc(d?sourceText(d):'Not recorded')+'</td><td>'+esc(r.map(sourceText).join(', ')||'—')+'</td><td><button class="btn ghost" data-edit-contestant="'+c.id+'">Edit</button></td></tr>'}).join('')||'<tr><td colspan="5">No contestants found.</td></tr>';
+$('memberRows').innerHTML=members.map(m=>'<tr><td>'+esc(roleLabel(m.member_type))+'</td><td>'+esc(m.full_name)+'</td><td><span class="pill">'+(m.active?'Active':'Inactive')+'</span></td><td>'+Number(m.manual_score||0)+'/100</td><td><div class="small-actions"><button class="btn ghost" data-edit-member="'+m.id+'">Edit</button><button class="btn '+(m.active?'red':'gold')+'" data-toggle-member="'+m.id+'">'+(m.active?'Deactivate':'Activate')+'</button></div></td></tr>').join('');
+renderContributionRows();renderRankings();renderRecommendList();refreshSourceAndTarget();
+}
+function renderRecommendList(){
+$('recommendBy').innerHTML=members.filter(m=>m.active).map(m=>'<label><input type="checkbox" value="'+m.id+'" class="recommend-checkbox"> '+esc(roleLabel(m.member_type)+': '+m.full_name)+'</label>').join('')||'<span class="note">No team members yet.</span>';
+}
+function openContestant(id){
+const c=contestants.find(x=>x.id===id);if(!c)return;selectedContestant=c;
+$('contestantEditor').classList.remove('hide');$('cName').value=c.contestant_name||'';$('cCategory').value=c.category||'Miss';$('cDescription').value=c.short_description||'';
+const d=directLink(id);const radio=document.querySelector('input[name="referType"][value="'+(d?.source_type||'')+'"]');document.querySelectorAll('input[name="referType"]').forEach(x=>x.checked=false);if(radio)radio.checked=true;
+updateReferDropdown(d?.source_type||'',d?.source_member_id||'team_ibc');
+const rec= new Set(recommendedLinks(id).map(x=>x.source_member_id));document.querySelectorAll('.recommend-checkbox').forEach(x=>x.checked=rec.has(x.value));
+say('contestantStatus','Editing '+c.contestant_name);
+}
+function updateReferDropdown(type,selected){
+const sel=$('referName');sel.disabled=!type;let opts='';
+if(type==='team_ibc')opts='<option value="team_ibc">Team IBC</option>';
+else if(type==='supreme_jury'||type==='jury'||type==='choreographer')opts=members.filter(m=>m.active&&m.member_type===type).map(m=>'<option value="'+m.id+'">'+esc(m.full_name)+'</option>').join('');
+sel.innerHTML=opts||'<option value="">No active names available</option>';if(selected&&[...sel.options].some(o=>o.value===selected))sel.value=selected;
+}
+document.querySelectorAll('input[name="referType"]').forEach(r=>r.addEventListener('change',()=>updateReferDropdown(r.value,'')));
+$('contestantSelect').onchange=()=>{if($('contestantSelect').value)openContestant($('contestantSelect').value);else $('contestantEditor').classList.add('hide')};
+$('contestantRows').onclick=e=>{const b=e.target.closest('[data-edit-contestant]');if(b){$('contestantSelect').value=b.dataset.editContestant;openContestant(b.dataset.editContestant);$('contestantEditor').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('saveContestant').onclick=async()=>{
+if(!selectedContestant)return;const name=$('cName').value.trim();if(name.length<2)return say('contestantStatus','Enter a valid contestant name.');
+const type=document.querySelector('input[name="referType"]:checked')?.value||null;const sourceId=$('referName').value;
+if(type&&!sourceId)return say('contestantStatus','Select the referring person.');
+$('saveContestant').disabled=true;say('contestantStatus','Saving contestant details…');
+try{
+const up=await sb.from('contestant_gallery').update({contestant_name:name,category:$('cCategory').value,short_description:$('cDescription').value.trim()}).eq('id',selectedContestant.id);if(up.error)throw up.error;
+const del=await sb.from('diva_referral_links').delete().eq('target_type','contestant').eq('target_contestant_id',selectedContestant.id).eq('relationship_kind','direct');if(del.error)throw del.error;
+if(type){const m=type==='team_ibc'?null:getMember(sourceId);const ins=await sb.from('diva_referral_links').insert({source_type:type,source_member_id:m?.id||null,source_label:type==='team_ibc'?'Team IBC':m.full_name,target_type:'contestant',target_contestant_id:selectedContestant.id,relationship_kind:'direct'});if(ins.error)throw ins.error}
+const selected=[...document.querySelectorAll('.recommend-checkbox:checked')].map(x=>x.value);
+const delRec=await sb.from('diva_referral_links').delete().eq('target_type','contestant').eq('target_contestant_id',selectedContestant.id).eq('relationship_kind','recommended');if(delRec.error)throw delRec.error;
+if(selected.length){const rows=selected.map(id=>{const m=getMember(id);return {source_type:m.member_type,source_member_id:m.id,source_label:m.full_name,target_type:'contestant',target_contestant_id:selectedContestant.id,relationship_kind:'recommended'}});const ins=await sb.from('diva_referral_links').insert(rows);if(ins.error)throw ins.error}
+say('contestantStatus','Saved successfully.');await loadAll();$('contestantSelect').value=selectedContestant.id;
+}catch(e){say('contestantStatus','Save failed: '+e.message)}finally{$('saveContestant').disabled=false}
+};
+function refreshSourceAndTarget(){
+const st=$('sourceType').value;fillMemberSelect($('sourceMember'),st,st==='team_ibc');$('sourceMember').disabled=st==='team_ibc';if(st==='team_ibc')$('sourceMember').innerHTML='<option value="team_ibc">Team IBC</option>';
+refreshTarget();
+}
+function refreshTarget(){
+const t=$('targetType').value;let arr=t==='contestant'?contestants:members.filter(m=>m.active&&m.member_type===t);
+$('targetItem').innerHTML=arr.map(x=>'<option value="'+x.id+'">'+esc(t==='contestant'?x.contestant_name:x.full_name)+'</option>').join('')||'<option value="">No options available</option>';
+}
+$('sourceType').onchange=refreshSourceAndTarget;$('targetType').onchange=refreshTarget;
+$('saveLink').onclick=async()=>{
+const st=$('sourceType').value,sm=$('sourceMember').value,tt=$('targetType').value,tid=$('targetItem').value;if(!tid)return say('linkStatus','Select a target.');
+const m=st==='team_ibc'?null:getMember(sm);if(st!=='team_ibc'&&!m)return say('linkStatus','Select a source member.');
+const payload={source_type:st,source_member_id:m?.id||null,source_label:st==='team_ibc'?'Team IBC':m.full_name,target_type:tt,target_member_id:tt==='contestant'?null:tid,target_contestant_id:tt==='contestant'?tid:null,relationship_kind:'recommended',notes:$('linkNotes').value.trim()};
+const b=$('saveLink');b.disabled=true;say('linkStatus','Saving contribution…');
+const {error}=await sb.from('diva_referral_links').insert(payload);b.disabled=false;if(error)return say('linkStatus',error.message);
+$('linkNotes').value='';say('linkStatus','Contribution record saved.');await loadAll();
+};
+function renderContributionRows(){
+$('linkRows').innerHTML=links.slice(0,100).map(x=>{const target=x.target_type==='contestant'?contestants.find(c=>c.id===x.target_contestant_id)?.contestant_name:memberName(x.target_member_id);return '<tr><td>'+esc(sourceText(x))+'</td><td>'+esc(roleLabel(x.target_type)+' · '+(target||'Removed record'))+'</td><td><span class="pill">'+esc(x.relationship_kind)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('en-IN')+'</td><td><button class="btn red" data-delete-link="'+x.id+'">Delete</button></td></tr>'}).join('')||'<tr><td colspan="5">No contribution records have been entered.</td></tr>';
+}
+$('linkRows').onclick=async e=>{const b=e.target.closest('[data-delete-link]');if(!b||!confirm('Delete this contribution record?'))return;const {error}=await sb.from('diva_referral_links').delete().eq('id',b.dataset.deleteLink);if(error)return say('linkStatus',error.message);await loadAll()};
+$('saveMember').onclick=async()=>{
+const id=$('memberId').value,type=$('memberType').value,name=$('memberName').value.trim();if(name.length<2)return say('memberStatus','Enter a valid full name.');
+const payload={member_type:type,full_name:name,photo_url:$('memberPhoto').value.trim()||null,manual_score:Number($('memberScore').value||0),performance_notes:$('memberNotes').value.trim(),updated_at:new Date().toISOString()};
+const res=id?await sb.from('diva_team_members').update(payload).eq('id',id):await sb.from('diva_team_members').insert(payload);
+if(res.error)return say('memberStatus',res.error.message);say('memberStatus','Team member saved.');clearMember();await loadAll();
+};
+function clearMember(){$('memberId').value='';$('memberName').value='';$('memberPhoto').value='';$('memberScore').value='0';$('memberNotes').value=''}
+$('cancelMember').onclick=clearMember;
+$('memberRows').onclick=async e=>{
+const edit=e.target.closest('[data-edit-member]'),toggle=e.target.closest('[data-toggle-member]');
+if(edit){const m=getMember(edit.dataset.editMember);$('memberId').value=m.id;$('memberType').value=m.member_type;$('memberName').value=m.full_name;$('memberPhoto').value=m.photo_url||'';$('memberScore').value=m.manual_score||0;$('memberNotes').value=m.performance_notes||'';$('memberName').scrollIntoView({behavior:'smooth',block:'center'})}
+if(toggle){const m=getMember(toggle.dataset.toggleMember);const {error}=await sb.from('diva_team_members').update({active:!m.active,updated_at:new Date().toISOString()}).eq('id',m.id);if(error)return say('memberStatus',error.message);await loadAll()}
+};
+function renderRankings(){
+const groups=['supreme_jury','jury','choreographer'];let out='';
+for(const type of groups){
+const arr=members.filter(m=>m.member_type===type);
+const metrics=arr.map(m=>{const mine=links.filter(x=>x.source_member_id===m.id);return {m,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommendedContestants:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruited:mine.filter(x=>x.target_type!=='contestant').length}});
+const maxD=Math.max(1,...metrics.map(x=>x.direct)),maxR=Math.max(1,...metrics.map(x=>x.recommendedContestants)),maxM=Math.max(1,...metrics.map(x=>x.recruited));
+const sorted=metrics.map(x=>({...x,score:40*x.direct/maxD+20*x.recommendedContestants/maxR+20*x.recruited/maxM+20*(Number(x.m.manual_score)||0)/100})).sort((a,b)=>b.score-a.score);
+out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Direct Contestants</th><th>Recommended Contestants</th><th>Team Members Referred</th><th>Manual Score</th><th>Contribution Score</th></tr></thead><tbody>';
+out+=sorted.map((x,i)=>'<tr><td class="rank">#'+(i+1)+'</td><td>'+esc(x.m.full_name)+'</td><td>'+x.direct+'</td><td>'+x.recommendedContestants+'</td><td>'+x.recruited+'</td><td>'+Number(x.m.manual_score||0)+'/100</td><td class="score">'+x.score.toFixed(1)+'/100</td></tr>').join('')||'<tr><td colspan="7">No team members yet.</td></tr>';
+out+='</tbody></table></div>';
+}
+$('rankingTables').innerHTML=out;
+}
+$('contestantSelect').onchange=$('contestantSelect').onchange;
+auth();
+})();
+</script>
+</body></html>
