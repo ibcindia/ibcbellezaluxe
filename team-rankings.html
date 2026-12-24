@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the verified contribution rankings of the Supreme Jury, Jury and Choreography Team at IBC Belleza Luxé Diva 2026.">
+<meta name="theme-color" content="#102c27">
+<title>Team Rankings | IBC Belleza Luxé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/ibc-shell.css">
+<style>
+:root{--deep:#102c27;--green:#1d4037;--gold:#c6a56a;--paper:#f7f5ef;--ink:#202a25;--muted:#70766f;--line:#e7e1d5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "DM Sans",Arial,sans-serif}
+.hero{background:linear-gradient(125deg,#0c211d,#173d33 65%,#244b3d);color:#f8f0df;padding:70px 22px 62px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#dfc58f}
+h1{font:600 clamp(38px,6vw,66px)/1.08 "Playfair Display",Georgia,serif;margin:13px 0;color:#fff}
+.hero p{max-width:700px;margin:0 auto;color:#e2ddcf;font-size:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:38px 20px 80px}
+.intro{max-width:780px;margin:0 auto 30px;text-align:center;color:var(--muted);font-size:13px}
+.section{margin:30px 0 38px;background:#fff;border:1px solid var(--line);padding:24px;border-radius:3px;box-shadow:0 8px 28px rgba(30,38,31,.035)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:16px}
+h2{font:600 29px/1.2 "Playfair Display",Georgia,serif;color:var(--deep);margin:0}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#987744}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #eee9df;font-size:12px}th{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#777d74;background:#faf9f5}tbody tr:last-child td{border-bottom:0}.rank{font:600 18px "Playfair Display",Georgia,serif;color:#9b7840}.name{font-weight:700;color:#20362e}.score{font-weight:700;color:#87672f;font-variant-numeric:tabular-nums}.pending{padding:18px;background:#f8f5ed;border-left:3px solid var(--gold);font-size:13px;color:#666b63}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.metric{background:#f8f6f0;padding:14px}.metric b{display:block;color:var(--deep);font:600 24px "Playfair Display",Georgia,serif}.metric span{font-size:10px;color:var(--muted)}
+.status{text-align:center;color:var(--muted);font-size:12px;min-height:22px;margin:16px 0}.footnote{font-size:11px;color:var(--muted);margin:16px 0 0}
+@media(max-width:680px){.hero{padding:52px 18px 46px}.wrap{padding:25px 12px 60px}.section{padding:16px}.method{grid-template-columns:repeat(2,1fr)}h2{font-size:25px}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="eyebrow">IBC Belleza Luxé · Diva 2026</div><h1>Team Contribution Rankings</h1><p>Recognising commitment, recommendations and meaningful contributions across the Supreme Jury, Jury and Choreography Team.</p></section>
+<main class="wrap">
+<p class="intro">Rankings are calculated from contribution records maintained by IBC. Each category is ranked independently, so members are compared only with others serving in the same role.</p>
+<div id="rankingContent"><p class="status">Loading verified contribution records…</p></div>
+<p class="status" id="loadStatus" aria-live="polite"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+const sb=supabase.createClient('https://xjecjmmdapavymbwagsv.supabase.co','sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx');
+const roles=[['supreme_jury','Supreme Jury'],['jury','Jury'],['choreographer','Choreographers']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+const root=document.getElementById('rankingContent'),status=document.getElementById('loadStatus');
+const [m,l]=await Promise.all([
+sb.from('diva_team_members').select('id,member_type,full_name,active,manual_score').eq('active',true).order('display_order').order('full_name'),
+sb.from('diva_referral_links').select('source_member_id,target_type,relationship_kind')
+]);
+if(m.error||l.error){root.innerHTML='<div class="pending">The public ranking is temporarily unavailable. Please revisit shortly.</div>';status.textContent='';return}
+const members=m.data||[],links=l.data||[];
+let html='';
+for(const [type,label] of roles){
+const group=members.filter(x=>x.member_type===type);
+const metrics=group.map(member=>{
+const mine=links.filter(x=>x.source_member_id===member.id);
+return {member,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommended:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruited:mine.filter(x=>x.target_type!=='contestant').length};
+});
+const hasEvidence=metrics.some(x=>x.direct||x.recommended||x.recruited||Number(x.member.manual_score)>0);
+html+='<section class="section"><div class="section-head"><div><div class="kicker">Diva 2026 · Contribution table</div><h2>'+label+'</h2></div><span class="kicker">'+group.length+' active member'+(group.length===1?'':'s')+'</span></div>';
+if(!hasEvidence){html+='<div class="pending">Ranking will be published here once verified referrals and contribution scores have been entered. No positions are assigned without recorded contribution evidence.</div>';}
+else{
+const maxD=Math.max(1,...metrics.map(x=>x.direct)),maxR=Math.max(1,...metrics.map(x=>x.recommended)),maxM=Math.max(1,...metrics.map(x=>x.recruited));
+const sorted=metrics.map(x=>({...x,score:40*x.direct/maxD+20*x.recommended/maxR+20*x.recruited/maxM+20*(Number(x.member.manual_score)||0)/100})).sort((a,b)=>b.score-a.score);
+html+='<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Team Member</th><th>Direct Contestant Referrals</th><th>Additional Recommendations</th><th>Team Recruitment</th><th>Contribution Score</th></tr></thead><tbody>';
+html+=sorted.map((x,i)=>'<tr><td class="rank">#'+(i+1)+'</td><td class="name">'+esc(x.member.full_name)+'</td><td>'+x.direct+'</td><td>'+x.recommended+'</td><td>'+x.recruited+'</td><td class="score">'+x.score.toFixed(1)+'/100</td></tr>').join('');
+html+='</tbody></table></div>';
+}
+html+='<p class="footnote">Scores are calculated from the contribution records available at the time of viewing. IBC may update records after verification.</p></section>';
+}
+root.innerHTML=html||'<div class="pending">No active team members are currently listed.</div>';
+status.textContent='Last updated: '+new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+}
+load();
+})();
+</script>
+<script src="assets/js/ibc-shell.js?v=20261224-rankings" data-root="" defer></script>
+</body></html>
