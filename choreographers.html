@@ -132,7 +132,7 @@ const grid=document.querySelector(".choreo-grid"),viewer=document.getElementById
 const existing=new Set([...grid.querySelectorAll(".choreo-thumb span")].map(x=>x.textContent.trim().toLowerCase()));
 rows.forEach(m=>{
  if(existing.has(m.full_name.toLowerCase()))return;
- const b=document.createElement("button");b.type="button";b.className="choreo-thumb";b.setAttribute("aria-label","View "+m.full_name+" profile");
+ const b=document.createElement(m.photo_url?"button":"div");if(m.photo_url)b.type="button";b.className="choreo-thumb";b.setAttribute("aria-label","View "+m.full_name+" profile");
  if(m.photo_url){const img=document.createElement("img");img.src=m.photo_url;img.alt=m.full_name;img.loading="lazy";b.appendChild(img)}
  else {const initials=document.createElement("div");initials.className="choreo-initials";initials.textContent=m.full_name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase();b.appendChild(initials)}
  const label=document.createElement("span");label.textContent=m.full_name;b.appendChild(label);grid.appendChild(b);
