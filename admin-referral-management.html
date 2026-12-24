@@ -109,7 +109,7 @@ $('contestantCount').textContent=contestants.length;$('juryCount').textContent=m
 $('contestantSelect').innerHTML='<option value="">Choose contestant…</option>'+contestants.map(c=>'<option value="'+c.id+'">'+esc(c.contestant_name)+' · '+esc(c.category)+'</option>').join('');
 $('contestantRows').innerHTML=contestants.map(c=>{const d=directLink(c.id),r=recommendedLinks(c.id);return '<tr><td>'+esc(c.contestant_name)+'</td><td>'+esc(c.category)+'</td><td>'+esc(d?sourceText(d):'Not recorded')+'</td><td>'+esc(r.map(sourceText).join(', ')||'—')+'</td><td><button class="btn ghost" data-edit-contestant="'+c.id+'">Edit</button></td></tr>'}).join('')||'<tr><td colspan="5">No contestants found.</td></tr>';
 $('memberRows').innerHTML=members.map(m=>'<tr><td>'+esc(roleLabel(m.member_type))+'</td><td>'+esc(m.full_name)+'</td><td><span class="pill">'+(m.active?'Active':'Inactive')+'</span></td><td>'+Number(m.manual_score||0)+'/100</td><td><div class="small-actions"><button class="btn ghost" data-edit-member="'+m.id+'">Edit</button><button class="btn '+(m.active?'red':'gold')+'" data-toggle-member="'+m.id+'">'+(m.active?'Deactivate':'Activate')+'</button></div></td></tr>').join('');
-renderContributionRows();renderRankings();renderRecommendList();refreshSourceAndTarget();
+renderContributionRows();renderRankings();renderRecommendList();refreshSourceAndTarget();syncTargetOptions();
 }
 function renderRecommendList(){
 $('recommendBy').innerHTML=members.filter(m=>m.active).map(m=>'<label><input type="checkbox" value="'+m.id+'" class="recommend-checkbox"> '+esc(roleLabel(m.member_type)+': '+m.full_name)+'</label>').join('')||'<span class="note">No team members yet.</span>';
@@ -154,7 +154,9 @@ function refreshTarget(){
 const t=$('targetType').value;let arr=t==='contestant'?contestants:members.filter(m=>m.active&&m.member_type===t);
 $('targetItem').innerHTML=arr.map(x=>'<option value="'+x.id+'">'+esc(t==='contestant'?x.contestant_name:x.full_name)+'</option>').join('')||'<option value="">No options available</option>';
 }
-$('sourceType').onchange=refreshSourceAndTarget;$('targetType').onchange=refreshTarget;
+function allowedTargets(source){const map={supreme_jury:['contestant','jury','choreographer'],jury:['contestant','choreographer'],choreographer:['contestant'],team_ibc:['contestant','jury','choreographer']};return map[source]||['contestant']} 
+function syncTargetOptions(){const allowed=allowedTargets($('sourceType').value),current=$('targetType').value;const labels={contestant:'Contestant',jury:'Jury',choreographer:'Choreographer'};$('targetType').innerHTML=allowed.map(t=>'<option value="'+t+'">'+labels[t]+'</option>').join('');if(allowed.includes(current))$('targetType').value=current;refreshTarget()}
+$('sourceType').onchange=()=>{refreshSourceAndTarget();syncTargetOptions()};$('targetType').onchange=refreshTarget;
 $('saveLink').onclick=async()=>{
 const st=$('sourceType').value,sm=$('sourceMember').value,tt=$('targetType').value,tid=$('targetItem').value;if(!tid)return say('linkStatus','Select a target.');
 const m=st==='team_ibc'?null:getMember(sm);if(st!=='team_ibc'&&!m)return say('linkStatus','Select a source member.');
