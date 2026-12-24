@@ -134,7 +134,7 @@ rows.forEach(m=>{
  if(existing.has(m.full_name.toLowerCase()))return;
  const b=document.createElement("button");b.type="button";b.className="choreo-thumb";b.setAttribute("aria-label","View "+m.full_name+" profile");
  if(m.photo_url){const img=document.createElement("img");img.src=m.photo_url;img.alt=m.full_name;img.loading="lazy";b.appendChild(img)}
- else {const initials=document.createElement("div");initials.className="choreo-initials";initials.textContent=m.full_name.split(/\\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase();b.appendChild(initials)}
+ else {const initials=document.createElement("div");initials.className="choreo-initials";initials.textContent=m.full_name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase();b.appendChild(initials)}
  const label=document.createElement("span");label.textContent=m.full_name;b.appendChild(label);grid.appendChild(b);
  if(m.photo_url){b.addEventListener("click",()=>{viewer.querySelector(".viewer-image").src=m.photo_url;viewer.querySelector(".viewer-image").alt=m.full_name;viewer.querySelector(".viewer-caption").textContent=m.full_name;viewer.querySelector(".viewer-count").textContent="IBC TEAM";viewer.querySelector(".viewer-prev").hidden=true;viewer.querySelector(".viewer-next").hidden=true;viewer.classList.add("is-open");document.body.classList.add("viewer-active")})}
 });
