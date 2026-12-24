@@ -151,14 +151,17 @@ const st=$('sourceType').value;fillMemberSelect($('sourceMember'),st,st==='team_
 refreshTarget();
 }
 function refreshTarget(){
-const t=$('targetType').value;let arr=t==='contestant'?contestants:members.filter(m=>m.active&&m.member_type===t);
-$('targetItem').innerHTML=arr.map(x=>'<option value="'+x.id+'">'+esc(t==='contestant'?x.contestant_name:x.full_name)+'</option>').join('')||'<option value="">No options available</option>';
+const t=$('targetType').value;
+const used=new Set(links.filter(x=>x.target_type===t).map(x=>t==='contestant'?x.target_contestant_id:x.target_member_id).filter(Boolean));
+let arr=t==='contestant'?contestants:members.filter(m=>m.active&&m.member_type===t);
+arr=arr.filter(x=>!used.has(x.id));
+$('targetItem').innerHTML=arr.map(x=>'<option value="'+x.id+'">'+esc(t==='contestant'?x.contestant_name:x.full_name)+'</option>').join('')||'<option value="">All available '+esc(t==='contestant'?'contestants':t==='jury'?'Jury members':'choreographers')+' have already been used</option>';
 }
 function allowedTargets(source){const map={supreme_jury:['contestant','jury','choreographer'],jury:['contestant','choreographer'],choreographer:['contestant'],team_ibc:['contestant','jury','choreographer']};return map[source]||['contestant']} 
 function syncTargetOptions(){const allowed=allowedTargets($('sourceType').value),current=$('targetType').value;const labels={contestant:'Contestant',jury:'Jury',choreographer:'Choreographer'};$('targetType').innerHTML=allowed.map(t=>'<option value="'+t+'">'+labels[t]+'</option>').join('');if(allowed.includes(current))$('targetType').value=current;refreshTarget()}
 $('sourceType').onchange=()=>{refreshSourceAndTarget();syncTargetOptions()};$('targetType').onchange=refreshTarget;
 $('saveLink').onclick=async()=>{
-const st=$('sourceType').value,sm=$('sourceMember').value,tt=$('targetType').value,tid=$('targetItem').value;if(!tid)return say('linkStatus','Select a target.');
+const st=$('sourceType').value,sm=$('sourceMember').value,tt=$('targetType').value,tid=$('targetItem').value;if(!tid)return say('linkStatus','No unused target is available for this type.');const alreadyUsed=links.some(x=>x.target_type===tt&&(tt==='contestant'?x.target_contestant_id===tid:x.target_member_id===tid));if(alreadyUsed){await loadAll();return say('linkStatus','This person / contestant has already been used in a contribution record. Select another name.');}
 const m=st==='team_ibc'?null:getMember(sm);if(st!=='team_ibc'&&!m)return say('linkStatus','Select a source member.');
 const payload={source_type:st,source_member_id:m?.id||null,source_label:st==='team_ibc'?'Team IBC':m.full_name,target_type:tt,target_member_id:tt==='contestant'?null:tid,target_contestant_id:tt==='contestant'?tid:null,relationship_kind:tt==='contestant'?'recommended':'direct',notes:$('linkNotes').value.trim()};
 const b=$('saveLink');b.disabled=true;say('linkStatus','Saving contribution…');
