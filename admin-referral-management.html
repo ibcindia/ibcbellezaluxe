@@ -87,12 +87,12 @@ $('reload').onclick=loadAll;
 async function loadAll(){
 say('globalStatus','Loading IBC referral records…');
 const [c,m,l]=await Promise.all([
-sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug,short_description,created_at').order('created_at',{ascending:false}),
+sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug,short_description,display_order,created_at').order('display_order',{ascending:true}).order('created_at',{ascending:true}),
 sb.from('diva_team_members').select('*').order('member_type').order('display_order').order('full_name'),
 sb.from('diva_referral_links').select('*').order('created_at',{ascending:false})
 ]);
 for(const x of [c,m,l])if(x.error){say('globalStatus',x.error.message);return}
-contestants=c.data||[];members=m.data||[];links=l.data||[];
+const uniqueContestants=new Map();(c.data||[]).forEach(row=>{const key=row.contestant_slug||row.id;if(!uniqueContestants.has(key))uniqueContestants.set(key,row)});contestants=[...uniqueContestants.values()];members=m.data||[];links=l.data||[];
 renderAll();say('globalStatus','Data refreshed successfully.');
 }
 function getMember(id){return members.find(m=>m.id===id)}
@@ -137,7 +137,7 @@ const type=document.querySelector('input[name="referType"]:checked')?.value||nul
 if(type&&!sourceId)return say('contestantStatus','Select the referring person.');
 $('saveContestant').disabled=true;say('contestantStatus','Saving contestant details…');
 try{
-const up=await sb.from('contestant_gallery').update({contestant_name:name,category:$('cCategory').value,short_description:$('cDescription').value.trim()}).eq('id',selectedContestant.id);if(up.error)throw up.error;
+let profileUpdate=sb.from('contestant_gallery').update({contestant_name:name,category:$('cCategory').value,short_description:$('cDescription').value.trim()});profileUpdate=selectedContestant.contestant_slug?profileUpdate.eq('contestant_slug',selectedContestant.contestant_slug):profileUpdate.eq('id',selectedContestant.id);const up=await profileUpdate;if(up.error)throw up.error;
 const del=await sb.from('diva_referral_links').delete().eq('target_type','contestant').eq('target_contestant_id',selectedContestant.id).eq('relationship_kind','direct');if(del.error)throw del.error;
 if(type){const m=type==='team_ibc'?null:getMember(sourceId);const ins=await sb.from('diva_referral_links').insert({source_type:type,source_member_id:m?.id||null,source_label:type==='team_ibc'?'Team IBC':m.full_name,target_type:'contestant',target_contestant_id:selectedContestant.id,relationship_kind:'direct'});if(ins.error)throw ins.error}
 const selected=[...document.querySelectorAll('.recommend-checkbox:checked')].map(x=>x.value);
