@@ -42,7 +42,7 @@ const roles=[['supreme_jury','Supreme Jury'],['jury','Jury'],['choreographer','C
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function load(){
 const root=document.getElementById('rankingContent'),status=document.getElementById('loadStatus');
-const [m,l]=await Promise.all([
+const [m,l,c]=await Promise.all([
 sb.from('diva_team_members').select('id,member_type,full_name,active,manual_score').eq('active',true).order('display_order').order('full_name'),
 sb.from('diva_referral_links').select('source_member_id,source_type,target_type,target_contestant_id,relationship_kind'),
 sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug').order('category').order('contestant_name')
