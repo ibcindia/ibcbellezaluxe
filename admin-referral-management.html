@@ -187,6 +187,7 @@ const groups=['supreme_jury','jury','choreographer'];let out='';
 for(const type of groups){
 const arr=members.filter(m=>m.member_type===type);
 const metrics=arr.map(m=>{const mine=links.filter(x=>x.source_member_id===m.id);return {m,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommendedContestants:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruited:mine.filter(x=>x.target_type!=='contestant').length}});
+if(!metrics.some(x=>x.direct||x.recommendedContestants||x.recruited||Number(x.m.manual_score)>0)){out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><p class="hint">Ranking pending — add verified referrals and contribution scores to calculate a fair position.</p>';continue}
 const maxD=Math.max(1,...metrics.map(x=>x.direct)),maxR=Math.max(1,...metrics.map(x=>x.recommendedContestants)),maxM=Math.max(1,...metrics.map(x=>x.recruited));
 const sorted=metrics.map(x=>({...x,score:40*x.direct/maxD+20*x.recommendedContestants/maxR+20*x.recruited/maxM+20*(Number(x.m.manual_score)||0)/100})).sort((a,b)=>b.score-a.score);
 out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Direct Contestants</th><th>Recommended Contestants</th><th>Team Members Referred</th><th>Manual Score</th><th>Contribution Score</th></tr></thead><tbody>';
