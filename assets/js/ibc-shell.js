@@ -51,6 +51,7 @@
   <a href="${url('bharat-excellence-awards.html')}">Bharat Excellence Awards</a>
   <a href="${url('models.html')}">Models</a>
   <a href="${url('top-100-ranking.html')}">India’s Top 100</a>
+  <a href="${url('team-rankings.html')}">Team Rankings</a>
   <span class="ibc-dynamic-nav"></span>
  </nav>`;
  const footer=document.createElement('footer');
