@@ -185,6 +185,15 @@ const edit=e.target.closest('[data-edit-member]'),toggle=e.target.closest('[data
 if(edit){const m=getMember(edit.dataset.editMember);$('memberId').value=m.id;$('memberType').value=m.member_type;$('memberName').value=m.full_name;$('memberPhoto').value=m.photo_url||'';$('memberScore').value=m.manual_score||0;$('memberNotes').value=m.performance_notes||'';$('memberName').scrollIntoView({behavior:'smooth',block:'center'})}
 if(toggle){const m=getMember(toggle.dataset.toggleMember);const {error}=await sb.from('diva_team_members').update({active:!m.active,updated_at:new Date().toISOString()}).eq('id',m.id);if(error)return say('memberStatus',error.message);await loadAll()}
 };
+// Keep Contribution Register in sync when a new contestant is added in Gallery Manager.
+let contestantSyncTimer=null;
+sb.channel('ibc-contestant-gallery-sync')
+  .on('postgres_changes',{event:'*',schema:'public',table:'contestant_gallery'},()=>{
+    clearTimeout(contestantSyncTimer);
+    contestantSyncTimer=setTimeout(()=>loadAll(),500);
+  })
+  .subscribe();
+
 function renderRankings(){
 const groups=['supreme_jury','jury','choreographer'];let out='';
 for(const type of groups){
