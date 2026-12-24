@@ -121,5 +121,5 @@ body.viewer-active{overflow:hidden}
 })();
 </script>
 <script src="assets/js/ibc-shell.js" data-root="" defer></script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>(async function(){try{const sb=supabase.createClient("https://xjecjmmdapavymbwagsv.supabase.co","sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx");const {count,error}=await sb.from("diva_team_members").select("id",{count:"exact",head:true}).eq("member_type","choreographer").eq("active",true);if(error)throw error;const n=Number(count||0);document.getElementById("choreoProgressCount").textContent=n+" / 12";document.getElementById("choreoProgressFill").style.width=Math.min(100,n/12*100)+"%"}catch(e){console.warn("Choreography progress unavailable",e)}})();</script>\n</body>
 </html>
