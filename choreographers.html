@@ -27,7 +27,7 @@ h1{font:600 clamp(42px,7vw,76px)/1.02 "Cormorant Garamond",Georgia,serif;margin:
 .directory-head{text-align:center;margin:0 auto 36px}
 .directory-head .section-kicker{color:#9a7a43}
 h2{text-align:center;font:600 clamp(30px,4vw,44px)/1.1 "Cormorant Garamond",Georgia,serif;margin:12px 0;color:#17372f}
-.intro{text-align:center;max-width:680px;margin:0 auto;color:#6e706a;font-size:14px;line-height:1.8}
+.intro{text-align:center;max-width:680px;margin:0 auto;color:#6e706a;font-size:14px;line-height:1.8}.team-progress{max-width:560px;margin:24px auto 0;text-align:left}.team-progress-meta{display:flex;justify-content:space-between;margin-bottom:7px;color:#66736b;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.team-progress-meta strong{color:#17372f;font-variant-numeric:tabular-nums}.team-progress-track{height:8px;background:#e7e2d7;border-radius:20px;overflow:hidden}.team-progress-track span{display:block;height:100%;background:linear-gradient(90deg,#9b7a43,#c8a96b);border-radius:20px;transition:width .4s}
 .choreo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px;max-width:900px;margin:38px auto 0}
 .choreo-thumb{border:1px solid #c8a96b;background:#102e29;padding:5px;cursor:pointer;box-shadow:0 6px 18px rgba(19,42,34,.10);transition:transform .2s ease,box-shadow .2s ease}
 .choreo-thumb:hover,.choreo-thumb:focus-visible{transform:translateY(-4px);box-shadow:0 10px 24px rgba(19,42,34,.2);outline:2px solid #c8a96b;outline-offset:3px}
@@ -68,7 +68,7 @@ body.viewer-active{overflow:hidden}
  <header class="directory-head">
   <div class="section-kicker">IBC Belleza Luxé Diva 2026</div>
   <h2>The Choreography Team</h2>
-  <p class="intro">Meet the officially featured choreographers of this edition.</p>
+  <p class="intro">Meet the officially featured choreographers of this edition.</p><div class="team-progress" id="choreoProgress" aria-label="Choreography team progress"><div class="team-progress-meta"><span>Team Strength</span><strong id="choreoProgressCount">8 / 12</strong></div><div class="team-progress-track"><span id="choreoProgressFill" style="width:66.67%"></span></div></div>
  </header>
  <div class="choreo-grid" aria-label="Official choreographers photo gallery">
   <button class="choreo-thumb" type="button" data-photo-index="0" aria-label="View Anushka Wankhede photo"><img src="assets/images/Anushka%20Wankhede.png" alt="Anushka Wankhede" loading="eager"><span>Anushka Wankhede</span></button>
