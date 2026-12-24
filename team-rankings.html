@@ -30,7 +30,7 @@ h2{font:600 29px/1.2 "Playfair Display",Georgia,serif;color:var(--deep);margin:0
 <body>
 <section class="hero"><div class="eyebrow">IBC Belleza Luxé · Diva 2026</div><h1>Team Contribution Rankings</h1><p>Recognising commitment, recommendations and meaningful contributions across the Supreme Jury, Jury and Choreography Team.</p></section>
 <main class="wrap">
-<p class="intro">Rankings are calculated from contribution records maintained by IBC. Each category is ranked independently, so members are compared only with others serving in the same role.</p>
+<p class="intro">Rankings follow the direct referral hierarchy: Supreme Jury may refer Jury, Choreographers and Contestants; Jury may refer Choreographers and Contestants; Choreographers may refer Contestants. Each member receives credit only for referrals recorded directly under their own name.</p>
 <div id="rankingContent"><p class="status">Loading verified contribution records…</p></div>
 <p class="status" id="loadStatus" aria-live="polite"></p>
 </main>
@@ -67,17 +67,17 @@ for(const [type,label] of roles){
 const group=members.filter(x=>x.member_type===type);
 const metrics=group.map(member=>{
 const mine=links.filter(x=>x.source_member_id===member.id);
-return {member,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommended:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruited:mine.filter(x=>x.target_type!=='contestant').length};
+return {member,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommended:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruitedJury:mine.filter(x=>x.target_type==='jury').length,recruitedChoreographers:mine.filter(x=>x.target_type==='choreographer').length,recruited:mine.filter(x=>x.target_type==='jury'||x.target_type==='choreographer').length};
 });
 const hasEvidence=metrics.some(x=>x.direct||x.recommended||x.recruited||Number(x.member.manual_score)>0);
 html+='<section class="section"><div class="section-head"><div><div class="kicker">Diva 2026 · Contribution table</div><h2>'+label+'</h2></div><span class="kicker">'+group.length+' active member'+(group.length===1?'':'s')+'</span></div>';
 const maxD=Math.max(1,...metrics.map(x=>x.direct)),maxR=Math.max(1,...metrics.map(x=>x.recommended)),maxM=Math.max(1,...metrics.map(x=>x.recruited));
 const sorted=metrics.map(x=>({...x,score:40*x.direct/maxD+20*x.recommended/maxR+20*x.recruited/maxM+20*(Number(x.member.manual_score)||0)/100})).sort((a,b)=>b.score-a.score);
-html+='<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Team Member</th><th>Direct Contestant Referrals</th><th>Additional Recommendations</th><th>Team Recruitment</th><th>Contribution Score</th></tr></thead><tbody>';
+html+='<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Team Member</th><th>Direct Contestant Referrals</th><th>Additional Recommendations</th><th>Jury Recruited</th><th>Choreographers Recruited</th><th>Total Team Recruitment</th><th>Contribution Score</th></tr></thead><tbody>';
 html+=sorted.map((x,i)=>'<tr><td class="rank">'+(hasEvidence?'#'+(i+1):'—')+'</td><td class="name">'+esc(x.member.full_name)+'</td><td>'+x.direct+'</td><td>'+x.recommended+'</td><td>'+x.recruited+'</td><td class="score">'+(hasEvidence?x.score.toFixed(1)+'/100':'Pending')+'</td></tr>').join('');
 html+='</tbody></table></div>';
 if(!hasEvidence)html+='<div class="pending">Team members are displayed. Ranking positions and scores will appear once verified contribution records are entered.</div>';
-html+='<p class="footnote">Scores are calculated from the contribution records available at the time of viewing. IBC may update records after verification.</p></section>';
+html+='<p class="footnote">Team recruitment counts only direct referrals recorded for that member. A Jury member recruited by the Supreme Jury and a Choreographer recruited by that Jury are credited to their respective direct referrers; downstream referrals are not duplicated in the Supreme Jury’s direct count. Scores are calculated from verified records available at the time of viewing.</p></section>';
 }
 root.innerHTML=html||'<div class="pending">No active team members are currently listed.</div>';
 status.textContent='Last updated: '+new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
