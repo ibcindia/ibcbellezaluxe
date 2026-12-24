@@ -44,11 +44,25 @@ async function load(){
 const root=document.getElementById('rankingContent'),status=document.getElementById('loadStatus');
 const [m,l]=await Promise.all([
 sb.from('diva_team_members').select('id,member_type,full_name,active,manual_score').eq('active',true).order('display_order').order('full_name'),
-sb.from('diva_referral_links').select('source_member_id,target_type,relationship_kind')
+sb.from('diva_referral_links').select('source_member_id,source_type,target_type,target_contestant_id,relationship_kind'),
+sb.from('contestant_gallery').select('id,contestant_name,category,contestant_slug').order('category').order('contestant_name')
 ]);
-if(m.error||l.error){root.innerHTML='<div class="pending">The public ranking is temporarily unavailable. Please revisit shortly.</div>';status.textContent='';return}
-const members=m.data||[],links=l.data||[];
+if(m.error||l.error||c.error){root.innerHTML='<div class="pending">The public ranking is temporarily unavailable. Please revisit shortly.</div>';status.textContent='';return}
+const members=m.data||[],links=l.data||[],contestants=c.data||[];
 let html='';
+const ibcDirectLinks=links.filter(x=>x.source_type==='team_ibc'&&x.target_type==='contestant'&&x.relationship_kind==='direct');
+const ibcIds=new Set(ibcDirectLinks.map(x=>x.target_contestant_id));
+const ibcContestants=contestants.filter(c=>ibcIds.has(c.id));
+html+='<section class="section"><div class="section-head"><div><div class="kicker">Direct IBC selection & onboarding</div><h2>Team IBC — Direct Contestants</h2></div><span class="kicker">'+ibcContestants.length+' contestants</span></div>';
+if(!ibcContestants.length){html+='<div class="pending">No direct Team IBC contestant records are currently available.</div>';}
+else{
+const categories=['Miss','Miss+','Mrs'];
+for(const category of categories){const list=ibcContestants.filter(c=>String(c.category||'').toLowerCase()===category.toLowerCase());if(!list.length)continue;
+html+='<h3 style="font:600 20px \\"Playfair Display\\",Georgia,serif;color:var(--green);margin:18px 0 8px">'+esc(category)+' <span style="font:500 11px \\"DM Sans\\",Arial,sans-serif;color:var(--muted)">('+list.length+')</span></h3><div class="table-wrap"><table><thead><tr><th>Sr. No.</th><th>Contestant Name</th><th>Category</th><th>Referral Source</th></tr></thead><tbody>';
+html+=list.map((c,i)=>'<tr><td>'+(i+1)+'</td><td class="name">'+esc(c.contestant_name)+'</td><td>'+esc(c.category)+'</td><td>Team IBC — Direct</td></tr>').join('');html+='</tbody></table></div>';
+}
+}
+html+='<p class="footnote">This list includes contestants whose direct referral source is recorded as Team IBC. It is displayed separately and is not counted as an individual jury or choreographer referral.</p></section>';
 for(const [type,label] of roles){
 const group=members.filter(x=>x.member_type===type);
 const metrics=group.map(member=>{
