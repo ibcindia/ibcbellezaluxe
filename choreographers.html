@@ -31,7 +31,7 @@ h2{text-align:center;font:600 clamp(30px,4vw,44px)/1.1 "Cormorant Garamond",Geor
 .choreo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px;max-width:900px;margin:38px auto 0}
 .choreo-thumb{border:1px solid #c8a96b;background:#102e29;padding:5px;cursor:pointer;box-shadow:0 6px 18px rgba(19,42,34,.10);transition:transform .2s ease,box-shadow .2s ease}
 .choreo-thumb:hover,.choreo-thumb:focus-visible{transform:translateY(-4px);box-shadow:0 10px 24px rgba(19,42,34,.2);outline:2px solid #c8a96b;outline-offset:3px}
-.choreo-thumb img{display:block;width:100%;height:112px;object-fit:cover;object-position:center top;background:#173b31}
+.choreo-thumb img{display:block;width:100%;height:112px;object-fit:cover;object-position:center top;background:#173b31}.choreo-initials{height:112px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#557467,#102e29);color:#d9bd80;font:700 34px "Cormorant Garamond",Georgia,serif;letter-spacing:.08em}
 .choreo-thumb span{display:block;padding:8px 3px 5px;color:#fff;font:600 15px/1.15 "Cormorant Garamond",Georgia,serif;text-align:center}
 .photo-viewer{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,12,10,.94)}
 .photo-viewer.is-open{display:flex}
@@ -121,5 +121,23 @@ body.viewer-active{overflow:hidden}
 })();
 </script>
 <script src="assets/js/ibc-shell.js" data-root="" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>(async function(){try{const sb=supabase.createClient("https://xjecjmmdapavymbwagsv.supabase.co","sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx");const {count,error}=await sb.from("diva_team_members").select("id",{count:"exact",head:true}).eq("member_type","choreographer").eq("active",true);if(error)throw error;const n=Number(count||0);document.getElementById("choreoProgressCount").textContent=n+" / 12";document.getElementById("choreoProgressFill").style.width=Math.min(100,n/12*100)+"%"}catch(e){console.warn("Choreography progress unavailable",e)}})();</script>\n</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script>(async function(){try{
+const sb=supabase.createClient("https://xjecjmmdapavymbwagsv.supabase.co","sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx");
+const {data,error}=await sb.from("diva_team_members").select("id,full_name,photo_url,display_order").eq("member_type","choreographer").eq("active",true).order("display_order").order("full_name");
+if(error)throw error;
+const rows=data||[],n=rows.length;
+document.getElementById("choreoProgressCount").textContent=n+" / 12";
+document.getElementById("choreoProgressFill").style.width=Math.min(100,n/12*100)+"%";
+const grid=document.querySelector(".choreo-grid"),viewer=document.getElementById("photoViewer");
+const existing=new Set([...grid.querySelectorAll(".choreo-thumb span")].map(x=>x.textContent.trim().toLowerCase()));
+rows.forEach(m=>{
+ if(existing.has(m.full_name.toLowerCase()))return;
+ const b=document.createElement("button");b.type="button";b.className="choreo-thumb";b.setAttribute("aria-label","View "+m.full_name+" profile");
+ if(m.photo_url){const img=document.createElement("img");img.src=m.photo_url;img.alt=m.full_name;img.loading="lazy";b.appendChild(img)}
+ else {const initials=document.createElement("div");initials.className="choreo-initials";initials.textContent=m.full_name.split(/\\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase();b.appendChild(initials)}
+ const label=document.createElement("span");label.textContent=m.full_name;b.appendChild(label);grid.appendChild(b);
+ if(m.photo_url){b.addEventListener("click",()=>{viewer.querySelector(".viewer-image").src=m.photo_url;viewer.querySelector(".viewer-image").alt=m.full_name;viewer.querySelector(".viewer-caption").textContent=m.full_name;viewer.querySelector(".viewer-count").textContent="IBC TEAM";viewer.querySelector(".viewer-prev").hidden=true;viewer.querySelector(".viewer-next").hidden=true;viewer.classList.add("is-open");document.body.classList.add("viewer-active")})}
+});
+document.querySelectorAll(".choreo-thumb[data-photo-index]").forEach(b=>b.addEventListener("click",()=>{viewer.querySelector(".viewer-prev").hidden=false;viewer.querySelector(".viewer-next").hidden=false}));
+}catch(e){console.warn("Choreography progress unavailable",e)}})();</script><script>(async function(){try{const sb=supabase.createClient("https://xjecjmmdapavymbwagsv.supabase.co","sb_publishable__4ZF7vk6PGApGsI00_JACg_QJALJiDx");const {count,error}=await sb.from("diva_team_members").select("id",{count:"exact",head:true}).eq("member_type","choreographer").eq("active",true);if(error)throw error;const n=Number(count||0);document.getElementById("choreoProgressCount").textContent=n+" / 12";document.getElementById("choreoProgressFill").style.width=Math.min(100,n/12*100)+"%"}catch(e){console.warn("Choreography progress unavailable",e)}})();</script>\n</body>
 </html>
