@@ -38,7 +38,7 @@
 <div class="panel"><h2>Current Contestant Referral Summary</h2><div class="tablewrap"><table><thead><tr><th>Contestant</th><th>Category</th><th>Direct Refer By</th><th>Additional Recommendations</th><th>Action</th></tr></thead><tbody id="contestantRows"></tbody></table></div></div>
 </section>
 <section class="tab" id="tab-contributions">
-<div class="panel"><h2>Record a Team Contribution</h2><p class="note">Use this register when Supreme Jury recommends a Jury member, Choreographer or Contestant; a Jury member recommends a Choreographer or Contestant; or a Choreographer recommends a Contestant.</p>
+<div class="panel"><h2>Record a Team Contribution</h2><p class="note">Record direct referrals according to the hierarchy: Supreme Jury → Jury / Choreographers / Contestants; Jury → Choreographers / Contestants; Choreographers → Contestants. Team-member referrals are saved as Direct. Contestant referrals entered here are saved as Additional Recommendations; use the Contestant editor to set the primary Direct Referrer.</p>
 <div class="two"><div>
 <div class="field"><label>Recommended By — Source Type</label><select id="sourceType"><option value="supreme_jury">Supreme Jury</option><option value="jury">Jury</option><option value="choreographer">Choreographer</option><option value="team_ibc">Team IBC</option></select></div>
 <div class="field"><label>Source Name</label><select id="sourceMember"></select></div>
@@ -62,7 +62,7 @@
 <div class="panel"><h2>Current Team Directory</h2><div class="tablewrap"><table><thead><tr><th>Role</th><th>Name</th><th>Status</th><th>Manual Score</th><th>Action</th></tr></thead><tbody id="memberRows"></tbody></table></div></div>
 </section>
 <section class="tab" id="tab-ranking">
-<div class="panel"><h2>IBC Contribution Ranking</h2><p class="hint">Ranking is calculated separately for Supreme Jury, Jury and Choreographers. The score uses recorded direct contestant referrals (40%), additional contestant recommendations (20%), Jury / Choreographer recruitment (20%) and the administrator’s documented performance score (20%). As new records are added, ranks recalculate automatically.</p>
+<div class="panel"><h2>IBC Contribution Ranking</h2><p class="hint">Ranking is calculated separately for Supreme Jury, Jury and Choreographers. The score uses direct contestant referrals (40%), additional contestant recommendations (20%), direct team recruitment (20%) and the administrator’s documented performance score (20%). Supreme Jury receives credit for its directly referred Jury, Choreographers and Contestants; Jury receives credit for its directly referred Choreographers and Contestants; Choreographers receive credit for their directly referred Contestants. Downstream referrals are not duplicated in an upstream member’s direct count.</p>
 <div id="rankingTables"></div><p class="note">This ranking is evidence-based only to the extent that referral and performance records have been entered. No unrecorded work is assumed.</p></div>
 </section>
 <div class="status" id="globalStatus"></div>
@@ -160,7 +160,7 @@ $('sourceType').onchange=()=>{refreshSourceAndTarget();syncTargetOptions()};$('t
 $('saveLink').onclick=async()=>{
 const st=$('sourceType').value,sm=$('sourceMember').value,tt=$('targetType').value,tid=$('targetItem').value;if(!tid)return say('linkStatus','Select a target.');
 const m=st==='team_ibc'?null:getMember(sm);if(st!=='team_ibc'&&!m)return say('linkStatus','Select a source member.');
-const payload={source_type:st,source_member_id:m?.id||null,source_label:st==='team_ibc'?'Team IBC':m.full_name,target_type:tt,target_member_id:tt==='contestant'?null:tid,target_contestant_id:tt==='contestant'?tid:null,relationship_kind:'recommended',notes:$('linkNotes').value.trim()};
+const payload={source_type:st,source_member_id:m?.id||null,source_label:st==='team_ibc'?'Team IBC':m.full_name,target_type:tt,target_member_id:tt==='contestant'?null:tid,target_contestant_id:tt==='contestant'?tid:null,relationship_kind:tt==='contestant'?'recommended':'direct',notes:$('linkNotes').value.trim()};
 const b=$('saveLink');b.disabled=true;say('linkStatus','Saving contribution…');
 const {error}=await sb.from('diva_referral_links').insert(payload);b.disabled=false;if(error)return say('linkStatus',error.message);
 $('linkNotes').value='';say('linkStatus','Contribution record saved.');await loadAll();
@@ -186,12 +186,12 @@ function renderRankings(){
 const groups=['supreme_jury','jury','choreographer'];let out='';
 for(const type of groups){
 const arr=members.filter(m=>m.member_type===type);
-const metrics=arr.map(m=>{const mine=links.filter(x=>x.source_member_id===m.id);return {m,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommendedContestants:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruited:mine.filter(x=>x.target_type!=='contestant').length}});
+const metrics=arr.map(m=>{const mine=links.filter(x=>x.source_member_id===m.id);return {m,direct:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='direct').length,recommendedContestants:mine.filter(x=>x.target_type==='contestant'&&x.relationship_kind==='recommended').length,recruitedJury:mine.filter(x=>x.target_type==='jury').length,recruitedChoreographers:mine.filter(x=>x.target_type==='choreographer').length,recruited:mine.filter(x=>x.target_type==='jury'||x.target_type==='choreographer').length}});
 if(!metrics.some(x=>x.direct||x.recommendedContestants||x.recruited||Number(x.m.manual_score)>0)){out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><p class="hint">Ranking pending — add verified referrals and contribution scores to calculate a fair position.</p>';continue}
 const maxD=Math.max(1,...metrics.map(x=>x.direct)),maxR=Math.max(1,...metrics.map(x=>x.recommendedContestants)),maxM=Math.max(1,...metrics.map(x=>x.recruited));
 const sorted=metrics.map(x=>({...x,score:40*x.direct/maxD+20*x.recommendedContestants/maxR+20*x.recruited/maxM+20*(Number(x.m.manual_score)||0)/100})).sort((a,b)=>b.score-a.score);
-out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Direct Contestants</th><th>Recommended Contestants</th><th>Team Members Referred</th><th>Manual Score</th><th>Contribution Score</th></tr></thead><tbody>';
-out+=sorted.map((x,i)=>'<tr><td class="rank">#'+(i+1)+'</td><td>'+esc(x.m.full_name)+'</td><td>'+x.direct+'</td><td>'+x.recommendedContestants+'</td><td>'+x.recruited+'</td><td>'+Number(x.m.manual_score||0)+'/100</td><td class="score">'+x.score.toFixed(1)+'/100</td></tr>').join('')||'<tr><td colspan="7">No team members yet.</td></tr>';
+out+='<h2 style="margin-top:24px">'+roleLabel(type)+'</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Direct Contestants</th><th>Recommended Contestants</th><th>Jury Referred</th><th>Choreographers Referred</th><th>Total Team Referred</th><th>Manual Score</th><th>Contribution Score</th></tr></thead><tbody>';
+out+=sorted.map((x,i)=>'<tr><td class="rank">#'+(i+1)+'</td><td>'+esc(x.m.full_name)+'</td><td>'+x.direct+'</td><td>'+x.recommendedContestants+'</td><td>'+x.recruited+'</td><td>'+Number(x.m.manual_score||0)+'/100</td><td class="score">'+x.score.toFixed(1)+'/100</td></tr>').join('')||'<tr><td colspan="9">No team members yet.</td></tr>';
 out+='</tbody></table></div>';
 }
 $('rankingTables').innerHTML=out;
