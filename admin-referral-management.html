@@ -157,7 +157,7 @@ let arr=t==='contestant'?contestants:members.filter(m=>m.active&&m.member_type==
 arr=arr.filter(x=>!used.has(x.id));
 $('targetItem').innerHTML=arr.map(x=>'<option value="'+x.id+'">'+esc(t==='contestant'?x.contestant_name:x.full_name)+'</option>').join('')||'<option value="">All available '+esc(t==='contestant'?'contestants':t==='jury'?'Jury members':'choreographers')+' have already been used</option>';
 }
-function allowedTargets(source){const map={supreme_jury:['contestant','jury','choreographer'],jury:['contestant','choreographer'],choreographer:['contestant'],team_ibc:['contestant','jury','choreographer']};return map[source]||['contestant']} 
+function allowedTargets(source){const map={supreme_jury:['contestant','jury','choreographer'],jury:['contestant','jury','choreographer'],choreographer:['contestant'],team_ibc:['contestant','jury','choreographer']};return map[source]||['contestant']} 
 function syncTargetOptions(){const allowed=allowedTargets($('sourceType').value),current=$('targetType').value;const labels={contestant:'Contestant',jury:'Jury',choreographer:'Choreographer'};$('targetType').innerHTML=allowed.map(t=>'<option value="'+t+'">'+labels[t]+'</option>').join('');if(allowed.includes(current))$('targetType').value=current;refreshTarget()}
 $('sourceType').onchange=()=>{refreshSourceAndTarget();syncTargetOptions()};$('targetType').onchange=refreshTarget;
 $('saveLink').onclick=async()=>{
